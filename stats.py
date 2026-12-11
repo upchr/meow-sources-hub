@@ -31,13 +31,15 @@ def count_sites(path: Path) -> int:
 
 
 def count_live_channels() -> int:
+    """根目录 live.m3u 是 /live 短路径的单一文件（m3u 频道行 = 非注释行）。"""
     total = 0
-    for ext in ("*.m3u", "*.txt"):
-        for f in (ROOT / "live").glob(ext):
-            for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
-                line = line.strip()
-                if line and not line.startswith("#"):
-                    total += 1
+    for f in (ROOT / "live.m3u", ROOT / "live.txt"):
+        if not f.exists():
+            continue
+        for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                total += 1
     return total
 
 

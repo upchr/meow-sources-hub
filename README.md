@@ -19,14 +19,22 @@
 
 ## 直接导入
 
-一键导入地址（推荐）——把下面地址填进猫窝「配置源」即可，无需下载文件：
+点播源一键导入地址（推荐）——把下面地址填进猫窝「配置源」即可，无需下载文件：
 
 ```
-https://raw.githubusercontent.com/upchr/meow-sources-hub/main/config.all.json
+https://raw.githubusercontent.com/upchr/meow-sources-hub/main/vod
 ```
 
-- **Web / PC**：设置 → 搜索与源 → 配置源 → 粘贴地址 → 导入
-- **TV**：设置 → 本机执行 → 配置地址填上面的 URL → 点「导入到本机」
+直播源地址（占位，接入后可用）：
+
+```
+https://raw.githubusercontent.com/upchr/meow-sources-hub/main/live.m3u
+```
+
+- **Web / PC**：设置 → 搜索与源 → 配置源 → 粘贴点播地址 → 导入；直播在「直播 → 源管理 → 添加」粘贴直播地址。
+- **TV**：设置 → 本机执行 → 配置地址填点播 URL → 点「导入到本机」。
+
+`/vod` 是短路径（与 `/config.all.json` 内容相同，对齐源导入镜像的短路径约定）；`/config.all.json` 保留为兼容别名。
 
 raw.githubusercontent.com 有 CDN 缓存（约 5 分钟），要即时拿最新版可在地址后加 `?t=$(date +%s)`。
 
@@ -39,17 +47,19 @@ raw.githubusercontent.com 有 CDN 缓存（约 5 分钟），要即时拿最新�
 | `packs/lunatv/` | 69 个苹果CMS直连站（`type:1`，无需 jar） | 每日同步自 [hafrey1/LunaTV-config](https://github.com/hafrey1/LunaTV-config) |
 | `packs/park/` | 84 个 Park 协议源（`park:<key>` + 本仓 `park-sources/`） | 每日同步自 [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) `sources` 分支，每个源按 sha256 校验 |
 | `packs/fatcat/` | 肥猫源，外部直接挂载 | http://肥猫.net |
-| `live/` | 直播源占位路径，暂不填充 | — |
+| `live.m3u` | 直播源占位，暂不填充 | — |
 
-## 目录结构
+## 目录结构（对齐源导入镜像）
 
 ```
-/config.all.json                    多仓索引（导入入口）
-/packs/<仓名>/config.all.json       各子仓配置
-/packs/park/park-sources/           Park 源脚本（index.json + <key>.js，本仓产物）
-/live/                              直播源占位（m3u / txt）
-/sync_lunatv.py /sync_park.py       每日同步脚本（从上游拉取并生成本仓产物）
-/stats.py                           统计脚本（更新本页统计块）
+/vod                               点播源短路径（= /config.all.json）
+/live.m3u                          直播源短路径
+/config.all.json                   多仓索引（导入入口，与 /vod 相同）
+/index.html                        说明页（GitHub Pages 首页）
+/packs/<仓名>/config.all.json      各子仓配置
+/packs/park/park-sources/          Park 源脚本（index.json + <key>.js，本仓产物）
+/sync_lunatv.py /sync_park.py      每日同步脚本（从上游拉取并生成本仓产物）
+/stats.py                          统计脚本（更新本页统计块）
 ```
 
 ## 更新机制
