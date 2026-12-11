@@ -1,0 +1,44 @@
+name: 每日同步聚合源
+
+on:
+  schedule:
+    - cron: '17 0 * * *'   # 每天 UTC 00:17（北京时间 08:17）。避开整点：GitHub 整点 cron 集中排队更易延迟
+  workflow_dispatch:       # 允许手动触发
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-sources-hub
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 同步 LunaTV 苹果CMS 站（→ packs/lunatv）
+        run: python3 sync_lunatv.py
+
+      - name: 同步 Park 源脚本（→ packs/park）
+        run: python3 sync_park.py
+
+      - name: 更新 README 统计
+        run: python3 stats.py
+
+      - name: 仅当有变化时提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "无变化，跳过提交"
+          else
+            git commit -m "chore: 同步聚合源（$(date -u +%Y-%m-%dT%H:%MZ)）"
+            git push
+          fi

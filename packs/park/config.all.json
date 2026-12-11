@@ -1,0 +1,597 @@
+{
+  "spider": "",
+  "sites": [
+    {
+      "key": "asmrgay",
+      "name": "asmrgay",
+      "type": 3,
+      "api": "park:asmrgay",
+      "searchable": 1
+    },
+    {
+      "key": "asmrhoney",
+      "name": "asmrhoney",
+      "type": 3,
+      "api": "park:asmrhoney",
+      "searchable": 1
+    },
+    {
+      "key": "asmrmoon",
+      "name": "asmrmoon",
+      "type": 3,
+      "api": "park:asmrmoon",
+      "searchable": 1
+    },
+    {
+      "key": "av123",
+      "name": "av123",
+      "type": 3,
+      "api": "park:av123",
+      "searchable": 1
+    },
+    {
+      "key": "book18",
+      "name": "book18",
+      "type": 3,
+      "api": "park:book18",
+      "searchable": 1
+    },
+    {
+      "key": "cam4",
+      "name": "cam4",
+      "type": 3,
+      "api": "park:cam4",
+      "searchable": 1
+    },
+    {
+      "key": "camwhoresbay_recording",
+      "name": "camwhoresbay_recording",
+      "type": 3,
+      "api": "park:camwhoresbay_recording",
+      "searchable": 1
+    },
+    {
+      "key": "canovel",
+      "name": "canovel",
+      "type": 3,
+      "api": "park:canovel",
+      "searchable": 1
+    },
+    {
+      "key": "character_tavern",
+      "name": "character_tavern",
+      "type": 3,
+      "api": "park:character_tavern",
+      "searchable": 1
+    },
+    {
+      "key": "chub",
+      "name": "chub",
+      "type": 3,
+      "api": "park:chub",
+      "searchable": 1
+    },
+    {
+      "key": "cool18",
+      "name": "cool18",
+      "type": 3,
+      "api": "park:cool18",
+      "searchable": 1
+    },
+    {
+      "key": "cosplaytele",
+      "name": "cosplaytele",
+      "type": 3,
+      "api": "park:cosplaytele",
+      "searchable": 1
+    },
+    {
+      "key": "cycg",
+      "name": "cycg",
+      "type": 3,
+      "api": "park:cycg",
+      "searchable": 1
+    },
+    {
+      "key": "danbooru",
+      "name": "danbooru",
+      "type": 3,
+      "api": "park:danbooru",
+      "searchable": 1
+    },
+    {
+      "key": "drama91",
+      "name": "drama91",
+      "type": 3,
+      "api": "park:drama91",
+      "searchable": 1
+    },
+    {
+      "key": "ehentai",
+      "name": "ehentai",
+      "type": 3,
+      "api": "park:ehentai",
+      "searchable": 1
+    },
+    {
+      "key": "eporner",
+      "name": "eporner",
+      "type": 3,
+      "api": "park:eporner",
+      "searchable": 1
+    },
+    {
+      "key": "eroasmr",
+      "name": "eroasmr",
+      "type": 3,
+      "api": "park:eroasmr",
+      "searchable": 1
+    },
+    {
+      "key": "fanbox",
+      "name": "fanbox",
+      "type": 3,
+      "api": "park:fanbox",
+      "searchable": 1
+    },
+    {
+      "key": "fansly",
+      "name": "fansly",
+      "type": 3,
+      "api": "park:fansly",
+      "searchable": 1
+    },
+    {
+      "key": "feed51cg",
+      "name": "feed51cg",
+      "type": 3,
+      "api": "park:feed51cg",
+      "searchable": 1
+    },
+    {
+      "key": "feedheiliao",
+      "name": "feedheiliao",
+      "type": 3,
+      "api": "park:feedheiliao",
+      "searchable": 1
+    },
+    {
+      "key": "feedmrds",
+      "name": "feedmrds",
+      "type": 3,
+      "api": "park:feedmrds",
+      "searchable": 1
+    },
+    {
+      "key": "fyptt",
+      "name": "fyptt",
+      "type": 3,
+      "api": "park:fyptt",
+      "searchable": 1
+    },
+    {
+      "key": "galgamex",
+      "name": "galgamex",
+      "type": 3,
+      "api": "park:galgamex",
+      "searchable": 1
+    },
+    {
+      "key": "gamcore",
+      "name": "gamcore",
+      "type": 3,
+      "api": "park:gamcore",
+      "searchable": 1
+    },
+    {
+      "key": "gelbooru",
+      "name": "gelbooru",
+      "type": 3,
+      "api": "park:gelbooru",
+      "searchable": 1
+    },
+    {
+      "key": "hanime",
+      "name": "hanime",
+      "type": 3,
+      "api": "park:hanime",
+      "searchable": 1
+    },
+    {
+      "key": "hanime1",
+      "name": "hanime1",
+      "type": 3,
+      "api": "park:hanime1",
+      "searchable": 1
+    },
+    {
+      "key": "hentaiasmr",
+      "name": "hentaiasmr",
+      "type": 3,
+      "api": "park:hentaiasmr",
+      "searchable": 1
+    },
+    {
+      "key": "hentaihaven",
+      "name": "hentaihaven",
+      "type": 3,
+      "api": "park:hentaihaven",
+      "searchable": 1
+    },
+    {
+      "key": "huangdou",
+      "name": "huangdou",
+      "type": 3,
+      "api": "park:huangdou",
+      "searchable": 1
+    },
+    {
+      "key": "huangguo",
+      "name": "huangguo",
+      "type": 3,
+      "api": "park:huangguo",
+      "searchable": 1
+    },
+    {
+      "key": "itchio",
+      "name": "itchio",
+      "type": 3,
+      "api": "park:itchio",
+      "searchable": 1
+    },
+    {
+      "key": "iwara",
+      "name": "iwara",
+      "type": 3,
+      "api": "park:iwara",
+      "searchable": 1
+    },
+    {
+      "key": "ixxx",
+      "name": "ixxx",
+      "type": 3,
+      "api": "park:ixxx",
+      "searchable": 1
+    },
+    {
+      "key": "jable",
+      "name": "jable",
+      "type": 3,
+      "api": "park:jable",
+      "searchable": 1
+    },
+    {
+      "key": "jasmr",
+      "name": "jasmr",
+      "type": 3,
+      "api": "park:jasmr",
+      "searchable": 1
+    },
+    {
+      "key": "jm",
+      "name": "jm",
+      "type": 3,
+      "api": "park:jm",
+      "searchable": 1
+    },
+    {
+      "key": "koreanbj_recording",
+      "name": "koreanbj_recording",
+      "type": 3,
+      "api": "park:koreanbj_recording",
+      "searchable": 1
+    },
+    {
+      "key": "kungal",
+      "name": "kungal",
+      "type": 3,
+      "api": "park:kungal",
+      "searchable": 1
+    },
+    {
+      "key": "literotica",
+      "name": "literotica",
+      "type": 3,
+      "api": "park:literotica",
+      "searchable": 1
+    },
+    {
+      "key": "literotica_audio",
+      "name": "literotica_audio",
+      "type": 3,
+      "api": "park:literotica_audio",
+      "searchable": 1
+    },
+    {
+      "key": "lushstories",
+      "name": "lushstories",
+      "type": 3,
+      "api": "park:lushstories",
+      "searchable": 1
+    },
+    {
+      "key": "missav",
+      "name": "missav",
+      "type": 3,
+      "api": "park:missav",
+      "searchable": 1
+    },
+    {
+      "key": "myfans",
+      "name": "myfans",
+      "type": 3,
+      "api": "park:myfans",
+      "searchable": 1
+    },
+    {
+      "key": "nhentai",
+      "name": "nhentai",
+      "type": 3,
+      "api": "park:nhentai",
+      "searchable": 1
+    },
+    {
+      "key": "nudecosplay",
+      "name": "nudecosplay",
+      "type": 3,
+      "api": "park:nudecosplay",
+      "searchable": 1
+    },
+    {
+      "key": "pica",
+      "name": "pica",
+      "type": 3,
+      "api": "park:pica",
+      "searchable": 1
+    },
+    {
+      "key": "pixibb",
+      "name": "pixibb",
+      "type": 3,
+      "api": "park:pixibb",
+      "searchable": 1
+    },
+    {
+      "key": "pixiv",
+      "name": "pixiv",
+      "type": 3,
+      "api": "park:pixiv",
+      "searchable": 1
+    },
+    {
+      "key": "popkontv_recording",
+      "name": "popkontv_recording",
+      "type": 3,
+      "api": "park:popkontv_recording",
+      "searchable": 1
+    },
+    {
+      "key": "popkontv_shortvideo",
+      "name": "popkontv_shortvideo",
+      "type": 3,
+      "api": "park:popkontv_shortvideo",
+      "searchable": 1
+    },
+    {
+      "key": "porn91",
+      "name": "porn91",
+      "type": 3,
+      "api": "park:porn91",
+      "searchable": 1
+    },
+    {
+      "key": "pornhub",
+      "name": "pornhub",
+      "type": 3,
+      "api": "park:pornhub",
+      "searchable": 1
+    },
+    {
+      "key": "pornpics",
+      "name": "pornpics",
+      "type": 3,
+      "api": "park:pornpics",
+      "searchable": 1
+    },
+    {
+      "key": "reddit",
+      "name": "reddit",
+      "type": 3,
+      "api": "park:reddit",
+      "searchable": 1
+    },
+    {
+      "key": "redgifs",
+      "name": "redgifs",
+      "type": 3,
+      "api": "park:redgifs",
+      "searchable": 1
+    },
+    {
+      "key": "risu_realm",
+      "name": "risu_realm",
+      "type": 3,
+      "api": "park:risu_realm",
+      "searchable": 1
+    },
+    {
+      "key": "rouvideo-drama",
+      "name": "rouvideo-drama",
+      "type": 3,
+      "api": "park:rouvideo-drama",
+      "searchable": 1
+    },
+    {
+      "key": "rouvideo",
+      "name": "rouvideo",
+      "type": 3,
+      "api": "park:rouvideo",
+      "searchable": 1
+    },
+    {
+      "key": "rule34video",
+      "name": "rule34video",
+      "type": 3,
+      "api": "park:rule34video",
+      "searchable": 1
+    },
+    {
+      "key": "shorties",
+      "name": "shorties",
+      "type": 3,
+      "api": "park:shorties",
+      "searchable": 1
+    },
+    {
+      "key": "sinparty",
+      "name": "sinparty",
+      "type": 3,
+      "api": "park:sinparty",
+      "searchable": 1
+    },
+    {
+      "key": "soop",
+      "name": "soop",
+      "type": 3,
+      "api": "park:soop",
+      "searchable": 1
+    },
+    {
+      "key": "soop_recording",
+      "name": "soop_recording",
+      "type": 3,
+      "api": "park:soop_recording",
+      "searchable": 1
+    },
+    {
+      "key": "soop_shortvideo",
+      "name": "soop_shortvideo",
+      "type": 3,
+      "api": "park:soop_shortvideo",
+      "searchable": 1
+    },
+    {
+      "key": "spankbang",
+      "name": "spankbang",
+      "type": 3,
+      "api": "park:spankbang",
+      "searchable": 1
+    },
+    {
+      "key": "storiesonline",
+      "name": "storiesonline",
+      "type": 3,
+      "api": "park:storiesonline",
+      "searchable": 1
+    },
+    {
+      "key": "story69",
+      "name": "story69",
+      "type": 3,
+      "api": "park:story69",
+      "searchable": 1
+    },
+    {
+      "key": "stripchat_asia",
+      "name": "stripchat_asia",
+      "type": 3,
+      "api": "park:stripchat_asia",
+      "searchable": 1
+    },
+    {
+      "key": "supjav",
+      "name": "supjav",
+      "type": 3,
+      "api": "park:supjav",
+      "searchable": 1
+    },
+    {
+      "key": "swag_shortvideo",
+      "name": "swag_shortvideo",
+      "type": 3,
+      "api": "park:swag_shortvideo",
+      "searchable": 1
+    },
+    {
+      "key": "telegram",
+      "name": "telegram",
+      "type": 3,
+      "api": "park:telegram",
+      "searchable": 1
+    },
+    {
+      "key": "thumbzilla",
+      "name": "thumbzilla",
+      "type": 3,
+      "api": "park:thumbzilla",
+      "searchable": 1
+    },
+    {
+      "key": "tikporn",
+      "name": "tikporn",
+      "type": 3,
+      "api": "park:tikporn",
+      "searchable": 1
+    },
+    {
+      "key": "tubesafari",
+      "name": "tubesafari",
+      "type": 3,
+      "api": "park:tubesafari",
+      "searchable": 1
+    },
+    {
+      "key": "wnacg",
+      "name": "wnacg",
+      "type": 3,
+      "api": "park:wnacg",
+      "searchable": 1
+    },
+    {
+      "key": "x",
+      "name": "x",
+      "type": 3,
+      "api": "park:x",
+      "searchable": 1
+    },
+    {
+      "key": "xhamster",
+      "name": "xhamster",
+      "type": 3,
+      "api": "park:xhamster",
+      "searchable": 1
+    },
+    {
+      "key": "xiuren",
+      "name": "xiuren",
+      "type": 3,
+      "api": "park:xiuren",
+      "searchable": 1
+    },
+    {
+      "key": "xlovecam",
+      "name": "xlovecam",
+      "type": 3,
+      "api": "park:xlovecam",
+      "searchable": 1
+    },
+    {
+      "key": "xvideos",
+      "name": "xvideos",
+      "type": 3,
+      "api": "park:xvideos",
+      "searchable": 1
+    },
+    {
+      "key": "yandere",
+      "name": "yandere",
+      "type": 3,
+      "api": "park:yandere",
+      "searchable": 1
+    }
+  ],
+  "lives": [],
+  "parses": [],
+  "parkSources": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/packs/park/park-sources",
+  "notes": "Park 协议子仓：源脚本每日同步自上游，Park.register 格式，每个已按 sha256 校验"
+}
