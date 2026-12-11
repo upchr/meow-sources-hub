@@ -28,13 +28,13 @@ https://raw.githubusercontent.com/upchr/meow-sources-hub/main/vod
 直播源地址（占位，接入后可用）：
 
 ```
-https://raw.githubusercontent.com/upchr/meow-sources-hub/main/live.m3u
+https://raw.githubusercontent.com/upchr/meow-sources-hub/main/live
 ```
 
 - **Web / PC**：设置 → 搜索与源 → 配置源 → 粘贴点播地址 → 导入；直播在「直播 → 源管理 → 添加」粘贴直播地址。
 - **TV**：设置 → 本机执行 → 配置地址填点播 URL → 点「导入到本机」。
 
-`/vod` 是短路径（与 `/config.all.json` 内容相同，对齐源导入镜像的短路径约定）；`/config.all.json` 保留为兼容别名。
+`/vod` / `/live` 是短路径（分别与 `/config.all.json`、`/live.m3u` 内容相同，对齐源导入镜像的短路径约定）；带扩展名的原文件保留为兼容别名。
 
 raw.githubusercontent.com 有 CDN 缓存（约 5 分钟），要即时拿最新版可在地址后加 `?t=$(date +%s)`。
 
@@ -53,7 +53,8 @@ raw.githubusercontent.com 有 CDN 缓存（约 5 分钟），要即时拿最新�
 
 ```
 /vod                               点播源短路径（= /config.all.json）
-/live.m3u                          直播源短路径
+/live                              直播源短路径（= /live.m3u）
+/live.m3u                          直播源文件（兼容别名）
 /config.all.json                   多仓索引（导入入口，与 /vod 相同）
 /index.html                        说明页（GitHub Pages 首页）
 /packs/<仓名>/config.all.json      各子仓配置

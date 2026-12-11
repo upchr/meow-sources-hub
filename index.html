@@ -59,7 +59,7 @@
     <p>直播源占位路径，接入后填充频道；当前为空。</p>
     <div class="entry">
       <span class="tag">直播</span>
-      <span class="url" id="u-live">https://raw.githubusercontent.com/upchr/meow-sources-hub/main/live.m3u</span>
+      <span class="url" id="u-live">https://raw.githubusercontent.com/upchr/meow-sources-hub/main/live</span>
       <button class="copy" data-copy="u-live">复制</button>
     </div>
   </div>
@@ -79,7 +79,7 @@
     <h2>仓库里有什么</h2>
     <ul class="files">
       <li><b>/vod</b> — 点播源清单（多仓索引，与 <code>/config.all.json</code> 相同）</li>
-      <li><b>/live.m3u</b> — 直播源（占位，当前为空）</li>
+      <li><b>/live</b> — 直播源短路径（= <code>/live.m3u</code>，占位，当前为空）</li>
       <li><b>/config.all.json</b> — 点播源原始清单（与 /vod 相同，保留兼容）</li>
       <li><b>/packs/</b> — 各子仓配置：<code>lunatv</code>（苹果CMS直连）、<code>park</code>（Park 协议源 + park-sources/）、<code>fatcat</code>（外部源）</li>
       <li><b>/sync_*.py /stats.py</b> — 每日同步与统计脚本</li>

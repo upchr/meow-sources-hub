@@ -31,6 +31,9 @@ jobs:
       - name: 同步 /vod 短路径（与 config.all.json 保持一致）
         run: cp config.all.json vod
 
+      - name: 同步 /live 短路径（与 live.m3u 保持一致）
+        run: cp live.m3u live
+
       - name: 更新 README 统计
         run: python3 stats.py
 
