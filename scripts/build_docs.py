@@ -33,7 +33,7 @@ def cfg(base: str, relative: bool = False) -> dict:
         "urls": [
             {"name": "LunaTV源", "url": u("packs/lunatv/config.all.json")},
             {"name": "Park源", "url": u("packs/park/config.all.json")},
-            {"name": "肥猫", "url": "http://肥猫.net"},
+            {"name": "肥猫单仓", "url": "http://肥猫.net"},
         ],
         "notes": NOTES,
     }

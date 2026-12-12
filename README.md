@@ -40,7 +40,7 @@ Pages 与 raw 都有 CDN 缓存（约 5~10 分钟），要即时拿最新版可�
 |---|---|---|
 | `packs/lunatv/` | 69 个苹果CMS直连站（`type:1`，无需 jar） | 每日同步自 [hafrey1/LunaTV-config](https://github.com/hafrey1/LunaTV-config) |
 | `packs/park/` | 84 个 Park 协议源（`park:<key>` + 本仓 `park-sources/`） | 每日同步自 [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) `sources` 分支，每个源按 sha256 校验 |
-| `packs/fatcat/` | 肥猫源，外部直接挂载 | http://肥猫.net |
+| `packs/fatcat/` | 肥猫单仓，外部直接挂载 | http://肥猫.net |
 | `docs/live.m3u` | 直播源占位，暂不填充 | — |
 
 ## 仓库结构（根目录洁净，代码/资产分目录）
