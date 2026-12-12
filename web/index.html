@@ -126,7 +126,7 @@
   (function () {
     var REPOS = []
     var cache = {}
-    var indexReady = fetch('/vod').then(function (r) { return r.json() }).then(function (idx) {
+    var indexReady = fetch('./vod').then(function (r) { return r.json() }).then(function (idx) {
       REPOS = ((idx && idx.urls) || []).map(function (x, i) {
         return { name: x.name || ('仓' + (i + 1)), url: x.url, id: 'repo' + i }
       })
@@ -165,7 +165,7 @@
       return Promise.all(repos.map(function (r) {
         return fetchRepo(r.id).catch(function () { return null })
       }).concat([
-        fetch('/live').then(function (r) { return r.text() }).catch(function () { return '' })
+        fetch('./live').then(function (r) { return r.text() }).catch(function () { return '' })
       ])).then(function (res) {
         var sites = 0
         for (var i = 0; i < repos.length; i++) {
@@ -197,7 +197,7 @@
 
     function renderLive() {
       document.getElementById('m-body').innerHTML = '<div class="loading">加载中…</div>'
-      fetch('/live').then(function (r) { return r.text() }).then(function (t) {
+      fetch('./live').then(function (r) { return r.text() }).then(function (t) {
         var groups = {}
         var cur = '未分组'
         t.split('\n').forEach(function (line) {
