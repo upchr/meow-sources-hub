@@ -163,7 +163,8 @@
       if (cache[id]) return Promise.resolve(cache[id])
       var repo = REPOS.filter(function (r) { return r.id === id })[0]
       if (!repo) return Promise.reject(new Error('no repo'))
-      return fetch(repo.url).then(function (r) { return r.json() }).then(function (d) {
+      var u = repo.url + (repo.url.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now()
+      return fetch(u).then(function (r) { return r.json() }).then(function (d) {
         cache[id] = d
         return d
       })
@@ -195,7 +196,7 @@
         var html = ''
         var hmap = {}
         if (HEALTH && HEALTH.sites) {
-          HEALTH.sites.forEach(function (s) { hmap[s.key] = (s.home > 0 || s.search > 0) })
+          HEALTH.sites.forEach(function (s) { hmap[s.key] = !!s.ok })
         }
         ds.forEach(function (d, i) {
           var sites = (d && d.sites) || []
