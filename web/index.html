@@ -15,6 +15,8 @@
   .stat { flex:1; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 12px; text-align:center; }
   .stat b { display:block; font-size:26px; color:var(--blue); }
   .stat span { color:var(--sub); font-size:13px; }
+  .stat.clickable { cursor:pointer; transition:border-color .15s; }
+  .stat.clickable:hover { border-color:var(--blue); }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:14px; }
   .card h2 { font-size:17px; margin:0 0 8px; }
   .card p { color:var(--sub); margin:0 0 12px; font-size:14px; }
@@ -29,6 +31,17 @@
   .files { margin:0; padding-left:18px; font-size:14px; }
   .files li { margin:5px 0; }
   footer { text-align:center; color:var(--sub); font-size:12px; margin-top:26px; }
+  .modal-mask { display:none; position:fixed; inset:0; background:rgba(0,0,0,.42); z-index:50; align-items:center; justify-content:center; padding:18px; }
+  .modal-mask.open { display:flex; }
+  .modal { background:#fff; border-radius:16px; width:100%; max-width:760px; max-height:82vh; overflow:auto; padding:20px 22px; position:relative; }
+  .modal h3 { margin:0 0 4px; font-size:18px; }
+  .modal .meta { color:var(--sub); font-size:13px; margin-bottom:14px; }
+  .modal .close { position:absolute; top:14px; right:14px; border:1px solid var(--line); background:#fff; border-radius:7px; padding:4px 10px; cursor:pointer; font-size:13px; }
+  .grp { margin-bottom:14px; }
+  .grp h4 { margin:0 0 8px; font-size:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { background:#f1f2f4; border-radius:6px; padding:3px 8px; font-size:12px; color:var(--ink); word-break:break-all; }
+  .loading { color:var(--sub); font-size:13px; padding:10px 0; }
 </style>
 </head>
 <body>
@@ -39,9 +52,9 @@
   </header>
 
   <div class="stats">
-    <div class="stat"><b id="s-live">0</b><span>直播频道</span></div>
-    <div class="stat"><b id="s-vod">153</b><span>点播站</span></div>
-    <div class="stat"><b id="s-repos">3</b><span>源仓</span></div>
+    <div class="stat clickable" id="card-live"><b id="s-live">0</b><span>直播频道</span></div>
+    <div class="stat clickable" id="card-vod"><b id="s-vod">153</b><span>点播站</span></div>
+    <div class="stat clickable" id="card-repos"><b id="s-repos">3</b><span>源仓</span></div>
   </div>
 
   <div class="card">
@@ -91,9 +104,8 @@
       <li><b>/vod</b> — 点播源清单（多仓索引，与 <code>/config.all.json</code> 相同）</li>
       <li><b>/live</b> — 直播源短路径（= <code>/live.m3u</code>，占位，当前为空）</li>
       <li><b>/config.all.json</b> — 点播源原始清单（与 /vod 相同，保留兼容）</li>
-      <li><b>/vod-raw</b> / <b>/vod-relative</b> — raw 直链版 / 相对路径版（新版本应用）</li>
-      <li><b>docs/</b> — 上面这些文件就是本目录（GitHub Pages 发布根）</li>
-      <li><b>packs/</b> — 各子仓配置与源脚本（仓库根，配置里用绝对 raw 地址引用，不随 Pages 发布）</li>
+      <li><b>/vod-raw</b> / <b>/vod-relative</b> — raw 直链版 / 相对路径版</li>
+      <li><b>/packs/</b> — 各子仓配置与源脚本（lunatv / park / fatcat）</li>
       <li><b>scripts/</b> — 每日同步与统计脚本；<b>web/</b> — 本页面模板</li>
     </ul>
   </div>
@@ -101,16 +113,168 @@
   <footer>猫窝 · MeowTV 聚合源服务 · 每日自动同步</footer>
 </div>
 
+<div class="modal-mask" id="mask">
+  <div class="modal">
+    <button class="close" id="m-close">关闭</button>
+    <h3 id="m-title">清单</h3>
+    <div class="meta" id="m-meta"></div>
+    <div id="m-body"><div class="loading">加载中…</div></div>
+  </div>
+</div>
+
 <script>
-document.querySelectorAll('button.copy').forEach(function (b) {
-  b.addEventListener('click', function () {
-    var el = document.getElementById(b.dataset.copy);
-    navigator.clipboard.writeText(el.textContent.trim()).then(function () {
-      var old = b.textContent; b.textContent = '已复制';
-      setTimeout(function () { b.textContent = old; }, 1200);
-    });
-  });
-});
+  (function () {
+    var REPOS = []
+    var cache = {}
+    var indexReady = fetch('/vod').then(function (r) { return r.json() }).then(function (idx) {
+      REPOS = ((idx && idx.urls) || []).map(function (x, i) {
+        return { name: x.name || ('仓' + (i + 1)), url: x.url, id: 'repo' + i }
+      })
+      return REPOS
+    }).catch(function () { return REPOS })
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    }
+    function openModal(title, meta, body) {
+      document.getElementById('m-title').textContent = title
+      document.getElementById('m-meta').textContent = meta
+      document.getElementById('m-body').innerHTML = body
+      document.getElementById('mask').classList.add('open')
+    }
+    function closeModal() {
+      document.getElementById('mask').classList.remove('open')
+    }
+    document.getElementById('m-close').addEventListener('click', closeModal)
+    document.getElementById('mask').addEventListener('click', function (e) {
+      if (e.target === this) closeModal()
+    })
+
+    function fetchRepo(id) {
+      if (cache[id]) return Promise.resolve(cache[id])
+      var repo = REPOS.filter(function (r) { return r.id === id })[0]
+      if (!repo) return Promise.reject(new Error('no repo'))
+      return fetch(repo.url).then(function (r) { return r.json() }).then(function (d) {
+        cache[id] = d
+        return d
+      })
+    }
+
+    // 统计：运行时从索引 + 各仓拉，源更新后数字自动跟上
+    indexReady.then(function (repos) {
+      return Promise.all(repos.map(function (r) {
+        return fetchRepo(r.id).catch(function () { return null })
+      }).concat([
+        fetch('/live').then(function (r) { return r.text() }).catch(function () { return '' })
+      ])).then(function (res) {
+        var sites = 0
+        for (var i = 0; i < repos.length; i++) {
+          if (res[i] && res[i].sites) sites += res[i].sites.length
+        }
+        var lives = (res[repos.length].match(/^#EXTINF/gm) || []).length
+        document.getElementById('s-vod').textContent = sites || '—'
+        document.getElementById('s-live').textContent = lives || '—'
+        document.getElementById('s-repos').textContent = repos.length || '—'
+      })
+    })
+
+    function renderVod() {
+      document.getElementById('m-body').innerHTML = '<div class="loading">加载中…</div>'
+      Promise.all(REPOS.map(function (r) {
+        return fetchRepo(r.id).catch(function () { return null })
+      })).then(function (ds) {
+        var html = ''
+        ds.forEach(function (d, i) {
+          var sites = (d && d.sites) || []
+          var names = sites.map(function (s) { return s.name || s.key })
+          html += '<div class="grp"><h4>' + esc(REPOS[i].name) + ' · ' + names.length + ' 站</h4><div class="chips">'
+          html += names.map(function (n) { return '<span class="chip">' + esc(n) + '</span>' }).join('')
+          html += '</div></div>'
+        })
+        document.getElementById('m-body').innerHTML = html || '<div class="loading">清单拉取失败</div>'
+      })
+    }
+
+    function renderLive() {
+      document.getElementById('m-body').innerHTML = '<div class="loading">加载中…</div>'
+      fetch('/live').then(function (r) { return r.text() }).then(function (t) {
+        var groups = {}
+        var cur = '未分组'
+        t.split('\n').forEach(function (line) {
+          if (line.indexOf('#EXTINF') === 0) {
+            var g = /group-title="([^"]*)"/.exec(line)
+            var name = line.slice(line.lastIndexOf(',') + 1).trim()
+            if (g) cur = g[1]
+            if (name) { (groups[cur] = groups[cur] || []).push(name) }
+          }
+        })
+        var html = ''
+        Object.keys(groups).forEach(function (g) {
+          html += '<div class="grp"><h4>' + esc(g) + ' · ' + groups[g].length + ' 台</h4><div class="chips">'
+          html += groups[g].map(function (n) { return '<span class="chip">' + esc(n) + '</span>' }).join('')
+          html += '</div></div>'
+        })
+        document.getElementById('m-body').innerHTML = html || '<div class="loading">直播清单为空（占位）</div>'
+      })
+    }
+
+    function renderRepos() {
+      Promise.all(REPOS.map(function (r) {
+        return fetchRepo(r.id).catch(function () { return null })
+      })).then(function (ds) {
+        var html = ''
+        ds.forEach(function (d, i) {
+          var n = d && d.sites ? d.sites.length : 0
+          html += '<div class="grp"><h4>' + esc(REPOS[i].name) + ' · ' + n + ' 站</h4><div class="chips">'
+          html += '<span class="chip">' + esc(REPOS[i].url) + '</span>'
+          html += '</div></div>'
+        })
+        document.getElementById('m-body').innerHTML = html || '<div class="loading">加载中…</div>'
+      })
+    }
+
+    document.getElementById('card-live').addEventListener('click', function () {
+      openModal('直播台清单', '直播源（当前占位）', '<div class="loading">加载中…</div>')
+      renderLive()
+    })
+    document.getElementById('card-vod').addEventListener('click', function () {
+      openModal('点播站清单', '各仓站点，导入 /vod 后可在「源」里切换', '<div class="loading">加载中…</div>')
+      renderVod()
+    })
+    document.getElementById('card-repos').addEventListener('click', function () {
+      openModal('源仓详情', '多仓索引结构', '<div class="loading">加载中…</div>')
+      renderRepos()
+    })
+
+    Array.prototype.forEach.call(document.querySelectorAll('button.copy'), function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault()
+        e.stopPropagation()
+        var el = document.getElementById(btn.getAttribute('data-copy'))
+        var text = el ? el.textContent.trim() : ''
+        var done = function () {
+          var old = btn.textContent
+          btn.textContent = '已复制'
+          setTimeout(function () { btn.textContent = old }, 1200)
+        }
+        function fallback() {
+          var ta = document.createElement('textarea')
+          ta.value = text
+          ta.style.position = 'fixed'
+          ta.style.opacity = '0'
+          document.body.appendChild(ta)
+          ta.select()
+          try { document.execCommand('copy'); done() } catch (_) {}
+          document.body.removeChild(ta)
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback)
+        } else {
+          fallback()
+        }
+      })
+    })
+  })()
 </script>
 </body>
 </html>
