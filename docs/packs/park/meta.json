@@ -1,8 +1,8 @@
 {
   "synced_date": "2026-12-12",
   "upstream_index": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/sources/index.json",
-  "upstream_source_count": 84,
-  "synced_count": 84,
+  "upstream_source_count": 85,
+  "synced_count": 85,
   "skipped": [],
   "note": "index.json 为文件名数组，<key>.js 均为 Park.register 格式源脚本，猫窝 park-sources 规范（ApiServer.syncParkSources）可直接读取；每个源已按上游 sha256 校验。"
 }

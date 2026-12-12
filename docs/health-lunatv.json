@@ -1,11 +1,11 @@
 {
- "probed_at": "2026-12-12T05:15:10Z",
+ "probed_at": "2026-12-12T05:16:41Z",
  "total": 69,
- "usable": 54,
+ "usable": 57,
  "packs": {
   "lunatv": {
    "total": 69,
-   "usable": 54
+   "usable": 57
   }
  },
  "sites": [
@@ -15,7 +15,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1119,
+   "ms": 522,
    "msg": ""
   },
   {
@@ -24,17 +24,17 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1058,
+   "ms": 383,
    "msg": ""
   },
   {
    "key": "360zy.com",
    "name": "🎬360 资源",
    "pack": "lunatv",
-   "ok": false,
-   "n": 0,
-   "ms": 5241,
-   "msg": "<urlopen error [Errno 2] No such file or directory>"
+   "ok": true,
+   "n": 20,
+   "ms": 296,
+   "msg": ""
   },
   {
    "key": "91md.me",
@@ -42,7 +42,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 30,
-   "ms": 894,
+   "ms": 238,
    "msg": ""
   },
   {
@@ -51,7 +51,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 50,
-   "ms": 2478,
+   "ms": 568,
    "msg": ""
   },
   {
@@ -60,7 +60,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 50,
-   "ms": 1338,
+   "ms": 700,
    "msg": ""
   },
   {
@@ -69,7 +69,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 2735,
+   "ms": 176,
    "msg": ""
   },
   {
@@ -78,7 +78,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 2640,
+   "ms": 365,
    "msg": ""
   },
   {
@@ -87,7 +87,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 5671,
+   "ms": 648,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -96,7 +96,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1284,
+   "ms": 475,
    "msg": ""
   },
   {
@@ -105,7 +105,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 2232,
+   "ms": 895,
    "msg": ""
   },
   {
@@ -114,7 +114,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 10,
-   "ms": 865,
+   "ms": 260,
    "msg": ""
   },
   {
@@ -123,7 +123,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 10,
-   "ms": 1113,
+   "ms": 182,
    "msg": ""
   },
   {
@@ -132,7 +132,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 1570,
+   "ms": 349,
    "msg": "HTTP Error 404: Not Found"
   },
   {
@@ -141,7 +141,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1050,
+   "ms": 921,
    "msg": ""
   },
   {
@@ -150,7 +150,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 4264,
+   "ms": 563,
    "msg": ""
   },
   {
@@ -159,7 +159,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1315,
+   "ms": 1711,
    "msg": ""
   },
   {
@@ -168,7 +168,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 847,
+   "ms": 435,
    "msg": ""
   },
   {
@@ -177,7 +177,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 1923,
+   "ms": 2012,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -186,8 +186,8 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 686,
-   "msg": "<urlopen error [Errno 2] No such file or directory>"
+   "ms": 201,
+   "msg": "<urlopen error [Errno -5] No address associated with hostname>"
   },
   {
    "key": "didizy.com",
@@ -195,7 +195,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1422,
+   "ms": 271,
    "msg": ""
   },
   {
@@ -204,7 +204,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1453,
+   "ms": 235,
    "msg": ""
   },
   {
@@ -213,17 +213,17 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1760,
+   "ms": 517,
    "msg": ""
   },
   {
    "key": "ffzyapi.com",
    "name": "🎬非凡资源",
    "pack": "lunatv",
-   "ok": false,
-   "n": 0,
-   "ms": 5236,
-   "msg": "<urlopen error [Errno 2] No such file or directory>"
+   "ok": true,
+   "n": 20,
+   "ms": 1036,
+   "msg": ""
   },
   {
    "key": "fhapi9.com",
@@ -231,7 +231,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 825,
+   "ms": 557,
    "msg": ""
   },
   {
@@ -240,7 +240,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 50,
-   "ms": 1583,
+   "ms": 918,
    "msg": ""
   },
   {
@@ -249,7 +249,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1022,
+   "ms": 142,
    "msg": ""
   },
   {
@@ -258,7 +258,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 2650,
+   "ms": 350,
    "msg": ""
   },
   {
@@ -267,7 +267,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 3181,
+   "ms": 1838,
    "msg": ""
   },
   {
@@ -276,7 +276,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 2199,
+   "ms": 161,
    "msg": ""
   },
   {
@@ -285,7 +285,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1100,
+   "ms": 198,
    "msg": ""
   },
   {
@@ -294,7 +294,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 6982,
+   "ms": 198,
    "msg": ""
   },
   {
@@ -303,7 +303,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1470,
+   "ms": 414,
    "msg": ""
   },
   {
@@ -312,7 +312,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1175,
+   "ms": 1060,
    "msg": ""
   },
   {
@@ -321,7 +321,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 1932,
+   "ms": 1682,
    "msg": "HTTP Error 404: Not Found"
   },
   {
@@ -330,17 +330,17 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 2166,
+   "ms": 1395,
    "msg": ""
   },
   {
    "key": "mtzy.me",
    "name": "🎬茅台资源",
    "pack": "lunatv",
-   "ok": false,
-   "n": 0,
-   "ms": 6462,
-   "msg": "<urlopen error [Errno 2] No such file or directory>"
+   "ok": true,
+   "n": 20,
+   "ms": 1422,
+   "msg": ""
   },
   {
    "key": "p2100.net",
@@ -348,7 +348,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 2360,
+   "ms": 71,
    "msg": "HTTP Error 403: Forbidden"
   },
   {
@@ -357,7 +357,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 1142,
+   "ms": 323,
    "msg": "空列表"
   },
   {
@@ -366,7 +366,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1073,
+   "ms": 498,
    "msg": ""
   },
   {
@@ -375,7 +375,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1565,
+   "ms": 1006,
    "msg": ""
   },
   {
@@ -384,7 +384,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1431,
+   "ms": 418,
    "msg": ""
   },
   {
@@ -393,8 +393,8 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 482,
-   "msg": "<urlopen error [Errno 2] No such file or directory>"
+   "ms": 83,
+   "msg": "<urlopen error [Errno -2] Name or service not known>"
   },
   {
    "key": "suonizy.net",
@@ -402,7 +402,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 856,
+   "ms": 417,
    "msg": ""
   },
   {
@@ -411,7 +411,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 2393,
+   "ms": 953,
    "msg": ""
   },
   {
@@ -420,7 +420,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 4088,
+   "ms": 705,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -429,7 +429,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1203,
+   "ms": 387,
    "msg": ""
   },
   {
@@ -438,7 +438,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1367,
+   "ms": 184,
    "msg": ""
   },
   {
@@ -447,7 +447,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 2570,
+   "ms": 1029,
    "msg": ""
   },
   {
@@ -456,7 +456,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1939,
+   "ms": 292,
    "msg": ""
   },
   {
@@ -465,7 +465,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 721,
+   "ms": 191,
    "msg": ""
   },
   {
@@ -474,7 +474,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 2148,
+   "ms": 834,
    "msg": ""
   },
   {
@@ -483,7 +483,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 907,
+   "ms": 369,
    "msg": ""
   },
   {
@@ -492,7 +492,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 30,
-   "ms": 1305,
+   "ms": 891,
    "msg": ""
   },
   {
@@ -501,7 +501,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 718,
+   "ms": 529,
    "msg": ""
   },
   {
@@ -510,7 +510,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 945,
+   "ms": 675,
    "msg": ""
   },
   {
@@ -519,7 +519,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 909,
+   "ms": 304,
    "msg": ""
   },
   {
@@ -528,7 +528,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 2246,
+   "ms": 1839,
    "msg": ""
   },
   {
@@ -537,7 +537,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 2137,
+   "ms": 1008,
    "msg": ""
   },
   {
@@ -546,7 +546,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 1923,
+   "ms": 647,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -555,7 +555,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 2698,
+   "ms": 578,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -564,8 +564,8 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 367,
-   "msg": "<urlopen error [Errno 2] No such file or directory>"
+   "ms": 72,
+   "msg": "<urlopen error [Errno -2] Name or service not known>"
   },
   {
    "key": "xiaojizy.live",
@@ -573,7 +573,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1666,
+   "ms": 436,
    "msg": ""
   },
   {
@@ -582,7 +582,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 722,
+   "ms": 627,
    "msg": ""
   },
   {
@@ -591,7 +591,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1296,
+   "ms": 197,
    "msg": ""
   },
   {
@@ -600,7 +600,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 919,
+   "ms": 434,
    "msg": ""
   },
   {
@@ -609,7 +609,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1910,
+   "ms": 520,
    "msg": ""
   },
   {
@@ -618,7 +618,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 539,
+   "ms": 413,
    "msg": ""
   },
   {
@@ -627,7 +627,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1697,
+   "ms": 468,
    "msg": ""
   }
  ]

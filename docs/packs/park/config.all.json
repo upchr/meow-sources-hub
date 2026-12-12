@@ -443,6 +443,13 @@
       "searchable": 1
     },
     {
+      "key": "shuishi",
+      "name": "睡时游戏站",
+      "type": 3,
+      "api": "park:shuishi",
+      "searchable": 1
+    },
+    {
       "key": "sinparty",
       "name": "SinParty",
       "type": 3,
