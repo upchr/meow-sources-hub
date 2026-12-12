@@ -56,8 +56,12 @@ def health_line() -> str:
         return ""
     if not h.get("total"):
         return ""
-    return ("| 实测可用（Park） | " + str(h["usable"]) + "/" + str(h["total"])
-            + "（" + str(h["poster"]) + " 有海报 · " + str(h.get("probed_at", ""))[:10] + "） |" + NL)
+    parts = []
+    for k, v in (h.get("packs") or {}).items():
+        parts.append(k + " " + str(v.get("usable")) + "/" + str(v.get("total")))
+    detail = ("（" + " · ".join(parts) + "）") if parts else ""
+    return ("| 实测可用（点播） | " + str(h["usable"]) + "/" + str(h["total"]) + detail
+            + " · " + str(h.get("probed_at", ""))[:10] + " |" + NL)
 
 
 def main() -> int:

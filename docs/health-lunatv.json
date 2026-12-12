@@ -1,0 +1,634 @@
+{
+ "probed_at": "2026-12-12T05:15:10Z",
+ "total": 69,
+ "usable": 54,
+ "packs": {
+  "lunatv": {
+   "total": 69,
+   "usable": 54
+  }
+ },
+ "sites": [
+  {
+   "key": "1080zyk4.com",
+   "name": "🎬优质资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1119,
+   "msg": ""
+  },
+  {
+   "key": "155zy2.com",
+   "name": "🔞155-资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1058,
+   "msg": ""
+  },
+  {
+   "key": "360zy.com",
+   "name": "🎬360 资源",
+   "pack": "lunatv",
+   "ok": false,
+   "n": 0,
+   "ms": 5241,
+   "msg": "<urlopen error [Errno 2] No such file or directory>"
+  },
+  {
+   "key": "91md.me",
+   "name": "🔞麻豆视频",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 30,
+   "ms": 894,
+   "msg": ""
+  },
+  {
+   "key": "Naixxzy.com",
+   "name": "🔞奶香资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 50,
+   "ms": 2478,
+   "msg": ""
+  },
+  {
+   "key": "aosikazy.com",
+   "name": "🔞-奥斯卡-",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 50,
+   "ms": 1338,
+   "msg": ""
+  },
+  {
+   "key": "api.guangsuapi.com",
+   "name": "🎬光速资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 2735,
+   "msg": ""
+  },
+  {
+   "key": "api.ukuapi88.com",
+   "name": "🎬U酷影视",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 2640,
+   "msg": ""
+  },
+  {
+   "key": "api.wwzy.tv",
+   "name": "🎬旺旺资源",
+   "pack": "lunatv",
+   "ok": false,
+   "n": 0,
+   "ms": 5671,
+   "msg": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "key": "apidanaizi.com",
+   "name": "🔞-大奶子-",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1284,
+   "msg": ""
+  },
+  {
+   "key": "apilj.com",
+   "name": "🔞辣椒资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 2232,
+   "msg": ""
+  },
+  {
+   "key": "apilsbzy1.com",
+   "name": "🔞-老色逼-",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 10,
+   "ms": 865,
+   "msg": ""
+  },
+  {
+   "key": "apiyutu.com",
+   "name": "🔞玉兔资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 10,
+   "ms": 1113,
+   "msg": ""
+  },
+  {
+   "key": "bdzy1.com",
+   "name": "🎬百度云zy",
+   "pack": "lunatv",
+   "ok": false,
+   "n": 0,
+   "ms": 1570,
+   "msg": "HTTP Error 404: Not Found"
+  },
+  {
+   "key": "bfzy.tv",
+   "name": "🎬暴风资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1050,
+   "msg": ""
+  },
+  {
+   "key": "caiji.moduapi.cc",
+   "name": "🎬魔都动漫",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 4264,
+   "msg": ""
+  },
+  {
+   "key": "cj.lzcaiji.com",
+   "name": "🎬量子资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1315,
+   "msg": ""
+  },
+  {
+   "key": "ckzy.me",
+   "name": "🔞 CK-资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 847,
+   "msg": ""
+  },
+  {
+   "key": "dadizy11.com",
+   "name": "🔞大地资源",
+   "pack": "lunatv",
+   "ok": false,
+   "n": 0,
+   "ms": 1923,
+   "msg": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "key": "dbzy.tv",
+   "name": "🎬豆瓣资源",
+   "pack": "lunatv",
+   "ok": false,
+   "n": 0,
+   "ms": 686,
+   "msg": "<urlopen error [Errno 2] No such file or directory>"
+  },
+  {
+   "key": "didizy.com",
+   "name": "🔞滴滴资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1422,
+   "msg": ""
+  },
+  {
+   "key": "doudouzy.com",
+   "name": "🔞豆豆资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1453,
+   "msg": ""
+  },
+  {
+   "key": "dyttzyapi.com",
+   "name": "🎬电影天堂",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1760,
+   "msg": ""
+  },
+  {
+   "key": "ffzyapi.com",
+   "name": "🎬非凡资源",
+   "pack": "lunatv",
+   "ok": false,
+   "n": 0,
+   "ms": 5236,
+   "msg": "<urlopen error [Errno 2] No such file or directory>"
+  },
+  {
+   "key": "fhapi9.com",
+   "name": "🔞番号资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 825,
+   "msg": ""
+  },
+  {
+   "key": "heiliaozy.cc",
+   "name": "🔞黑料资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 50,
+   "ms": 1583,
+   "msg": ""
+  },
+  {
+   "key": "hsckzy.xyz",
+   "name": "🔞黄色仓库",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1022,
+   "msg": ""
+  },
+  {
+   "key": "ikunzy.com",
+   "name": "🎬iKun资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 2650,
+   "msg": ""
+  },
+  {
+   "key": "iqiyizyapi.com",
+   "name": "🎬-爱奇艺-",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 3181,
+   "msg": ""
+  },
+  {
+   "key": "jinyingzy.com",
+   "name": "🎬金鹰点播",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 2199,
+   "msg": ""
+  },
+  {
+   "key": "jkunzyapi.com",
+   "name": "🔞jkun资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1100,
+   "msg": ""
+  },
+  {
+   "key": "jszyapi.com",
+   "name": "🎬极速资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 6982,
+   "msg": ""
+  },
+  {
+   "key": "kuaichezy.com",
+   "name": "🎬快车资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1470,
+   "msg": ""
+  },
+  {
+   "key": "lbapi9.com",
+   "name": "🔞乐播资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1175,
+   "msg": ""
+  },
+  {
+   "key": "lovedan.net",
+   "name": "🎬艾旦影视",
+   "pack": "lunatv",
+   "ok": false,
+   "n": 0,
+   "ms": 1932,
+   "msg": "HTTP Error 404: Not Found"
+  },
+  {
+   "key": "lzizy.net",
+   "name": "🎬量子影视",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 2166,
+   "msg": ""
+  },
+  {
+   "key": "mtzy.me",
+   "name": "🎬茅台资源",
+   "pack": "lunatv",
+   "ok": false,
+   "n": 0,
+   "ms": 6462,
+   "msg": "<urlopen error [Errno 2] No such file or directory>"
+  },
+  {
+   "key": "p2100.net",
+   "name": "🎬飘零资源",
+   "pack": "lunatv",
+   "ok": false,
+   "n": 0,
+   "ms": 2360,
+   "msg": "HTTP Error 403: Forbidden"
+  },
+  {
+   "key": "semaozy1.com",
+   "name": "🔞色猫资源",
+   "pack": "lunatv",
+   "ok": false,
+   "n": 0,
+   "ms": 1142,
+   "msg": "空列表"
+  },
+  {
+   "key": "shandianzy.com",
+   "name": "🎬闪电资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1073,
+   "msg": ""
+  },
+  {
+   "key": "shayuapi.com",
+   "name": "🔞鲨鱼资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1565,
+   "msg": ""
+  },
+  {
+   "key": "slapibf.com",
+   "name": "🔞森林资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1431,
+   "msg": ""
+  },
+  {
+   "key": "souavzyw.com",
+   "name": "🔞souavZY",
+   "pack": "lunatv",
+   "ok": false,
+   "n": 0,
+   "ms": 482,
+   "msg": "<urlopen error [Errno 2] No such file or directory>"
+  },
+  {
+   "key": "suonizy.net",
+   "name": "🎬索尼资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 856,
+   "msg": ""
+  },
+  {
+   "key": "thzy8.me",
+   "name": "🔞桃花资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 2393,
+   "msg": ""
+  },
+  {
+   "key": "wolongzyw.com",
+   "name": "🎬卧龙资源",
+   "pack": "lunatv",
+   "ok": false,
+   "n": 0,
+   "ms": 4088,
+   "msg": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "key": "wujinzy.com",
+   "name": "🎬无尽影视",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1203,
+   "msg": ""
+  },
+  {
+   "key": "wujinzy.me",
+   "name": "🎬无尽资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1367,
+   "msg": ""
+  },
+  {
+   "key": "www.haohuazy.com",
+   "name": "🎬豪华资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 2570,
+   "msg": ""
+  },
+  {
+   "key": "www.hongniuzy.com",
+   "name": "🎬红牛资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1939,
+   "msg": ""
+  },
+  {
+   "key": "www.huyaapi.com",
+   "name": "🎬虎牙资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 721,
+   "msg": ""
+  },
+  {
+   "key": "www.jingpinx.com",
+   "name": "🔞精品资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 2148,
+   "msg": ""
+  },
+  {
+   "key": "www.kxgav.com",
+   "name": "🔞白嫖资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 907,
+   "msg": ""
+  },
+  {
+   "key": "www.maoyanzy.com",
+   "name": "🎬猫眼资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 30,
+   "ms": 1305,
+   "msg": ""
+  },
+  {
+   "key": "www.moduzy.net",
+   "name": "🎬魔都资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 718,
+   "msg": ""
+  },
+  {
+   "key": "www.msnii.com",
+   "name": "🔞-美少女-",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 945,
+   "msg": ""
+  },
+  {
+   "key": "www.pgxdy.com",
+   "name": "🔞-黄AVZY",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 909,
+   "msg": ""
+  },
+  {
+   "key": "www.ryzyw.com",
+   "name": "🎬如意资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 2246,
+   "msg": ""
+  },
+  {
+   "key": "www.subozy.com",
+   "name": "🎬速播资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 2137,
+   "msg": ""
+  },
+  {
+   "key": "www.xxibaozyw.com",
+   "name": "🔞细胞资源",
+   "pack": "lunatv",
+   "ok": false,
+   "n": 0,
+   "ms": 1923,
+   "msg": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "key": "wwzy.tv",
+   "name": "🎬旺旺短剧",
+   "pack": "lunatv",
+   "ok": false,
+   "n": 0,
+   "ms": 2698,
+   "msg": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "key": "xiangjiaozyw.com",
+   "name": "🔞香蕉资源",
+   "pack": "lunatv",
+   "ok": false,
+   "n": 0,
+   "ms": 367,
+   "msg": "<urlopen error [Errno 2] No such file or directory>"
+  },
+  {
+   "key": "xiaojizy.live",
+   "name": "🔞小鸡资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1666,
+   "msg": ""
+  },
+  {
+   "key": "xingba111.com",
+   "name": "🔞杏吧资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 722,
+   "msg": ""
+  },
+  {
+   "key": "xinlangapi.com",
+   "name": "🎬新浪资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1296,
+   "msg": ""
+  },
+  {
+   "key": "yayazy3.com",
+   "name": "🎬鸭鸭资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 919,
+   "msg": ""
+  },
+  {
+   "key": "yhzy.cc",
+   "name": "🎬樱花资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1910,
+   "msg": ""
+  },
+  {
+   "key": "zuida.xyz",
+   "name": "🎬最大资源",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 539,
+   "msg": ""
+  },
+  {
+   "key": "zuidazy.co",
+   "name": "🎬最大点播",
+   "pack": "lunatv",
+   "ok": true,
+   "n": 20,
+   "ms": 1697,
+   "msg": ""
+  }
+ ]
+}

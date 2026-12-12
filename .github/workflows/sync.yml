@@ -35,6 +35,30 @@ jobs:
       - name: 生成发布目录 docs/（GitHub Pages 根）
         run: python3 scripts/build_docs.py
 
+      # ── 探测：LunaTV 纯 HTTP，不需要引擎 ────────────────────────────
+      - name: 探测 LunaTV 站（纯 HTTP）
+        run: python3 scripts/probe.py --kind lunatv --out docs/health-lunatv.json
+        continue-on-error: true
+
+      # ── 探测：Park 走引擎，需要主仓 server/drpy ─────────────────────
+      - name: 检出 Park 引擎（主仓 server/drpy）
+        uses: actions/checkout@v4
+        with:
+          repository: upchr/meow
+          path: meow-src
+          sparse-checkout: server/drpy
+
+      - name: 安装 Park 引擎依赖
+        run: npm ci --omit=dev --prefix meow-src/server/drpy
+
+      - name: 探测 Park 站（引擎直调）
+        run: node scripts/probe_park.mjs
+        continue-on-error: true
+
+      - name: 合并探测结果（→ docs/health.json）
+        run: python3 scripts/merge_health.py
+        continue-on-error: true
+
       - name: 更新 README 统计 + 生成 docs/index.html
         run: python3 scripts/stats.py
 
