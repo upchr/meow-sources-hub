@@ -7,7 +7,7 @@
 <!-- STATS:START -->
 | 指标 | 数量 |
 |---|---|
-| 源仓（多仓索引） | 3 |
+| 源仓（多仓索引） | 4 |
 | 点播站（LunaTV + Park） | 154 |
 | 实测可用（点播） | 96/154（lunatv 57/69 · park 39/85） · 2026-12-12 |
 | 直播频道 | 0（占位，未填充） |
@@ -41,6 +41,7 @@ Pages 与 raw 都有 CDN 缓存（约 5~10 分钟），要即时拿最新版可�
 | `packs/lunatv/` | 69 个苹果CMS直连站（`type:1`，无需 jar） | 每日同步自 [hafrey1/LunaTV-config](https://github.com/hafrey1/LunaTV-config) |
 | `packs/park/` | 84 个 Park 协议源（`park:<key>` + 本仓 `park-sources/`） | 每日同步自 [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) `sources` 分支，每个源按 sha256 校验 |
 | `packs/fatcat/` | 肥猫单仓，外部直接挂载 | http://肥猫.net |
+| `https://6296.kstore.vip/%E5%A4%9A%E4%BB%93` | 肥猫多仓（6 个子仓，41 站），外部直接挂载 | https://6296.kstore.vip/多仓（URL 需编码） |
 | `docs/live.m3u` | 直播源占位，暂不填充 | — |
 
 ## 仓库结构（根目录洁净，代码/资产分目录）

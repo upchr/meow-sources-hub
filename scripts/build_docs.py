@@ -20,7 +20,7 @@ RAW = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs"
 LIVE_PLACEHOLDER = "#EXTM3U\n# 直播源占位：接入后填充频道，CI 统计会自动计入 README\n"
 
 NOTES = (
-    "聚合源 hub：LunaTV源/Park源为每日自动同步的子仓，肥猫为外部源直接挂载。"
+    "聚合源 hub：LunaTV源/Park源为每日自动同步的子仓，肥猫单仓/肥猫多仓为外部源直接挂载（多仓路径需 URL 编码）。"
     "导入时只加载第一个仓，其余在设置页切仓。直播源见 /live（占位）"
 )
 
