@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""统计聚合仓内容并更新 README 的统计块（CI 在 packs/、live/ 变动时调用）。
+"""统计聚合仓内容，更新 README 统计块 + 生成 docs/index.html（Pages 面板）。
 
 统计口径：
-  - 多仓源：config.all.json 的 urls 数量（子仓数）+ 各 packs/*/config.all.json 的 sites 数量
-  - 直播源：live/ 下 *.m3u / *.txt 的频道行数量（当前占位=0）
-更新 README 中 <!-- STATS:START --> / <!-- STATS:END --> 之间的内容。
+  - 源仓：docs/config.all.json 的 urls 数量
+  - 点播站：packs/*/config.all.json 的 sites 数量（fatcat 为外部挂载，不计入）
+  - 直播频道：docs/live.m3u 的频道行（非 # 开头）
 """
 import json
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
+DOCS = ROOT / "docs"
+WEB = ROOT / "web" / "index.html"
 START = "<!-- STATS:START -->"
 END = "<!-- STATS:END -->"
 
@@ -31,9 +33,8 @@ def count_sites(path: Path) -> int:
 
 
 def count_live_channels() -> int:
-    """根目录 live.m3u 是 /live 短路径的单一文件（m3u 频道行 = 非注释行）。"""
     total = 0
-    for f in (ROOT / "live.m3u", ROOT / "live.txt"):
+    for f in (DOCS / "live.m3u", DOCS / "live", DOCS / "live.txt"):
         if not f.exists():
             continue
         for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -44,16 +45,12 @@ def count_live_channels() -> int:
 
 
 def main() -> int:
-    # 顶层多仓索引
-    root_cfg = json.loads((ROOT / "config.all.json").read_text(encoding="utf-8"))
+    root_cfg = json.loads((DOCS / "config.all.json").read_text(encoding="utf-8"))
     depot_count = len(root_cfg.get("urls", []))
 
-    # 各子仓
     packs = []
     for cfg in sorted((ROOT / "packs").glob("*/config.all.json")):
-        name = cfg.parent.name
-        n = count_sites(cfg)
-        packs.append((name, n))
+        packs.append((cfg.parent.name, count_sites(cfg)))
 
     vod_sites = sum(n for name, n in packs if name != "fatcat")
     live_channels = count_live_channels()
@@ -74,14 +71,29 @@ def main() -> int:
     if START not in text or END not in text:
         print("[ERROR] README 缺少 STATS 标记", flush=True)
         return 1
-    new = re.sub(
-        re.escape(START) + r".*?" + re.escape(END), block + END, text, flags=re.S
-    )
+    new = re.sub(re.escape(START) + r".*?" + re.escape(END), block + END, text, flags=re.S)
     if new != text:
         README.write_text(new, encoding="utf-8")
         print("[OK] README 统计块已更新")
     else:
-        print("[OK] 统计无变化")
+        print("[OK] README 统计无变化")
+
+    # Pages 面板：模板 + 统计注入
+    if WEB.exists():
+        html = WEB.read_text(encoding="utf-8")
+        html = re.sub(r'(id="s-live">)\d+(<)', rf'\g<1>{live_channels}\g<2>', html)
+        html = re.sub(r'(id="s-vod">)\d+(<)', rf'\g<1>{vod_sites}\g<2>', html)
+        html = re.sub(r'(id="s-repos">)\d+(<)', rf'\g<1>{depot_count}\g<2>', html)
+        DOCS.mkdir(exist_ok=True)
+        out = DOCS / "index.html"
+        if not out.exists() or out.read_text(encoding="utf-8") != html:
+            out.write_text(html, encoding="utf-8")
+            print("[OK] docs/index.html 已生成")
+        else:
+            print("[OK] docs/index.html 无变化")
+    else:
+        print("[WARN] web/index.html 模板不存在，跳过面板生成")
+
     print(f"[STATS] 源仓={depot_count} 点播站={vod_sites} 直播={live_channels}")
     return 0
 

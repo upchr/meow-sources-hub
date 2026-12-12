@@ -19,6 +19,7 @@ import hashlib
 import json
 import re
 import sys
+import time
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -27,16 +28,25 @@ from pathlib import Path
 INDEX_URL = (
     "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/sources/index.json"
 )
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "packs" / "park" / "park-sources"
 META_FILE = ROOT / "packs" / "park" / "meta.json"
 LOCAL_INDEX = ROOT / "upstream-index.json"  # 本地调试用；CI 里不存在则走网络
 
 
-def fetch(url: str, timeout: int = 30) -> bytes:
+def fetch(url: str, timeout: int = 30, retries: int = 3) -> bytes:
+    """带重试：CI 网络抖动时单条超时会静默丢站（实测 cosplaytele 偶发 timeout）。"""
     req = urllib.request.Request(url, headers={"User-Agent": "meow-park-sources/1.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+    last = None
+    for i in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            if i + 1 < retries:
+                time.sleep(2 * (i + 1))
+    raise last  # type: ignore[misc]
 
 
 def load_index() -> dict:
@@ -128,7 +138,8 @@ def main() -> int:
     print(f"[OK] 生成子仓配置 {pack_file.relative_to(ROOT)}: {len(sites)} 站")
 
     meta = {
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        # 只写日期：同一天多次 CI 不产生纯时间戳噪音（无变化就不该 commit）
+        "synced_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "upstream_index": INDEX_URL,
         "upstream_source_count": len(sources),
         "synced_count": len(names),

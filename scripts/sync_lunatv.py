@@ -25,7 +25,7 @@ UPSTREAM = (
     "https://raw.githubusercontent.com/hafrey1/LunaTV-config/"
     "main/LunaTV-config.json"
 )
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "packs" / "lunatv"
 OUT_FILE = OUT_DIR / "config.all.json"
 META_FILE = OUT_DIR / "meta.json"
@@ -85,7 +85,8 @@ def convert(raw: str) -> tuple[dict, dict]:
 
     standard = sum(1 for s in sites if "/api.php/provide/vod" in s["api"])
     meta = {
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        # 只写日期：同一天多次 CI 不产生纯时间戳噪音（无变化就不该 commit）
+        "synced_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "upstream": UPSTREAM,
         "upstream_cache_time": data.get("cache_time"),
         "sites_total": len(sites),

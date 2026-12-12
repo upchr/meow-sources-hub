@@ -1,0 +1,17 @@
+{
+  "urls": [
+    {
+      "name": "LunaTV源",
+      "url": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/packs/lunatv/config.all.json"
+    },
+    {
+      "name": "Park源",
+      "url": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/packs/park/config.all.json"
+    },
+    {
+      "name": "肥猫",
+      "url": "http://肥猫.net"
+    }
+  ],
+  "notes": "聚合源 hub：LunaTV源/Park源为每日自动同步的子仓（绝对 raw 地址，GitHub Pages 与 raw 均可用），肥猫为外部源直接挂载。导入时只加载第一个仓，其余在设置页切仓。直播源见 /live（占位）"
+}

@@ -2,8 +2,12 @@ name: 每日同步聚合源
 
 on:
   schedule:
-    - cron: '17 0 * * *'   # 每天 UTC 00:17（北京时间 08:17）。避开整点：GitHub 整点 cron 集中排队更易延迟
-  workflow_dispatch:       # 允许手动触发
+    # UTC 01:43 / 13:43（北京 09:43 / 21:43）。
+    # 不用 UTC 0 点：那是全球 cron 洪峰，schedule 事件会被延迟甚至丢弃；
+    # 双时段互为兜底，单次被丢弃下一次还能补上。
+    - cron: '43 1 * * *'
+    - cron: '43 13 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -23,19 +27,16 @@ jobs:
           python-version: '3.11'
 
       - name: 同步 LunaTV 苹果CMS 站（→ packs/lunatv）
-        run: python3 sync_lunatv.py
+        run: python3 scripts/sync_lunatv.py
 
       - name: 同步 Park 源脚本（→ packs/park）
-        run: python3 sync_park.py
+        run: python3 scripts/sync_park.py
 
-      - name: 同步 /vod 短路径（与 config.all.json 保持一致）
-        run: cp config.all.json vod
+      - name: 生成发布目录 docs/（GitHub Pages 根）
+        run: python3 scripts/build_docs.py
 
-      - name: 同步 /live 短路径（与 live.m3u 保持一致）
-        run: cp live.m3u live
-
-      - name: 更新 README 统计
-        run: python3 stats.py
+      - name: 更新 README 统计 + 生成 docs/index.html
+        run: python3 scripts/stats.py
 
       - name: 仅当有变化时提交
         run: |
