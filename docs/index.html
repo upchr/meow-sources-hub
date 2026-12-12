@@ -244,12 +244,16 @@
         ds.forEach(function (d, i) {
           var sites = (d && d.sites) || []
           var subs = (d && d.urls) || []
-          var n = sites.length || subs.length
-          var unit = sites.length ? ' 站' : (subs.length ? ' 个子仓' : ' 站')
+          // 有站点列表 = 站数；有多仓索引 = 子仓数；fetch 失败（肥猫单仓是 HTML）= 外部源
+          var label
+          if (sites.length) label = sites.length + ' 站'
+          else if (subs.length) label = subs.length + ' 个子仓'
+          else if (!d) label = '外部源'
+          else label = '0 站'
           // 配置里 /多仓 必须存 URL 编码（原样中文服务端 404），显示时解码
           var url = REPOS[i].url
           try { url = decodeURIComponent(url) } catch (_) {}
-          html += '<div class="grp"><h4>' + esc(REPOS[i].name) + ' · ' + n + unit + '</h4><div class="chips">'
+          html += '<div class="grp"><h4>' + esc(REPOS[i].name) + ' · ' + label + '</h4><div class="chips">'
           html += '<span class="chip">' + esc(url) + '</span>'
           html += '</div></div>'
         })
