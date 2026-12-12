@@ -30,18 +30,22 @@
 - **Web / PC**：设置 → 搜索与源 → 配置源 → 粘贴点播地址 → 导入；直播在「直播 → 源管理 → 添加」粘贴直播地址。
 - **TV**：设置 → 本机执行 → 配置地址填点播 URL → 点「导入到本机」。
 
-`/vod` / `/live` 是短路径；另提供相对路径版 `/vod-relative`（入口与子仓同域）。导入后是多仓结构，只加载第一个仓，其余在「多仓探测」里切换。
+`/vod` / `/live` 是短路径；另提供相对路径版 `/vod-relative`（入口与子仓同域）。导入后是多仓结构：读取会列出全部仓并探测，挑一个仓导入；同一时刻只有一个仓生效。
 
 Pages 与 raw 都有 CDN 缓存（约 5~10 分钟），要即时拿最新版可在地址后加 `?t=$(date +%s)`。
+
+> **代理边界**：导入时的读取、子仓配置和 jar 下载由**猫窝后端**发起，后端代理会生效；
+> 浏览器打开本说明页或直接访问 GitHub Pages 属于前端网络，应用内代理管不到。
+> Pages / raw 都不通时，改用 `chrplus/meow-sources` 镜像或自建。
 
 ## 子仓说明
 
 | 子仓 | 内容 | 上游 |
 |---|---|---|
 | `packs/lunatv/` | 69 个苹果CMS直连站（`type:1`，无需 jar） | 每日同步自 [hafrey1/LunaTV-config](https://github.com/hafrey1/LunaTV-config) |
-| `packs/park/` | 84 个 Park 协议源（`park:<key>` + 本仓 `park-sources/`） | 每日同步自 [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) `sources` 分支，每个源按 sha256 校验 |
-| `packs/fatcat/` | 肥猫单仓，外部直接挂载 | http://肥猫.net |
-| `https://6296.kstore.vip/%E5%A4%9A%E4%BB%93` | 肥猫多仓（6 个子仓，41 站），外部直接挂载 | https://6296.kstore.vip/多仓（URL 需编码） |
+| `packs/park/` | 85 个 Park 协议源（`park:<key>` + 本仓 `park-sources/`） | 每日同步自 [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) `sources` 分支，每个源按 sha256 校验 |
+| `packs/fatcat/` | 肥猫单仓，外部直接挂载（实测 41 站） | http://肥猫.net |
+| `https://6296.kstore.vip/%E5%A4%9A%E4%BB%93` | 肥猫多仓（6 个子仓），外部直接挂载 | https://6296.kstore.vip/多仓（URL 需编码） |
 | `docs/live.m3u` | 直播源占位，暂不填充 | — |
 
 ## 仓库结构（根目录洁净，代码/资产分目录）
