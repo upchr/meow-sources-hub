@@ -186,7 +186,9 @@
           if (res[i] && res[i].sites) sites += res[i].sites.length
         }
         var lives = (res[repos.length].match(/^#EXTINF/gm) || []).length
-        document.getElementById('s-vod').textContent = sites || '—'
+        // health.json 到了就优先显示"实测可用"，别再被仓站点数覆盖
+        document.getElementById('s-vod').textContent =
+          (HEALTH && HEALTH.total) ? (HEALTH.usable + '/' + HEALTH.total) : (sites || '—')
         document.getElementById('s-live').textContent = lives || '—'
         document.getElementById('s-repos').textContent = repos.length || '—'
       })
