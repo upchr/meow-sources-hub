@@ -26,7 +26,7 @@ UPSTREAM = (
     "main/LunaTV-config.json"
 )
 ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = ROOT / "packs" / "lunatv"
+OUT_DIR = ROOT / "docs" / "packs" / "lunatv"
 OUT_FILE = OUT_DIR / "config.all.json"
 META_FILE = OUT_DIR / "meta.json"
 LOCAL_INPUT = ROOT / "LunaTV-config.json"  # 本地调试用；CI 里不存在则走网络

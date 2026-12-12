@@ -592,6 +592,6 @@
   ],
   "lives": [],
   "parses": [],
-  "parkSources": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/packs/park/park-sources",
+  "parkSources": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/packs/park/park-sources",
   "notes": "Park 协议子仓：源脚本每日同步自上游，Park.register 格式，每个已按 sha256 校验"
 }

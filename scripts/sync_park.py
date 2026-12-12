@@ -29,8 +29,8 @@ INDEX_URL = (
     "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/sources/index.json"
 )
 ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = ROOT / "packs" / "park" / "park-sources"
-META_FILE = ROOT / "packs" / "park" / "meta.json"
+OUT_DIR = ROOT / "docs" / "packs" / "park" / "park-sources"
+META_FILE = ROOT / "docs" / "packs" / "park" / "meta.json"
 LOCAL_INDEX = ROOT / "upstream-index.json"  # 本地调试用；CI 里不存在则走网络
 
 
