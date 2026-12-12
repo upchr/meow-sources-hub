@@ -30,6 +30,8 @@
   .note { background:#fffbeb; border-left:3px solid #f59e0b; padding:10px 12px; margin-top:12px; font-size:13px; color:#78500a; }
   .files { margin:0; padding-left:18px; font-size:14px; }
   .files li { margin:5px 0; }
+  .files a { color:var(--blue); text-decoration:none; }
+  .files a:hover { text-decoration:underline; }
   footer { text-align:center; color:var(--sub); font-size:12px; margin-top:26px; }
   .modal-mask { display:none; position:fixed; inset:0; background:rgba(0,0,0,.42); z-index:50; align-items:center; justify-content:center; padding:18px; }
   .modal-mask.open { display:flex; }
@@ -107,6 +109,15 @@
       <li><b>/vod-raw</b> / <b>/vod-relative</b> — raw 直链版 / 相对路径版</li>
       <li><b>/packs/</b> — 各子仓配置与源脚本（lunatv / park / fatcat）</li>
       <li><b>scripts/</b> — 每日同步与统计脚本；<b>web/</b> — 本页面模板</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>相关链接</h2>
+    <ul class="files">
+      <li><a href="https://github.com/upchr/meow-sources-hub" target="_blank" rel="noopener">聚合源仓库</a> — 本仓源码与 CI</li>
+      <li><a href="https://github.com/upchr/meow" target="_blank" rel="noopener">猫窝主仓库</a> — 客户端 / 服务端源码</li>
+      <li><a href="https://upchr.github.io/meow/" target="_blank" rel="noopener">猫窝文档站</a> — 安装、配置、源包说明</li>
     </ul>
   </div>
 
