@@ -117,7 +117,7 @@ def main() -> int:
     # {parkSrc}/index.json，不做相对路径解析；写相对路径会失败。
     # 用固定 GitHub raw 地址（本仓库发布产物所在处），任何部署形态都能拉到。
     PARK_SOURCES_URL = (
-        "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/packs/park/park-sources"
+        "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/packs/park/park-sources"
     )
     sites = []
     for fn in names:

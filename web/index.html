@@ -52,6 +52,11 @@
       <span class="url" id="u-vod">https://upchr.github.io/meow-sources-hub/vod</span>
       <button class="copy" data-copy="u-vod">复制</button>
     </div>
+    <div class="entry" style="margin-top:8px">
+      <span class="tag" style="background:#6b7280">直链</span>
+      <span class="url" id="u-vod-raw">https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/vod-raw</span>
+      <button class="copy" data-copy="u-vod-raw">复制</button>
+    </div>
   </div>
 
   <div class="card">
@@ -61,6 +66,11 @@
       <span class="tag">直播</span>
       <span class="url" id="u-live">https://upchr.github.io/meow-sources-hub/live</span>
       <button class="copy" data-copy="u-live">复制</button>
+    </div>
+    <div class="entry" style="margin-top:8px">
+      <span class="tag" style="background:#6b7280">直链</span>
+      <span class="url" id="u-live-raw">https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live.m3u</span>
+      <button class="copy" data-copy="u-live-raw">复制</button>
     </div>
   </div>
 
@@ -81,6 +91,7 @@
       <li><b>/vod</b> — 点播源清单（多仓索引，与 <code>/config.all.json</code> 相同）</li>
       <li><b>/live</b> — 直播源短路径（= <code>/live.m3u</code>，占位，当前为空）</li>
       <li><b>/config.all.json</b> — 点播源原始清单（与 /vod 相同，保留兼容）</li>
+      <li><b>/vod-raw</b> / <b>/vod-relative</b> — raw 直链版 / 相对路径版（新版本应用）</li>
       <li><b>docs/</b> — 上面这些文件就是本目录（GitHub Pages 发布根）</li>
       <li><b>packs/</b> — 各子仓配置与源脚本（仓库根，配置里用绝对 raw 地址引用，不随 Pages 发布）</li>
       <li><b>scripts/</b> — 每日同步与统计脚本；<b>web/</b> — 本页面模板</li>

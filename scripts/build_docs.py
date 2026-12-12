@@ -1,38 +1,57 @@
 #!/usr/bin/env python3
 """生成 GitHub Pages 发布目录 docs/（CI 与本地共用）。
 
-docs/ 是 Pages 根，只放入口文件：
-  vod / live / config.all.json / live.m3u / index.html（index.html 由 stats.py 生成）
-packs/ 留在仓库根：配置里的子仓地址用绝对 raw URL 引用，
-Pages 域下没有 packs/ 也能拉到（后端已支持相对路径，但旧版客户端不解析）。
+docs/ 是 Pages 根，同时也是 raw 的 `main/docs/`，所有产物同域自包含：
+  vod            点播·绝对路径版，指向 Pages 域（旧版应用可用）
+  vod-raw        点播·绝对路径版，指向 raw 域（raw 直链专用）
+  vod-relative   点播·相对路径版（新版本应用支持，旧版不解析）
+  config.all.json 与 vod 相同（兼容别名）
+  live / live.m3u 直播（占位）
+  index.html     说明页（由 stats.py 生成）
+  packs/         子仓产物（lunatv/park/fatcat），与入口同域
 """
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-BASE = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main"
+PAGES = "https://upchr.github.io/meow-sources-hub"
+RAW = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs"
 LIVE_PLACEHOLDER = "#EXTM3U\n# 直播源占位：接入后填充频道，CI 统计会自动计入 README\n"
+
+NOTES = (
+    "聚合源 hub：LunaTV源/Park源为每日自动同步的子仓，肥猫为外部源直接挂载。"
+    "导入时只加载第一个仓，其余在设置页切仓。直播源见 /live（占位）"
+)
+
+
+def cfg(base: str, relative: bool = False) -> dict:
+    def u(path: str) -> str:
+        return path if relative else f"{base}/{path}"
+
+    return {
+        "urls": [
+            {"name": "LunaTV源", "url": u("packs/lunatv/config.all.json")},
+            {"name": "Park源", "url": u("packs/park/config.all.json")},
+            {"name": "肥猫", "url": "http://肥猫.net"},
+        ],
+        "notes": NOTES,
+    }
+
+
+def dump(obj: dict) -> str:
+    return json.dumps(obj, ensure_ascii=False, indent=2) + "\n"
 
 
 def main() -> int:
     DOCS.mkdir(exist_ok=True)
 
-    cfg = {
-        "urls": [
-            {"name": "LunaTV源", "url": f"{BASE}/packs/lunatv/config.all.json"},
-            {"name": "Park源", "url": f"{BASE}/packs/park/config.all.json"},
-            {"name": "肥猫", "url": "http://肥猫.net"},
-        ],
-        "notes": (
-            "聚合源 hub：LunaTV源/Park源为每日自动同步的子仓（绝对 raw 地址，"
-            "GitHub Pages 与 raw 均可用），肥猫为外部源直接挂载。"
-            "导入时只加载第一个仓，其余在设置页切仓。直播源见 /live（占位）"
-        ),
-    }
-    text = json.dumps(cfg, ensure_ascii=False, indent=2) + "\n"
-    (DOCS / "config.all.json").write_text(text, encoding="utf-8")
-    (DOCS / "vod").write_text(text, encoding="utf-8")
+    pages_text = dump(cfg(PAGES))
+    (DOCS / "vod").write_text(pages_text, encoding="utf-8")
+    (DOCS / "config.all.json").write_text(pages_text, encoding="utf-8")
+
+    (DOCS / "vod-raw").write_text(dump(cfg(RAW)), encoding="utf-8")
+    (DOCS / "vod-relative").write_text(dump(cfg("", relative=True)), encoding="utf-8")
 
     live_file = DOCS / "live.m3u"
     if not live_file.exists():

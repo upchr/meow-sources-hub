@@ -49,7 +49,7 @@ def main() -> int:
     depot_count = len(root_cfg.get("urls", []))
 
     packs = []
-    for cfg in sorted((ROOT / "packs").glob("*/config.all.json")):
+    for cfg in sorted((DOCS / "packs").glob("*/config.all.json")):
         packs.append((cfg.parent.name, count_sites(cfg)))
 
     vod_sites = sum(n for name, n in packs if name != "fatcat")

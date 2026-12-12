@@ -19,30 +19,23 @@
 
 ## 直接导入
 
-点播源一键导入地址（GitHub Pages，推荐）——把下面地址填进猫窝「配置源」即可，无需下载文件：
+四种地址都可用，按网络情况选（点播两版都是绝对路径，旧版本应用可直接导入）：
 
-```
-https://upchr.github.io/meow-sources-hub/vod
-```
-
-直播源地址（占位，接入后可用）：
-
-```
-https://upchr.github.io/meow-sources-hub/live
-```
-
-Pages 不可达时用 raw 备用地址（路径多一层 `docs/`）：
-
-```
-https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/vod
-```
+| 类型 | 场景 | 地址 |
+|---|---|---|
+| 点播 · Pages | 推荐 | `https://upchr.github.io/meow-sources-hub/vod` |
+| 点播 · hub 直链 | Pages 不可达 | `https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/vod-raw` |
+| 直播 · Pages | 推荐 | `https://upchr.github.io/meow-sources-hub/live` |
+| 直播 · hub 直链 | Pages 不可达 | `https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live.m3u` |
 
 - **Web / PC**：设置 → 搜索与源 → 配置源 → 粘贴点播地址 → 导入；直播在「直播 → 源管理 → 添加」粘贴直播地址。
 - **TV**：设置 → 本机执行 → 配置地址填点播 URL → 点「导入到本机」。
 
+两个点播入口都是**绝对路径**配置，旧版本应用可直接导入；新版本应用还支持相对路径形态（`docs/vod-relative`，子仓写 `packs/...`），入口与子仓同域时少一层跨域。
+
 `/vod` / `/live` 是短路径（分别与 `/config.all.json`、`/live.m3u` 内容相同，对齐源导入镜像的短路径约定）；带扩展名的原文件保留为兼容别名。
 
-> 旧地址 `.../main/vod` 已迁移到 `docs/` 下（根目录保持洁净），会 404；请改用上面的 Pages 地址或 `.../main/docs/vod`。
+> 旧地址 `.../main/vod` 已迁移到 `docs/` 下（根目录保持洁净），会 404；请改用上面的地址。
 
 Pages 与 raw 都有 CDN 缓存（约 5~10 分钟），要即时拿最新版可在地址后加 `?t=$(date +%s)`。
 
@@ -60,27 +53,28 @@ Pages 与 raw 都有 CDN 缓存（约 5~10 分钟），要即时拿最新版可�
 ## 仓库结构（根目录洁净，代码/资产分目录）
 
 ```
-docs/                              GitHub Pages 发布根（CI 生成，勿手改）
-  vod                              点播源短路径（= config.all.json）
-  live                             直播源短路径（= live.m3u）
-  config.all.json                  多仓索引（导入入口）
-  live.m3u                         直播源文件（兼容别名）
+docs/                              GitHub Pages 发布根（入口由 CI 生成）
+  vod                              点播·Pages 绝对路径版（导入入口）
+  vod-raw                          点播·raw 绝对路径版（hub 直链专用）
+  vod-relative                     点播·相对路径版（新版本应用）
+  config.all.json                  = vod（兼容别名）
+  live / live.m3u                  直播源（占位）
   index.html                       说明页（由 web/index.html 注入统计生成）
-packs/                             子仓产物
-  lunatv/config.all.json           苹果CMS直连站
-  park/config.all.json             Park 协议子仓配置
-  park/park-sources/               Park 源脚本（index.json + <key>.js）
-  fatcat/config.all.json           肥猫外部挂载
+  packs/                           子仓产物
+    lunatv/config.all.json         苹果CMS直连站
+    park/config.all.json           Park 协议子仓配置
+    park/park-sources/             Park 源脚本（index.json + <key>.js）
+    fatcat/config.all.json         肥猫外部挂载
 scripts/                           同步与构建脚本
-  sync_lunatv.py                   拉上游 LunaTV-config → packs/lunatv
-  sync_park.py                     拉上游 Park 源 → packs/park（sha256 校验 + 重试）
-  build_docs.py                    生成 docs/ 发布目录
+  sync_lunatv.py                   拉上游 LunaTV-config → docs/packs/lunatv
+  sync_park.py                     拉上游 Park 源 → docs/packs/park（sha256 校验 + 重试）
+  build_docs.py                    生成 docs/ 入口（三种点播形态 + 直播）
   stats.py                         更新 README 统计 + 生成 docs/index.html
 web/index.html                     面板模板
 .github/workflows/sync.yml         CI
 ```
 
-`docs/` 是 Pages 根，只放入口文件；`packs/` 留在仓库根，配置里用绝对 raw 地址引用（Pages 域下没有 `packs/` 也能拉到）。
+`docs/` 既是 Pages 根，也是 raw 的 `main/docs/`，入口与 `packs/` 同域自包含。
 
 ## 更新机制
 
