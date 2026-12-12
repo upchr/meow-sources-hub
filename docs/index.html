@@ -242,9 +242,15 @@
       })).then(function (ds) {
         var html = ''
         ds.forEach(function (d, i) {
-          var n = d && d.sites ? d.sites.length : 0
-          html += '<div class="grp"><h4>' + esc(REPOS[i].name) + ' · ' + n + ' 站</h4><div class="chips">'
-          html += '<span class="chip">' + esc(REPOS[i].url) + '</span>'
+          var sites = (d && d.sites) || []
+          var subs = (d && d.urls) || []
+          var n = sites.length || subs.length
+          var unit = sites.length ? ' 站' : (subs.length ? ' 个子仓' : ' 站')
+          // 配置里 /多仓 必须存 URL 编码（原样中文服务端 404），显示时解码
+          var url = REPOS[i].url
+          try { url = decodeURIComponent(url) } catch (_) {}
+          html += '<div class="grp"><h4>' + esc(REPOS[i].name) + ' · ' + n + unit + '</h4><div class="chips">'
+          html += '<span class="chip">' + esc(url) + '</span>'
           html += '</div></div>'
         })
         document.getElementById('m-body').innerHTML = html || '<div class="loading">加载中…</div>'
