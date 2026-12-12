@@ -34,6 +34,8 @@ def cfg(base: str, relative: bool = False) -> dict:
             {"name": "LunaTV源", "url": u("packs/lunatv/config.all.json")},
             {"name": "Park源", "url": u("packs/park/config.all.json")},
             {"name": "肥猫单仓", "url": "http://肥猫.net"},
+            # /多仓 必须 URL 编码：原样中文路径服务端 404（实测）
+            {"name": "肥猫多仓", "url": "https://6296.kstore.vip/%E5%A4%9A%E4%BB%93"},
         ],
         "notes": NOTES,
     }
