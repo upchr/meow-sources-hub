@@ -77,10 +77,13 @@ def main() -> int:
 
     names = []
     skipped = []
+    # 上游 index 自带显示名（如 "Chub AI"）；站点表用 name，不再拿英文 key 顶
+    name_by_key = {}
     for item in sources:
         if not isinstance(item, dict):
             continue
         key = str(item.get("key", "")).strip()
+        display = str(item.get("name", "")).strip()
         url = str(item.get("url", "")).strip()
         expect = str(item.get("sha256", "")).strip().lower()
         # 文件名白名单：与 ApiServer.syncParkSources 的 [a-z0-9_-]+\.js 一致，防路径穿越
@@ -102,6 +105,8 @@ def main() -> int:
             continue
         (OUT_DIR / filename).write_bytes(data)
         names.append(filename)
+        if display:
+            name_by_key[key] = display
 
     if not names:
         print("[ERROR] 无任何可用源，拒绝生成空产物", file=sys.stderr)
@@ -122,7 +127,7 @@ def main() -> int:
     sites = []
     for fn in names:
         key = fn[:-3] if fn.endswith(".js") else fn
-        sites.append({"key": key, "name": key, "type": 3, "api": f"park:{key}", "searchable": 1})
+        sites.append({"key": key, "name": name_by_key.get(key, key), "type": 3, "api": f"park:{key}", "searchable": 1})
     pack_cfg = {
         "spider": "",
         "sites": sites,
