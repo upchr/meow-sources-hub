@@ -1,0 +1,764 @@
+{
+ "probed_at": "2026-12-12T04:15:38Z",
+ "total": 84,
+ "usable": 51,
+ "poster": 47,
+ "sites": [
+  {
+   "key": "asmrgay",
+   "name": "ASMR Gay",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 33,
+   "msg": "drpy overloaded: inst.search is not a function"
+  },
+  {
+   "key": "asmrhoney",
+   "name": "ASMRHoney",
+   "home": 48,
+   "search": 16,
+   "pic": true,
+   "ms": 1155,
+   "msg": ""
+  },
+  {
+   "key": "asmrmoon",
+   "name": "ASMR Moon",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 32,
+   "msg": "drpy overloaded: inst.search is not a function"
+  },
+  {
+   "key": "av123",
+   "name": "123AV",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 32,
+   "msg": "drpy overloaded: Invalid URL"
+  },
+  {
+   "key": "book18",
+   "name": "色文网",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1372,
+   "msg": "drpy overloaded: HTTP 403"
+  },
+  {
+   "key": "cam4",
+   "name": "CAM4",
+   "home": 19,
+   "search": 0,
+   "pic": true,
+   "ms": 1502,
+   "msg": "drpy overloaded: inst.search is not a function"
+  },
+  {
+   "key": "camwhoresbay_recording",
+   "name": "CamwhoresBay 亚洲录播",
+   "home": 74,
+   "search": 74,
+   "pic": true,
+   "ms": 2363,
+   "msg": ""
+  },
+  {
+   "key": "canovel",
+   "name": "CA情色小说",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1153,
+   "msg": "drpy overloaded: HTTP 403"
+  },
+  {
+   "key": "character_tavern",
+   "name": "Character Tavern",
+   "home": 29,
+   "search": 30,
+   "pic": true,
+   "ms": 2134,
+   "msg": ""
+  },
+  {
+   "key": "chub",
+   "name": "Chub AI",
+   "home": 24,
+   "search": 48,
+   "pic": true,
+   "ms": 1819,
+   "msg": ""
+  },
+  {
+   "key": "cool18",
+   "name": "禁忌书屋",
+   "home": 200,
+   "search": 41,
+   "pic": false,
+   "ms": 2245,
+   "msg": ""
+  },
+  {
+   "key": "cosplaytele",
+   "name": "CosplayTele",
+   "home": 15,
+   "search": 0,
+   "pic": true,
+   "ms": 3658,
+   "msg": ""
+  },
+  {
+   "key": "cycg",
+   "name": "次元茶馆",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 17,
+   "msg": "drpy overloaded: fn is not a function"
+  },
+  {
+   "key": "danbooru",
+   "name": "Danbooru",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1125,
+   "msg": "drpy overloaded: HTTP 403"
+  },
+  {
+   "key": "drama91",
+   "name": "91短剧",
+   "home": 8,
+   "search": 3,
+   "pic": true,
+   "ms": 1823,
+   "msg": ""
+  },
+  {
+   "key": "ehentai",
+   "name": "E-Hentai",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 23,
+   "msg": "drpy overloaded: Cannot read properties of undefined (reading 'set')"
+  },
+  {
+   "key": "eporner",
+   "name": "Eporner",
+   "home": 20,
+   "search": 20,
+   "pic": true,
+   "ms": 1651,
+   "msg": ""
+  },
+  {
+   "key": "eroasmr",
+   "name": "EroASMR",
+   "home": 10,
+   "search": 10,
+   "pic": true,
+   "ms": 2470,
+   "msg": ""
+  },
+  {
+   "key": "fanbox",
+   "name": "pixivFANBOX",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 12,
+   "msg": "drpy overloaded: inst.search is not a function"
+  },
+  {
+   "key": "fansly",
+   "name": "Fansly",
+   "home": 9,
+   "search": 4,
+   "pic": true,
+   "ms": 3753,
+   "msg": ""
+  },
+  {
+   "key": "feed51cg",
+   "name": "51吃瓜网",
+   "home": 23,
+   "search": 1,
+   "pic": true,
+   "ms": 971,
+   "msg": ""
+  },
+  {
+   "key": "feedheiliao",
+   "name": "黑料网",
+   "home": 16,
+   "search": 0,
+   "pic": true,
+   "ms": 1695,
+   "msg": "drpy overloaded: 加载失败"
+  },
+  {
+   "key": "feedmrds",
+   "name": "每日大赛",
+   "home": 27,
+   "search": 0,
+   "pic": true,
+   "ms": 2148,
+   "msg": ""
+  },
+  {
+   "key": "fyptt",
+   "name": "Fyptt",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1145,
+   "msg": "drpy overloaded: 短视频请求失败"
+  },
+  {
+   "key": "galgamex",
+   "name": "GalgameX",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1705,
+   "msg": "drpy overloaded: HTTP 403"
+  },
+  {
+   "key": "gamcore",
+   "name": "Gamcore",
+   "home": 30,
+   "search": 30,
+   "pic": true,
+   "ms": 1825,
+   "msg": ""
+  },
+  {
+   "key": "gelbooru",
+   "name": "Gelbooru",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1323,
+   "msg": "drpy overloaded: HTTP 429"
+  },
+  {
+   "key": "hanime",
+   "name": "Hanimetv",
+   "home": 24,
+   "search": 24,
+   "pic": true,
+   "ms": 1300,
+   "msg": ""
+  },
+  {
+   "key": "hanime1",
+   "name": "Hanime1",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 688,
+   "msg": "drpy overloaded: Hanime1 返回 HTTP {value0}"
+  },
+  {
+   "key": "hentaiasmr",
+   "name": "Hentai ASMR",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1276,
+   "msg": "drpy overloaded: HTTP {status}"
+  },
+  {
+   "key": "hentaihaven",
+   "name": "HentaiHaven",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1333,
+   "msg": "drpy overloaded: HentaiHaven 请求失败"
+  },
+  {
+   "key": "huangdou",
+   "name": "黄豆短剧",
+   "home": 5,
+   "search": 11,
+   "pic": true,
+   "ms": 1403,
+   "msg": ""
+  },
+  {
+   "key": "huangguo",
+   "name": "黄果短剧",
+   "home": 28,
+   "search": 1,
+   "pic": true,
+   "ms": 2052,
+   "msg": ""
+  },
+  {
+   "key": "itchio",
+   "name": "itchio",
+   "home": 0,
+   "search": 53,
+   "pic": true,
+   "ms": 1554,
+   "msg": ""
+  },
+  {
+   "key": "iwara",
+   "name": "Iwara",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1141,
+   "msg": "drpy overloaded: Iwara 请求失败"
+  },
+  {
+   "key": "ixxx",
+   "name": "iXXX",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1051,
+   "msg": "drpy overloaded: 成人视频请求失败"
+  },
+  {
+   "key": "jable",
+   "name": "JableTV",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 30,
+   "msg": "drpy overloaded: Invalid URL"
+  },
+  {
+   "key": "jasmr",
+   "name": "JASMR",
+   "home": 24,
+   "search": 9,
+   "pic": true,
+   "ms": 1481,
+   "msg": ""
+  },
+  {
+   "key": "jm",
+   "name": "禁漫天堂",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 5488,
+   "msg": "drpy overloaded: 所有禁漫线路均不可用"
+  },
+  {
+   "key": "koreanbj_recording",
+   "name": "KoreanBJclub 录播",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1077,
+   "msg": "drpy overloaded: 录播请求失败"
+  },
+  {
+   "key": "kungal",
+   "name": "鲲 Galgame",
+   "home": 24,
+   "search": 24,
+   "pic": true,
+   "ms": 1665,
+   "msg": ""
+  },
+  {
+   "key": "literotica",
+   "name": "Literotica",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1073,
+   "msg": "drpy overloaded: HTTP 403"
+  },
+  {
+   "key": "literotica_audio",
+   "name": "Literotica Audio",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1144,
+   "msg": "drpy overloaded: HTTP {status}"
+  },
+  {
+   "key": "lushstories",
+   "name": "Lush Stories",
+   "home": 14,
+   "search": 15,
+   "pic": false,
+   "ms": 1185,
+   "msg": ""
+  },
+  {
+   "key": "missav",
+   "name": "MissAV",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 11,
+   "msg": "drpy overloaded: Invalid URL"
+  },
+  {
+   "key": "myfans",
+   "name": "myfansjp",
+   "home": 4,
+   "search": 10,
+   "pic": true,
+   "ms": 917,
+   "msg": ""
+  },
+  {
+   "key": "nhentai",
+   "name": "nhentai",
+   "home": 25,
+   "search": 25,
+   "pic": true,
+   "ms": 2493,
+   "msg": ""
+  },
+  {
+   "key": "nudecosplay",
+   "name": "NudeCosplay",
+   "home": 20,
+   "search": 1,
+   "pic": true,
+   "ms": 2568,
+   "msg": ""
+  },
+  {
+   "key": "pica",
+   "name": "哔咔漫画",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 39,
+   "msg": "drpy overloaded: 哔咔需要登录后才能使用"
+  },
+  {
+   "key": "pixibb",
+   "name": "PixiBB",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1214,
+   "msg": "drpy overloaded: HTTP 403"
+  },
+  {
+   "key": "pixiv",
+   "name": "Pixiv",
+   "home": 6,
+   "search": 59,
+   "pic": true,
+   "ms": 1211,
+   "msg": ""
+  },
+  {
+   "key": "popkontv_recording",
+   "name": "PopkonTV 录播",
+   "home": 20,
+   "search": 0,
+   "pic": true,
+   "ms": 700,
+   "msg": "drpy overloaded: inst.search is not a function"
+  },
+  {
+   "key": "popkontv_shortvideo",
+   "name": "PopkonTV 短视频",
+   "home": 20,
+   "search": 0,
+   "pic": true,
+   "ms": 676,
+   "msg": "drpy overloaded: inst.search is not a function"
+  },
+  {
+   "key": "porn91",
+   "name": "91视频",
+   "home": 24,
+   "search": 24,
+   "pic": true,
+   "ms": 1734,
+   "msg": ""
+  },
+  {
+   "key": "pornhub",
+   "name": "Pornhub",
+   "home": 25,
+   "search": 35,
+   "pic": true,
+   "ms": 2575,
+   "msg": ""
+  },
+  {
+   "key": "pornpics",
+   "name": "PornPics",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1922,
+   "msg": "drpy overloaded: fetch failed"
+  },
+  {
+   "key": "reddit",
+   "name": "红迪",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 17,
+   "msg": "drpy overloaded: 请先登录 Reddit"
+  },
+  {
+   "key": "redgifs",
+   "name": "RedGifs",
+   "home": 4,
+   "search": 4,
+   "pic": true,
+   "ms": 1295,
+   "msg": ""
+  },
+  {
+   "key": "risu_realm",
+   "name": "RisuRealm",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1043,
+   "msg": "drpy overloaded: HTTP 403"
+  },
+  {
+   "key": "rouvideo",
+   "name": "肉视频",
+   "home": 97,
+   "search": 1,
+   "pic": true,
+   "ms": 2182,
+   "msg": ""
+  },
+  {
+   "key": "rouvideo-drama",
+   "name": "肉视频短剧",
+   "home": 10,
+   "search": 0,
+   "pic": true,
+   "ms": 1496,
+   "msg": ""
+  },
+  {
+   "key": "rule34video",
+   "name": "Rule34Video",
+   "home": 23,
+   "search": 24,
+   "pic": true,
+   "ms": 2028,
+   "msg": ""
+  },
+  {
+   "key": "shorties",
+   "name": "Pornhub Shorties",
+   "home": 5,
+   "search": 0,
+   "pic": true,
+   "ms": 1687,
+   "msg": "drpy overloaded: inst.search is not a function"
+  },
+  {
+   "key": "sinparty",
+   "name": "SinParty",
+   "home": 15,
+   "search": 0,
+   "pic": true,
+   "ms": 1856,
+   "msg": "drpy overloaded: inst.search is not a function"
+  },
+  {
+   "key": "soop",
+   "name": "SOOP",
+   "home": 1,
+   "search": 0,
+   "pic": true,
+   "ms": 953,
+   "msg": ""
+  },
+  {
+   "key": "soop_recording",
+   "name": "SOOP 录播",
+   "home": 2,
+   "search": 0,
+   "pic": true,
+   "ms": 1277,
+   "msg": ""
+  },
+  {
+   "key": "soop_shortvideo",
+   "name": "SOOP 短视频",
+   "home": 2,
+   "search": 0,
+   "pic": true,
+   "ms": 1197,
+   "msg": ""
+  },
+  {
+   "key": "spankbang",
+   "name": "SpankBang",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 1529,
+   "msg": "drpy overloaded: HTTP 403"
+  },
+  {
+   "key": "storiesonline",
+   "name": "StoriesOnline",
+   "home": 100,
+   "search": 0,
+   "pic": false,
+   "ms": 2599,
+   "msg": ""
+  },
+  {
+   "key": "story69",
+   "name": "69成人小说网",
+   "home": 45,
+   "search": 0,
+   "pic": false,
+   "ms": 1273,
+   "msg": "drpy overloaded: inst.search is not a function"
+  },
+  {
+   "key": "stripchat_asia",
+   "name": "Stripchat 亚洲直播",
+   "home": 26,
+   "search": 0,
+   "pic": true,
+   "ms": 854,
+   "msg": "drpy overloaded: inst.search is not a function"
+  },
+  {
+   "key": "supjav",
+   "name": "SupJav",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 13,
+   "msg": "drpy overloaded: Invalid URL"
+  },
+  {
+   "key": "swag_shortvideo",
+   "name": "SWAG 短视频",
+   "home": 7,
+   "search": 0,
+   "pic": true,
+   "ms": 3942,
+   "msg": "drpy overloaded: inst.search is not a function"
+  },
+  {
+   "key": "telegram",
+   "name": "电报",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 30,
+   "msg": "drpy overloaded: inst.search is not a function"
+  },
+  {
+   "key": "thumbzilla",
+   "name": "Thumbzilla",
+   "home": 28,
+   "search": 30,
+   "pic": true,
+   "ms": 2377,
+   "msg": ""
+  },
+  {
+   "key": "tikporn",
+   "name": "Tikporn",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 581,
+   "msg": "drpy overloaded: 短视频请求失败"
+  },
+  {
+   "key": "tubesafari",
+   "name": "TubeSafari",
+   "home": 0,
+   "search": 119,
+   "pic": true,
+   "ms": 2796,
+   "msg": ""
+  },
+  {
+   "key": "wnacg",
+   "name": "绅士漫画",
+   "home": 20,
+   "search": 24,
+   "pic": true,
+   "ms": 2101,
+   "msg": ""
+  },
+  {
+   "key": "x",
+   "name": "推特X",
+   "home": 0,
+   "search": 0,
+   "pic": false,
+   "ms": 10,
+   "msg": "drpy overloaded: Cannot read properties of undefined (reading 'get')"
+  },
+  {
+   "key": "xhamster",
+   "name": "xHamster",
+   "home": 50,
+   "search": 46,
+   "pic": true,
+   "ms": 3575,
+   "msg": ""
+  },
+  {
+   "key": "xiuren",
+   "name": "秀人网",
+   "home": 20,
+   "search": 0,
+   "pic": true,
+   "ms": 1107,
+   "msg": ""
+  },
+  {
+   "key": "xlovecam",
+   "name": "XloveCam",
+   "home": 75,
+   "search": 0,
+   "pic": true,
+   "ms": 2033,
+   "msg": "drpy overloaded: inst.search is not a function"
+  },
+  {
+   "key": "xvideos",
+   "name": "XVideos",
+   "home": 27,
+   "search": 27,
+   "pic": true,
+   "ms": 3305,
+   "msg": ""
+  },
+  {
+   "key": "yandere",
+   "name": "yandere",
+   "home": 20,
+   "search": 2,
+   "pic": true,
+   "ms": 1842,
+   "msg": ""
+  }
+ ]
+}

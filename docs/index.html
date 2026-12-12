@@ -125,6 +125,21 @@
   (function () {
     var REPOS = []
     var cache = {}
+    var HEALTH = null
+    // 实测可用（scripts/probe.py 本地生成；没有就回退静态统计）
+    var healthReady = fetch('./health.json').then(function (r) {
+      return r.ok ? r.json() : null
+    }).catch(function () { return null }).then(function (h) {
+      HEALTH = h
+      if (h && h.total) {
+        var card = document.getElementById('card-vod')
+        var b = document.getElementById('s-vod')
+        var label = card && card.querySelector('span')
+        if (b) b.textContent = h.usable + '/' + h.total
+        if (label) label.textContent = '实测可用'
+      }
+      return h
+    })
     var indexReady = fetch('./vod').then(function (r) { return r.json() }).then(function (idx) {
       REPOS = ((idx && idx.urls) || []).map(function (x, i) {
         return { name: x.name || ('仓' + (i + 1)), url: x.url, id: 'repo' + i }
@@ -183,9 +198,17 @@
         return fetchRepo(r.id).catch(function () { return null })
       })).then(function (ds) {
         var html = ''
+        var hmap = {}
+        if (HEALTH && HEALTH.sites) {
+          HEALTH.sites.forEach(function (s) { hmap[s.key] = (s.home > 0 || s.search > 0) })
+        }
         ds.forEach(function (d, i) {
           var sites = (d && d.sites) || []
-          var names = sites.map(function (s) { return s.name || s.key })
+          var names = sites.map(function (s) {
+            var k = s.key || ''
+            var mark = hmap[k] === true ? '✅ ' : (hmap[k] === false ? '❌ ' : '')
+            return mark + (s.name || k)
+          })
           html += '<div class="grp"><h4>' + esc(REPOS[i].name) + ' · ' + names.length + ' 站</h4><div class="chips">'
           html += names.map(function (n) { return '<span class="chip">' + esc(n) + '</span>' }).join('')
           html += '</div></div>'
@@ -237,7 +260,11 @@
       renderLive()
     })
     document.getElementById('card-vod').addEventListener('click', function () {
-      openModal('点播站清单', '各仓站点，导入 /vod 后可在「源」里切换', '<div class="loading">加载中…</div>')
+      var meta = '各仓站点，导入 /vod 后可在「源」里切换'
+      if (HEALTH && HEALTH.total) {
+        meta += ' · 实测可用 ' + HEALTH.usable + '/' + HEALTH.total + '（' + (HEALTH.probed_at || '').slice(0, 10) + '）'
+      }
+      openModal('点播站清单', meta, '<div class="loading">加载中…</div>')
       renderVod()
     })
     document.getElementById('card-repos').addEventListener('click', function () {

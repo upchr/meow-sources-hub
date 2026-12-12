@@ -5,6 +5,7 @@
   - 源仓：docs/config.all.json 的 urls 数量
   - 点播站：docs/packs/*/config.all.json 的 sites 数量（fatcat 为外部挂载，不计入）
   - 直播频道：docs/live.m3u 的频道行（非 # 开头）
+  - 实测可用：docs/health.json（scripts/probe.py 本地生成；没有就省略该行）
 """
 import json
 import re
@@ -16,6 +17,7 @@ DOCS = ROOT / "docs"
 WEB = ROOT / "web" / "index.html"
 START = "<!-- STATS:START -->"
 END = "<!-- STATS:END -->"
+NL = chr(10)
 
 
 def count_sites(path: Path) -> int:
@@ -44,6 +46,20 @@ def count_live_channels() -> int:
     return total
 
 
+def health_line() -> str:
+    hp = DOCS / "health.json"
+    if not hp.exists():
+        return ""
+    try:
+        h = json.loads(hp.read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    if not h.get("total"):
+        return ""
+    return ("| 实测可用（Park） | " + str(h["usable"]) + "/" + str(h["total"])
+            + "（" + str(h["poster"]) + " 有海报 · " + str(h.get("probed_at", ""))[:10] + "） |" + NL)
+
+
 def main() -> int:
     root_cfg = json.loads((DOCS / "config.all.json").read_text(encoding="utf-8"))
     depot_count = len(root_cfg.get("urls", []))
@@ -55,46 +71,45 @@ def main() -> int:
     vod_sites = sum(n for name, n in packs if name != "fatcat")
     live_channels = count_live_channels()
 
-    block = f"""{START}
-| 指标 | 数量 |
-|---|---|
-| 源仓（多仓索引） | {depot_count} |
-| 点播站（LunaTV + Park） | {vod_sites} |
-| 直播频道 | {live_channels}（占位，未填充） |
-
-子仓明细：
-"""
+    block = START + NL
+    block += "| 指标 | 数量 |" + NL
+    block += "|---|---|" + NL
+    block += "| 源仓（多仓索引） | " + str(depot_count) + " |" + NL
+    block += "| 点播站（LunaTV + Park） | " + str(vod_sites) + " |" + NL
+    block += health_line()
+    block += "| 直播频道 | " + str(live_channels) + "（占位，未填充） |" + NL
+    block += NL + "子仓明细：" + NL
     for name, n in packs:
-        block += f"- `{name}`：{n} 条\n"
+        block += "- `" + name + "`：" + str(n) + " 条" + NL
+    block += END
 
     text = README.read_text(encoding="utf-8")
     if START not in text or END not in text:
         print("[ERROR] README 缺少 STATS 标记", flush=True)
         return 1
-    new = re.sub(re.escape(START) + r".*?" + re.escape(END), block + END, text, flags=re.S)
+    new = re.sub(re.escape(START) + r".*?" + re.escape(END), block, text, flags=re.S)
     if new != text:
-        README.write_text(new, encoding="utf-8", newline="\n")
+        README.write_text(new, encoding="utf-8")
         print("[OK] README 统计块已更新")
     else:
         print("[OK] README 统计无变化")
 
-    # Pages 面板：模板 + 统计注入。统一 LF，避免本地 CRLF 与 CI LF 反复产生纯行尾 diff。
     if WEB.exists():
-        html = "\n".join(WEB.read_text(encoding="utf-8").splitlines())
-        html = re.sub(r'(id="s-live">)\d+(<)', rf'\g<1>{live_channels}\g<2>', html)
-        html = re.sub(r'(id="s-vod">)\d+(<)', rf'\g<1>{vod_sites}\g<2>', html)
-        html = re.sub(r'(id="s-repos">)\d+(<)', rf'\g<1>{depot_count}\g<2>', html)
+        html = WEB.read_text(encoding="utf-8")
+        html = re.sub(r'(id="s-live">)\d+(<)', r'\g<1>' + str(live_channels) + r'\g<2>', html)
+        html = re.sub(r'(id="s-vod">)\d+(<)', r'\g<1>' + str(vod_sites) + r'\g<2>', html)
+        html = re.sub(r'(id="s-repos">)\d+(<)', r'\g<1>' + str(depot_count) + r'\g<2>', html)
         DOCS.mkdir(exist_ok=True)
         out = DOCS / "index.html"
         if not out.exists() or out.read_text(encoding="utf-8") != html:
-            out.write_text(html, encoding="utf-8", newline="\n")
+            out.write_text(html, encoding="utf-8")
             print("[OK] docs/index.html 已生成")
         else:
             print("[OK] docs/index.html 无变化")
     else:
         print("[WARN] web/index.html 模板不存在，跳过面板生成")
 
-    print(f"[STATS] 源仓={depot_count} 点播站={vod_sites} 直播={live_channels}")
+    print("[STATS] 源仓=" + str(depot_count) + " 点播站=" + str(vod_sites) + " 直播=" + str(live_channels))
     return 0
 
 
