@@ -135,12 +135,19 @@
       HEALTH = h
       return h
     })
-    var indexReady = fetch('./vod?t=' + Date.now()).then(function (r) { return r.json() }).then(function (idx) {
+    function applyIndex(idx) {
       REPOS = ((idx && idx.urls) || []).map(function (x, i) {
         return { name: x.name || ('仓' + (i + 1)), url: x.url, id: 'repo' + i }
       })
       return REPOS
-    }).catch(function () { return REPOS })
+    }
+    var indexReady = fetch('./vod?t=' + Date.now()).then(function (r) { return r.json() })
+      .then(applyIndex).catch(function () { return REPOS })
+    // 点卡片时强制重拉索引（带随机参数绕 CDN），确保顺序/仓列表是最新的
+    function reloadIndex() {
+      return fetch('./vod?_=' + Date.now() + Math.random()).then(function (r) { return r.json() })
+        .then(applyIndex).catch(function () { return REPOS })
+    }
 
     function esc(s) {
       return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -190,7 +197,8 @@
 
     function renderVod() {
       document.getElementById('m-body').innerHTML = '<div class="loading">加载中…</div>'
-      Promise.all(REPOS.map(function (r) {
+      reloadIndex().then(function () {
+      return Promise.all(REPOS.map(function (r) {
         return fetchRepo(r.id).catch(function () { return null })
       })).then(function (ds) {
         var html = ''
@@ -213,6 +221,7 @@
           html += '</div></div>'
         })
         document.getElementById('m-body').innerHTML = html || '<div class="loading">清单拉取失败</div>'
+      })
       })
     }
 
@@ -240,7 +249,8 @@
     }
 
     function renderRepos() {
-      Promise.all(REPOS.map(function (r) {
+      reloadIndex().then(function () {
+      return Promise.all(REPOS.map(function (r) {
         return fetchRepo(r.id).catch(function () { return null })
       })).then(function (ds) {
         var html = ''
@@ -261,6 +271,7 @@
           html += '</div></div>'
         })
         document.getElementById('m-body').innerHTML = html || '<div class="loading">加载中…</div>'
+      })
       })
     }
 
