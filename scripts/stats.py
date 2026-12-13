@@ -61,7 +61,7 @@ def health_line() -> str:
     for k, v in (h.get("packs") or {}).items():
         parts.append(k + " " + str(v.get("usable")) + "/" + str(v.get("total")))
     detail = ("（" + " · ".join(parts) + "）") if parts else ""
-    return ("| 实测可用（LunaTV+Park） | " + str(h["usable"]) + "/" + str(h["total"]) + detail
+    return ("| 实测可用（直连+Park） | " + str(h["usable"]) + "/" + str(h["total"]) + detail
             + " · " + str(h.get("probed_at", ""))[:10] + " |" + NL)
 
 
@@ -84,11 +84,15 @@ def main() -> int:
     block += health_line()
     block += "| 直播频道 | " + str(live_channels) + " |" + NL
     block += NL + "子仓明细：" + NL
-    for name, n in packs:
-        block += "- `" + name + "`：" + str(n) + " 条" + NL
-    # 外部挂载的肥猫双仓不在 packs/ 里，但也是源仓
+    # 排序：外部肥猫双仓置顶 → 按站点数降序；18no（2 站）自然落在最下
     for name in ('肥猫单仓', '肥猫多仓'):
         block += "- `" + name + "`：外部源" + NL
+    for name, n in sorted(packs, key=lambda x: -x[1]):
+        # fatcat 仓在聚合索引里只是"肥猫单仓"外部挂载的占位（1 条），
+        # 明细已在顶部列出，这里跳过避免重复
+        if name == 'fatcat':
+            continue
+        block += "- `" + name + "`：" + str(n) + " 条" + NL
     block += END
 
     text = README.read_text(encoding="utf-8")

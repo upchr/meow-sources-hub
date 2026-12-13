@@ -30,15 +30,16 @@ def cfg(base: str, relative: bool = False) -> dict:
         return path if relative else f"{base}/{path}"
 
     return {
+        # 排序：肥猫双仓置顶 → 其余按站点数降序 → 18no（2 站）最下
         "urls": [
-            {"name": "LunaTV源", "url": u("packs/lunatv/config.all.json")},
-            {"name": "Park源", "url": u("packs/park/config.all.json")},
             {"name": "肥猫单仓", "url": "http://肥猫.net"},
             # /多仓 必须 URL 编码：原样中文路径服务端 404（实测）
             {"name": "肥猫多仓", "url": "https://6296.kstore.vip/%E5%A4%9A%E4%BB%93"},
-            {"name": "Fndepot来源", "url": f"{PAGES}/packs/fndepot/config.all.json"},
             {"name": "脚本源", "url": f"{PAGES}/packs/scripts/config.all.json"},
             {"name": "aiwex", "url": f"{PAGES}/packs/aiwex/config.all.json"},
+            {"name": "Park源", "url": u("packs/park/config.all.json")},
+            {"name": "LunaTV源", "url": u("packs/lunatv/config.all.json")},
+            {"name": "Fndepot来源", "url": f"{PAGES}/packs/fndepot/config.all.json"},
             {"name": "18no", "url": f"{PAGES}/packs/18no/config.all.json"},
         ],
         "notes": NOTES,

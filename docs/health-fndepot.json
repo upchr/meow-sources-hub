@@ -1,0 +1,364 @@
+{
+ "probed_at": "2026-12-13T03:46:17Z",
+ "total": 39,
+ "usable": 33,
+ "packs": {
+  "fndepot": {
+   "total": 39,
+   "usable": 33
+  }
+ },
+ "sites": [
+  {
+   "key": "1080资源库",
+   "name": "1080资源库",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 1584,
+   "msg": ""
+  },
+  {
+   "key": "360资源",
+   "name": "360资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 2446,
+   "msg": ""
+  },
+  {
+   "key": "CK资源",
+   "name": "CK资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 1944,
+   "msg": ""
+  },
+  {
+   "key": "U酷资源",
+   "name": "U酷资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 3790,
+   "msg": ""
+  },
+  {
+   "key": "iKun资源",
+   "name": "iKun资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 1783,
+   "msg": ""
+  },
+  {
+   "key": "丫丫点播",
+   "name": "丫丫点播",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 2553,
+   "msg": ""
+  },
+  {
+   "key": "光速资源",
+   "name": "光速资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 1700,
+   "msg": ""
+  },
+  {
+   "key": "卧龙资源",
+   "name": "卧龙资源",
+   "pack": "fndepot",
+   "ok": false,
+   "n": 0,
+   "ms": 2833,
+   "msg": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "key": "卧龙资源2",
+   "name": "卧龙资源2",
+   "pack": "fndepot",
+   "ok": false,
+   "n": 0,
+   "ms": 2770,
+   "msg": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "key": "天涯资源",
+   "name": "天涯资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 1479,
+   "msg": ""
+  },
+  {
+   "key": "如意资源",
+   "name": "如意资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 2418,
+   "msg": ""
+  },
+  {
+   "key": "影视工厂",
+   "name": "影视工厂",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 2972,
+   "msg": ""
+  },
+  {
+   "key": "快车资源",
+   "name": "快车资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 1699,
+   "msg": ""
+  },
+  {
+   "key": "新浪点播",
+   "name": "新浪点播",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 1808,
+   "msg": ""
+  },
+  {
+   "key": "无尽资源",
+   "name": "无尽资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 1733,
+   "msg": ""
+  },
+  {
+   "key": "旺旺短剧",
+   "name": "旺旺短剧",
+   "pack": "fndepot",
+   "ok": false,
+   "n": 0,
+   "ms": 5773,
+   "msg": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "key": "暴风资源",
+   "name": "暴风资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 5558,
+   "msg": ""
+  },
+  {
+   "key": "最大资源",
+   "name": "最大资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 1450,
+   "msg": ""
+  },
+  {
+   "key": "极速资源",
+   "name": "极速资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 1803,
+   "msg": ""
+  },
+  {
+   "key": "樱花资源",
+   "name": "樱花资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 1986,
+   "msg": ""
+  },
+  {
+   "key": "步步高资源",
+   "name": "步步高资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 2661,
+   "msg": ""
+  },
+  {
+   "key": "牛牛点播",
+   "name": "牛牛点播",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 3478,
+   "msg": ""
+  },
+  {
+   "key": "电影天堂资源",
+   "name": "电影天堂资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 4716,
+   "msg": ""
+  },
+  {
+   "key": "百度云资源",
+   "name": "百度云资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 2004,
+   "msg": ""
+  },
+  {
+   "key": "索尼资源",
+   "name": "索尼资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 3910,
+   "msg": ""
+  },
+  {
+   "key": "红牛资源",
+   "name": "红牛资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 2105,
+   "msg": ""
+  },
+  {
+   "key": "茅台资源",
+   "name": "茅台资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 2764,
+   "msg": ""
+  },
+  {
+   "key": "虎牙资源",
+   "name": "虎牙资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 1591,
+   "msg": ""
+  },
+  {
+   "key": "豆瓣资源",
+   "name": "豆瓣资源",
+   "pack": "fndepot",
+   "ok": false,
+   "n": 0,
+   "ms": 2757,
+   "msg": "<urlopen error [Errno 2] No such file or directory>"
+  },
+  {
+   "key": "豪华资源",
+   "name": "豪华资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 2408,
+   "msg": ""
+  },
+  {
+   "key": "速播资源",
+   "name": "速播资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 4643,
+   "msg": ""
+  },
+  {
+   "key": "量子资源站",
+   "name": "量子资源站",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 3839,
+   "msg": ""
+  },
+  {
+   "key": "金鹰资源",
+   "name": "金鹰资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 3586,
+   "msg": ""
+  },
+  {
+   "key": "閃電资源",
+   "name": "閃電资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 1920,
+   "msg": ""
+  },
+  {
+   "key": "非凡影视",
+   "name": "非凡影视",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 2916,
+   "msg": ""
+  },
+  {
+   "key": "飘零资源",
+   "name": "飘零资源",
+   "pack": "fndepot",
+   "ok": false,
+   "n": 0,
+   "ms": 1541,
+   "msg": "HTTP Error 403: Forbidden"
+  },
+  {
+   "key": "魔爪资源",
+   "name": "魔爪资源",
+   "pack": "fndepot",
+   "ok": false,
+   "n": 0,
+   "ms": 2630,
+   "msg": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+   "key": "魔都资源",
+   "name": "魔都资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 2288,
+   "msg": ""
+  },
+  {
+   "key": "鸭鸭资源",
+   "name": "鸭鸭资源",
+   "pack": "fndepot",
+   "ok": true,
+   "n": 20,
+   "ms": 1735,
+   "msg": ""
+  }
+ ]
+}

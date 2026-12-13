@@ -24,7 +24,8 @@ def load(name: str) -> dict | None:
 
 
 def main() -> int:
-    parts = [p for p in (load('health-lunatv.json'), load('health-park.json')) if p]
+    parts = [p for p in (load('health-lunatv.json'), load('health-park.json'),
+                         load('health-fndepot.json')) if p]
     if not parts:
         print('[ERROR] 没有可合并的 health-*.json', file=sys.stderr)
         return 1

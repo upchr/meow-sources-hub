@@ -115,18 +115,22 @@ def main() -> int:
     rows = []
     packs = {}
 
+    # type1 直连仓：lunatv / fndepot，都是 {api}?ac=detail&pg=1，纯 HTTP
     if args.kind in ('all', 'lunatv'):
-        sites = load_pack('lunatv')
-        packs['lunatv'] = {'total': len(sites), 'usable': 0}
-        print(f'探测 LunaTV {len(sites)} 站（纯 HTTP）…')
-        with ThreadPoolExecutor(max_workers=args.workers) as ex:
-            futs = {ex.submit(probe_type1, s, args.timeout): s for s in sites}
-            for f in as_completed(futs):
-                s = futs[f]
-                r = f.result()
-                rows.append({'key': str(s.get('key') or ''), 'name': str(s.get('name') or ''),
-                             'pack': 'lunatv', **r})
-        packs['lunatv']['usable'] = sum(1 for r in rows if r['pack'] == 'lunatv' and r['ok'])
+        for type1_name in ('lunatv', 'fndepot'):
+            sites = load_pack(type1_name)
+            packs[type1_name] = {'total': len(sites), 'usable': 0}
+            print(f'探测 {type1_name} {len(sites)} 站（纯 HTTP）…')
+            with ThreadPoolExecutor(max_workers=args.workers) as ex:
+                futs = {ex.submit(probe_type1, s, args.timeout): s for s in sites}
+                for f in as_completed(futs):
+                    s = futs[f]
+                    r = f.result()
+                    rows.append({'key': str(s.get('key') or ''), 'name': str(s.get('name') or ''),
+                                 'pack': type1_name, **r})
+            packs[type1_name]['usable'] = sum(1 for r in rows if r['pack'] == type1_name and r['ok'])
+        # 跳过下面原来单 lunatv 的探测块
+        sites = []
 
     if args.kind in ('all', 'park'):
         sites = load_pack('park')

@@ -37,8 +37,12 @@ jobs:
         run: python3 scripts/build_docs.py
 
       # ── 探测：LunaTV 纯 HTTP，不需要引擎 ────────────────────────────
-      - name: 探测 LunaTV 站（纯 HTTP）
+      - name: 探测 type1 直连站（LunaTV + Fndepot，纯 HTTP）
         run: python3 scripts/probe.py --kind lunatv --out docs/health-lunatv.json
+        continue-on-error: true
+
+      - name: 拆分 type1 探测结果
+        run: python3 scripts/split_health.py
         continue-on-error: true
 
       # ── 探测：Park 走引擎，需要主仓 server/drpy ─────────────────────

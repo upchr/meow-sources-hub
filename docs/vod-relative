@@ -1,14 +1,6 @@
 {
   "urls": [
     {
-      "name": "LunaTV源",
-      "url": "packs/lunatv/config.all.json"
-    },
-    {
-      "name": "Park源",
-      "url": "packs/park/config.all.json"
-    },
-    {
       "name": "肥猫单仓",
       "url": "http://肥猫.net"
     },
@@ -17,16 +9,24 @@
       "url": "https://6296.kstore.vip/%E5%A4%9A%E4%BB%93"
     },
     {
-      "name": "Fndepot来源",
-      "url": "https://upchr.github.io/meow-sources-hub/packs/fndepot/config.all.json"
-    },
-    {
       "name": "脚本源",
       "url": "https://upchr.github.io/meow-sources-hub/packs/scripts/config.all.json"
     },
     {
       "name": "aiwex",
       "url": "https://upchr.github.io/meow-sources-hub/packs/aiwex/config.all.json"
+    },
+    {
+      "name": "Park源",
+      "url": "packs/park/config.all.json"
+    },
+    {
+      "name": "LunaTV源",
+      "url": "packs/lunatv/config.all.json"
+    },
+    {
+      "name": "Fndepot来源",
+      "url": "https://upchr.github.io/meow-sources-hub/packs/fndepot/config.all.json"
     },
     {
       "name": "18no",
