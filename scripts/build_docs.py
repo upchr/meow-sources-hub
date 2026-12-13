@@ -36,6 +36,10 @@ def cfg(base: str, relative: bool = False) -> dict:
             {"name": "肥猫单仓", "url": "http://肥猫.net"},
             # /多仓 必须 URL 编码：原样中文路径服务端 404（实测）
             {"name": "肥猫多仓", "url": "https://6296.kstore.vip/%E5%A4%9A%E4%BB%93"},
+            {"name": "Fndepot来源", "url": f"{PAGES}/packs/fndepot/config.all.json"},
+            {"name": "脚本源", "url": f"{PAGES}/packs/scripts/config.all.json"},
+            {"name": "aiwex", "url": f"{PAGES}/packs/aiwex/config.all.json"},
+            {"name": "18no", "url": f"{PAGES}/packs/18no/config.all.json"},
         ],
         "notes": NOTES,
     }

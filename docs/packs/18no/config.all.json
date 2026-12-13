@@ -1,0 +1,25 @@
+{
+  "spider": "https://upchr.github.io/meow-sources-hub/packs/18no/spider-ext-dex.jar;md5;2609239d7d70d11889cba4f633ba7a2f",
+  "spiderJvm": "https://upchr.github.io/meow-sources-hub/packs/18no/spider-ext.jar;md5;8e89d65bae6e10bfb81fc2e13974f404",
+  "sites": [
+    {
+      "key": "Jable",
+      "name": "Jable",
+      "type": 3,
+      "api": "csp_Jable",
+      "searchable": 1,
+      "jar": "https://upchr.github.io/meow-sources-hub/packs/18no/spider-ext-dex.jar;md5;2609239d7d70d11889cba4f633ba7a2f"
+    },
+    {
+      "key": "hsck",
+      "name": "黄色仓库",
+      "type": 3,
+      "api": "hgx:com.zaka.hsck",
+      "searchable": 1
+    }
+  ],
+  "lives": [],
+  "parses": [],
+  "hgxSources": "https://upchr.github.io/meow-sources-hub/packs/18no/hgx-sources/",
+  "notes": "18no 子仓（仅保留 Jable 与 HGhubX 黄色仓库），jar/hgx 产物随本仓发布"
+}

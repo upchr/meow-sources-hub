@@ -1,0 +1,958 @@
+{
+  "sites": [
+    {
+      "key": "jszy",
+      "name": "极速资源",
+      "type": 1,
+      "api": "https://jszyapi.com/api.php/provide/vod",
+      "ext": ""
+    },
+    {
+      "key": "hhzy",
+      "name": "黄河资源",
+      "type": 1,
+      "api": "https://hhzyapi.com/api.php/provide/vod",
+      "ext": ""
+    },
+    {
+      "key": "app7555",
+      "name": "555影视",
+      "type": 1,
+      "api": "https://app7.555618.xyz/api.php/provide/vod",
+      "ext": ""
+    },
+    {
+      "key": "dyttzy",
+      "name": "电影天堂",
+      "type": 1,
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "ext": ""
+    },
+    {
+      "key": "360zyzz",
+      "name": "360资源",
+      "type": 1,
+      "api": "https://360zyzz.com/api.php/provide/vod",
+      "ext": ""
+    },
+    {
+      "key": "donw",
+      "name": "DONW影视",
+      "type": 1,
+      "api": "https://in.donw.work/api.php/provide/vod",
+      "ext": ""
+    },
+    {
+      "key": "qijicms",
+      "name": "奇迹影视",
+      "type": 1,
+      "api": "http://v12-1-hulucms.nmgzxrl.com/api.php/provide/vod",
+      "ext": ""
+    },
+    {
+      "key": "builtin_闪电资源",
+      "name": "闪电资源",
+      "type": 1,
+      "api": "https://sdzyapi.com/api.php/provide/vod",
+      "ext": ""
+    },
+    {
+      "key": "builtin_光速资源",
+      "name": "光速资源",
+      "type": 1,
+      "api": "https://api.guangsuapi.com/api.php/provide/vod",
+      "ext": ""
+    },
+    {
+      "key": "builtin_量子资源",
+      "name": "量子资源",
+      "type": 1,
+      "api": "https://cj.lziapi.com/api.php/provide/vod",
+      "ext": ""
+    },
+    {
+      "key": "builtin_多多资源",
+      "name": "多多资源",
+      "type": 1,
+      "api": "https://tv.yydsys.top/api.php/provide/vod",
+      "ext": ""
+    },
+    {
+      "key": "builtin_至臻影视",
+      "name": "至臻影视",
+      "type": 1,
+      "api": "http://www.miqk.cc/api.php/provide/vod",
+      "ext": ""
+    },
+    {
+      "key": "js_剧迷",
+      "name": "影视 | 剧迷[js]",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/js/jumi.js",
+      "ext": "{\"playArgOrder\":\"vbox\"}"
+    },
+    {
+      "key": "js_韩小圈",
+      "name": "影视 | 韩小圈[js]",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/js/hanxiaoquan.js",
+      "ext": "{\"playArgOrder\":\"vbox\"}"
+    },
+    {
+      "key": "js_袋鼠影视",
+      "name": "影视 | 袋鼠影视[js]",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/js/daishu_video.js",
+      "ext": "{\"playArgOrder\":\"vbox\"}"
+    },
+    {
+      "key": "js_TY影视",
+      "name": "影视 | TY影视[js]",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/js/tyyszy.js",
+      "ext": "{\"playArgOrder\":\"vbox\"}"
+    },
+    {
+      "key": "js_珈珈搜索",
+      "name": "网盘 | 珈珈搜索[js]",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/js/jiasou.js",
+      "ext": "{\"playArgOrder\":\"vbox\"}"
+    },
+    {
+      "key": "js_奇点搜索",
+      "name": "网盘 | 奇点搜索[js]",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/js/duanjutv.js",
+      "ext": "{\"playArgOrder\":\"vbox\"}"
+    },
+    {
+      "key": "js_库库光影",
+      "name": "网盘 | 库库光影[js]",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/js/kzzy.js",
+      "ext": "{\"playArgOrder\":\"vbox\"}"
+    },
+    {
+      "key": "js_GG盘",
+      "name": "网盘 | GG盘[js]",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/js/ggpan.js",
+      "ext": "{\"playArgOrder\":\"vbox\"}"
+    },
+    {
+      "key": "js_清欢短剧",
+      "name": "网盘 | 清欢短剧[js]",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/js/earxo.js",
+      "ext": "{\"playArgOrder\":\"vbox\"}"
+    },
+    {
+      "key": "js_追新番",
+      "name": "网盘 | 追新番[js]",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/js/fanxinzhui.js",
+      "ext": "{\"playArgOrder\":\"vbox\"}"
+    },
+    {
+      "key": "js_盘搜",
+      "name": "网盘 | 盘搜[js]",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/js/pansou_top.js",
+      "ext": "{\"playArgOrder\":\"vbox\"}"
+    },
+    {
+      "key": "js_无名小站",
+      "name": "网盘 | 无名小站[js]",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/js/wmxz.js",
+      "ext": "{\"playArgOrder\":\"vbox\"}"
+    },
+    {
+      "key": "js_TRex",
+      "name": "网盘 | T-Rex[js]",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/js/trex.js",
+      "ext": "{\"playArgOrder\":\"vbox\"}"
+    },
+    {
+      "key": "js_TG搜索",
+      "name": "网盘 | TG搜索[js]",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/js/Pan_tgs.js",
+      "ext": "{\"playArgOrder\":\"vbox\"}"
+    },
+    {
+      "key": "javdb_py",
+      "name": "JavDB",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/javdb.py",
+      "ext": ""
+    },
+    {
+      "key": "missav_py",
+      "name": "MissAV",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/missav.py",
+      "ext": ""
+    },
+    {
+      "key": "mw_py",
+      "name": "漫蛙",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/mw.py",
+      "ext": ""
+    },
+    {
+      "key": "mmmh_py",
+      "name": "迷妹漫画",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/mmmh.py",
+      "ext": ""
+    },
+    {
+      "key": "hdb_py",
+      "name": "黄豆瓣",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/hdb.py",
+      "ext": ""
+    },
+    {
+      "key": "hhlz_py",
+      "name": "嘿嘿连载",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/hhlz.py",
+      "ext": ""
+    },
+    {
+      "key": "hsck_py",
+      "name": "黄色仓库",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/hsck.py",
+      "ext": ""
+    },
+    {
+      "key": "hjsq_py",
+      "name": "海角社区",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/hjsq.py",
+      "ext": ""
+    },
+    {
+      "key": "km_py",
+      "name": "快猫",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/km.py",
+      "ext": ""
+    },
+    {
+      "key": "kpsp_py",
+      "name": "看片视频",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/kpsp.py",
+      "ext": ""
+    },
+    {
+      "key": "lclf_py",
+      "name": "绿茶楼凤",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/lclf.py",
+      "ext": ""
+    },
+    {
+      "key": "mdtv_py",
+      "name": "麻豆TV",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/mdtv.py",
+      "ext": ""
+    },
+    {
+      "key": "mmav_py",
+      "name": "猫咪AV",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/mmav.py",
+      "ext": ""
+    },
+    {
+      "key": "rryy_py",
+      "name": "2048",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/rryy.py",
+      "ext": ""
+    },
+    {
+      "key": "one_py",
+      "name": "one",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/one.py",
+      "ext": ""
+    },
+    {
+      "key": "aijav_py",
+      "name": "AiJav",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/aijav.py",
+      "ext": ""
+    },
+    {
+      "key": "live_py",
+      "name": "直播盒子",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/live.py",
+      "ext": ""
+    },
+    {
+      "key": "daily_battle_daluandou_py",
+      "name": "每日大乱斗(Python)",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/daily_battle.py",
+      "ext": ""
+    },
+    {
+      "key": "hubff_py",
+      "name": "hubff",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/hubff.py",
+      "ext": ""
+    },
+    {
+      "key": "acfan_py",
+      "name": "AcFan",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/acfan.py",
+      "ext": ""
+    },
+    {
+      "key": "aidan_video",
+      "name": "艾旦福利视频",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/aidan.py",
+      "ext": ""
+    },
+    {
+      "key": "lusushequ_py",
+      "name": "六速社区(Python)",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/lusushequ.py",
+      "ext": ""
+    },
+    {
+      "key": "zangjige_py",
+      "name": "藏姬阁",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/zangjige.py",
+      "ext": ""
+    },
+    {
+      "key": "jpsn_py",
+      "name": "极品少女",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/jpsn.py",
+      "ext": ""
+    },
+    {
+      "key": "chimei_py",
+      "name": "魑魅魍魉",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/chimei.py",
+      "ext": ""
+    },
+    {
+      "key": "xgongchang_py",
+      "name": "X工厂",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/xgongchang.py",
+      "ext": ""
+    },
+    {
+      "key": "huangdou_new_py",
+      "name": "黄豆短剧",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/huangdou.py",
+      "ext": ""
+    },
+    {
+      "key": "shenshi_comic_py",
+      "name": "绅士漫画",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/shenshi_comic.py",
+      "ext": ""
+    },
+    {
+      "key": "miyun_py",
+      "name": "蜜云视频",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/miyun.py",
+      "ext": ""
+    },
+    {
+      "key": "sise_image_py",
+      "name": "四色图片",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/sise_image.py",
+      "ext": ""
+    },
+    {
+      "key": "fuli74p_py",
+      "name": "74P福利图",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/fuli74p.py",
+      "ext": ""
+    },
+    {
+      "key": "qimao_py",
+      "name": "七猫高清",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/qimao.py",
+      "ext": ""
+    },
+    {
+      "key": "kuangbiao_py",
+      "name": "狂飙短剧",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/kuangbiao.py",
+      "ext": ""
+    },
+    {
+      "key": "madouyy_py",
+      "name": "麻豆影院",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/madouyy.py",
+      "ext": ""
+    },
+    {
+      "key": "yidouge_py",
+      "name": "一抖阁",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/yidouge.py",
+      "ext": ""
+    },
+    {
+      "key": "tuiimg_py",
+      "name": "推图网",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/tuiimg.py",
+      "ext": ""
+    },
+    {
+      "key": "aituitu_py",
+      "name": "爱推图",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/aituitu.py",
+      "ext": ""
+    },
+    {
+      "key": "aidjst_py",
+      "name": "Ai顶级涩图",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/aidjst.py",
+      "ext": ""
+    },
+    {
+      "key": "pandalive_py",
+      "name": "熊猫直播",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/pandalive.py",
+      "ext": ""
+    },
+    {
+      "key": "ytblive_py",
+      "name": "YouTube直播",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/ytblive.py",
+      "ext": ""
+    },
+    {
+      "key": "pandalive_pro_py",
+      "name": "PandaLive专业版",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/pandalive_pro.py",
+      "ext": ""
+    },
+    {
+      "key": "mimei_py",
+      "name": "迷妹网",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/mimei.py",
+      "ext": ""
+    },
+    {
+      "key": "baopianku_py",
+      "name": "爆片库",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/baopianku.py",
+      "ext": ""
+    },
+    {
+      "key": "juhe_py",
+      "name": "采集聚合",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/juhe.py",
+      "ext": ""
+    },
+    {
+      "key": "xiongmao_py",
+      "name": "熊猫福利",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/xiongmao.py",
+      "ext": ""
+    },
+    {
+      "key": "yuesetv_py",
+      "name": "悦色TV",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/yuesetv.py",
+      "ext": ""
+    },
+    {
+      "key": "sise_py",
+      "name": "四色",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/sise.py",
+      "ext": ""
+    },
+    {
+      "key": "huoporn_py",
+      "name": "HuoPorn",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/huoporn.py",
+      "ext": ""
+    },
+    {
+      "key": "wuyuexingkong_py",
+      "name": "五月星空",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/wuyuexingkong.py",
+      "ext": ""
+    },
+    {
+      "key": "zhizhewanshui_py",
+      "name": "智者玩水",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/zhizhewanshui.py",
+      "ext": ""
+    },
+    {
+      "key": "haolaiwu_py",
+      "name": "好莱污影院",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/haolaiwu.py",
+      "ext": ""
+    },
+    {
+      "key": "vvvideo_py",
+      "name": "VV视频",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/vvvideo.py",
+      "ext": ""
+    },
+    {
+      "key": "fanhaowang_py",
+      "name": "番号网",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/fanhaowang.py",
+      "ext": ""
+    },
+    {
+      "key": "avtop10_py",
+      "name": "AVTOP10",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/avtop10.py",
+      "ext": ""
+    },
+    {
+      "key": "luwangi_py",
+      "name": "撸王宝典",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/luwangi.py",
+      "ext": ""
+    },
+    {
+      "key": "xjjjuhe_py",
+      "name": "小姐姐聚合",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/xjjjuhe.py",
+      "ext": ""
+    },
+    {
+      "key": "jinricp_py",
+      "name": "JinriCP韩国女团",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/jinricp.py",
+      "ext": ""
+    },
+    {
+      "key": "wangluo_zhibo_py",
+      "name": "网络直播",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/wangluo_zhibo.py",
+      "ext": ""
+    },
+    {
+      "key": "bili_zhibo_py",
+      "name": "哔哩直播",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/bili_zhibo.py",
+      "ext": ""
+    },
+    {
+      "key": "kafei_zhibo_py",
+      "name": "咖啡直播",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/kafei_zhibo.py",
+      "ext": ""
+    },
+    {
+      "key": "aw51_py",
+      "name": "51暗网",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/aw51.py",
+      "ext": ""
+    },
+    {
+      "key": "zhibo_pingtai_py",
+      "name": "直播平台",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/zhibo_pingtai.py",
+      "ext": ""
+    },
+    {
+      "key": "tuite_py",
+      "name": "推特APP",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/tuite.py",
+      "ext": ""
+    },
+    {
+      "key": "91porna_py",
+      "name": "91porna",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/91porna.py",
+      "ext": ""
+    },
+    {
+      "key": "pipixia_py",
+      "name": "皮皮虾",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/pipixia.py",
+      "ext": ""
+    },
+    {
+      "key": "91kdw_py",
+      "name": "91Porn蝌蚪窝",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/91kdw.py",
+      "ext": ""
+    },
+    {
+      "key": "kugou_py",
+      "name": "酷狗直播",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/kugou.py",
+      "ext": ""
+    },
+    {
+      "key": "zhiboluping_py",
+      "name": "直播录屏",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/zhiboluping.py",
+      "ext": ""
+    },
+    {
+      "key": "oumei_py",
+      "name": "欧美大片直播",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/oumei.py",
+      "ext": ""
+    },
+    {
+      "key": "tiktok_lianbo_py",
+      "name": "TikTok连播",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/tiktok_lianbo.py",
+      "ext": ""
+    },
+    {
+      "key": "51papaya_py",
+      "name": "51木瓜",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/51papaya.py",
+      "ext": ""
+    },
+    {
+      "key": "javgg_py",
+      "name": "JavGG",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/javgg.py",
+      "ext": ""
+    },
+    {
+      "key": "luojubj_py",
+      "name": "萝莉聚集",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/luojubj.py",
+      "ext": ""
+    },
+    {
+      "key": "pektino_py",
+      "name": "推特涩涩",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/pektino.py",
+      "ext": ""
+    },
+    {
+      "key": "knm111_py",
+      "name": "口爆大全AV",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/knm111.py",
+      "ext": ""
+    },
+    {
+      "key": "mitao_py",
+      "name": "蜜桃源",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/mitao.py",
+      "ext": ""
+    },
+    {
+      "key": "6182104_py",
+      "name": "618大扫荡",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/6182104.py",
+      "ext": ""
+    },
+    {
+      "key": "airav_py",
+      "name": "疯AV",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/airav.py",
+      "ext": ""
+    },
+    {
+      "key": "yemah_py",
+      "name": "野马中文",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/yemah.py",
+      "ext": ""
+    },
+    {
+      "key": "nvshenxuesheng_py",
+      "name": "女神学生",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/nvshenxuesheng.py",
+      "ext": ""
+    },
+    {
+      "key": "sifangyanjiushuo_py",
+      "name": "私房研究所",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/sifangyanjiushuo.py",
+      "ext": ""
+    },
+    {
+      "key": "91dashen_py",
+      "name": "91大神",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/91dashen.py",
+      "ext": ""
+    },
+    {
+      "key": "xiuxiu_py",
+      "name": "秀秀",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/xiuxiu.py",
+      "ext": ""
+    },
+    {
+      "key": "yaseyingku_py",
+      "name": "亚色影库",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/yaseyingku.py",
+      "ext": ""
+    },
+    {
+      "key": "yeshe_py",
+      "name": "夜社",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/yeshe.py",
+      "ext": ""
+    },
+    {
+      "key": "mamazipai_py",
+      "name": "妈妈自拍",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/mamazipai.py",
+      "ext": ""
+    },
+    {
+      "key": "xiaoxuemei_py",
+      "name": "小学妹",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/xiaoxuemei.py",
+      "ext": ""
+    },
+    {
+      "key": "yeyehanmeng_py",
+      "name": "夜夜春梦",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/yeyehanmeng.py",
+      "ext": ""
+    },
+    {
+      "key": "mitaoyuan_py",
+      "name": "蜜桃源",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/mitaoyuan.py",
+      "ext": ""
+    },
+    {
+      "key": "wuyuetian_py",
+      "name": "五月天",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/wuyuetian.py",
+      "ext": ""
+    },
+    {
+      "key": "siwaletu_py",
+      "name": "丝袜乐土",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/siwaletu.py",
+      "ext": ""
+    },
+    {
+      "key": "rijiushengqing_py",
+      "name": "日久生情",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/rijiushengqing.py",
+      "ext": ""
+    },
+    {
+      "key": "guotianxiang_py",
+      "name": "国色天香",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/guotianxiang.py",
+      "ext": ""
+    },
+    {
+      "key": "douyin_py",
+      "name": "抖阴",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/douyin.py",
+      "ext": ""
+    },
+    {
+      "key": "911baoliao_py",
+      "name": "911爆料网",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/911baoliao.py",
+      "ext": ""
+    },
+    {
+      "key": "fcjav_py",
+      "name": "FCJAV",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/fcjav.py",
+      "ext": ""
+    },
+    {
+      "key": "jiuheyi_py",
+      "name": "九合一",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/jiuheyi.py",
+      "ext": ""
+    },
+    {
+      "key": "thisav_py",
+      "name": "蝴蝶·ThisAV完整版",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/thisav.py",
+      "ext": ""
+    },
+    {
+      "key": "qzjp_py",
+      "name": "茄子精品",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/qzjp.py",
+      "ext": ""
+    },
+    {
+      "key": "duanju_57_py",
+      "name": "57短剧(Python)",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/57duanju.py",
+      "ext": ""
+    },
+    {
+      "key": "yumeige_agg_py",
+      "name": "阅妹阁聚合",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/yumeige_agg.py",
+      "ext": ""
+    },
+    {
+      "key": "xiaohetang_py",
+      "name": "蝴蝶影视·小荷塘",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/xiaohetang.py",
+      "ext": ""
+    },
+    {
+      "key": "jinguo_py",
+      "name": "禁果短剧",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/jinguo.py",
+      "ext": ""
+    },
+    {
+      "key": "jingxian_py",
+      "name": "精仙阁",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/jingxian.py",
+      "ext": ""
+    },
+    {
+      "key": "gaokao_py",
+      "name": "三年高考五年模拟",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/gaokao.py",
+      "ext": ""
+    },
+    {
+      "key": "getav_py",
+      "name": "GetAV",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/getav.py",
+      "ext": ""
+    },
+    {
+      "key": "18av_py",
+      "name": "18av",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/18av.py",
+      "ext": ""
+    },
+    {
+      "key": "cartoonporno_py",
+      "name": "成人卡通",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/cartoonporno.py",
+      "ext": ""
+    },
+    {
+      "key": "x99dh_video_py",
+      "name": "X99视频导航",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/x99dh_video.py",
+      "ext": ""
+    },
+    {
+      "key": "x99dh_comic_py",
+      "name": "X99漫画导航",
+      "type": 3,
+      "api": "https://upchr.github.io/meow-sources-hub/packs/scripts/py/x99dh_comic.py",
+      "ext": ""
+    }
+  ],
+  "lives": [],
+  "parses": []
+}
