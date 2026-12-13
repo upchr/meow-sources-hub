@@ -5,8 +5,9 @@ on:
     # UTC 01:43 / 13:43（北京 09:43 / 21:43）。
     # 不用 UTC 0 点：那是全球 cron 洪峰，schedule 事件会被延迟甚至丢弃；
     # 双时段互为兜底，单次被丢弃下一次还能补上。
-    - cron: '43 1 * * *'
-    - cron: '43 13 * * *'
+    # 2026-12-13 touch：新仓 schedule 索引迟迟未注册，改分钟强制重新解析。
+    - cron: '47 1 * * *'
+    - cron: '47 13 * * *'
   workflow_dispatch:
 
 permissions:
