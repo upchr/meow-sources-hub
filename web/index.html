@@ -200,12 +200,15 @@
         }
         ds.forEach(function (d, i) {
           var sites = (d && d.sites) || []
+          var subs = (d && d.urls) || []
+          var label = sites.length ? (sites.length + ' 站')
+            : (subs.length ? (subs.length + ' 个子仓') : (!d ? '外部源' : '0 站'))
           var items = sites.map(function (s) {
             var k = s.key || ''
             var cls = hmap[k] === true ? 'chip ok' : (hmap[k] === false ? 'chip bad' : 'chip')
             return { cls: cls, name: s.name || k }
           })
-          html += '<div class="grp"><h4>' + esc(REPOS[i].name) + ' · ' + items.length + ' 站</h4><div class="chips">'
+          html += '<div class="grp"><h4>' + esc(REPOS[i].name) + ' · ' + label + '</h4><div class="chips">'
           html += items.map(function (it) { return '<span class="' + it.cls + '">' + esc(it.name) + '</span>' }).join('')
           html += '</div></div>'
         })
