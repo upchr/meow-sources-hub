@@ -11,7 +11,7 @@ Park.register({
   },
   key: 'missav',
   name: 'MissAV',
-  version: '0.0.14', minAppVersion: '0.13.6',
+  version: '0.0.15', minAppVersion: '0.13.6',
   type: 'video',
   category: 'jav',
   color: '#EF4444',
@@ -24,7 +24,7 @@ Park.register({
   idExample: 'bank-250',
   imageHeaders: {Referer: 'https://missav.ai/'},
   network: {mode: 'browser', origin: 'https://missav.ai', vpnHint: true},
-  media: {mode: 'browser', scope: 'session', origin: 'https://missav.ai'},
+  media: {mode: 'native', scope: 'session', origin: 'https://missav.ai'},
   settings: [{key: 'quality', type: 'select', label: '默认清晰度', default: '1080', options: [
     {value: '1080', label: '1080P'}, {value: '720', label: '720P'}, {value: '480', label: '480P'},
   ]}],

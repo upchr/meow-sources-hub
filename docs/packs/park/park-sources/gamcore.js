@@ -56,7 +56,7 @@
     return {items: rows, page, hasNext};
   }
   Park.register({
-    key: 'gamcore', name: 'Gamcore', version: '0.0.2', minAppVersion: '0.13.0',
+    key: 'gamcore', name: 'Gamcore', version: '0.0.3', minAppVersion: '0.13.0',
     type: 'game', category: 'onlineGame', color: '#F5681B',
     description: '在线 HTML 与 Flash 游戏，支持分类和搜索', homepage: BASE, language: 'multi',
     domains: ['gamcore.com'], network: {mode: 'auto', vpnHint: true},
@@ -110,8 +110,9 @@
     },
     async onlineGame(value) {
       const id = idOf(value), doc = await this.document(BASE + '/games/' + id);
-      const frame = gameUrl(doc.querySelector('#game iframe#nf_game')?.getAttribute('src') || '');
-      if (frame) return {kind: 'html', url: frame};
+      const iframe = doc.querySelector('#game iframe#nf_game');
+      const frame = gameUrl(iframe?.getAttribute('src') || '') || gameUrl(iframe?.getAttribute('data-src') || '');
+      if (frame) return {kind: 'html', url: frame, resourceDomains: ['fgn.cdn.serverable.com']};
       const scripts = [...doc.querySelectorAll('#game script')];
       const swf = scripts.map(script => /player\.load\(["']([^"']+\.swf(?:\?[^"']*)?)["']\)/i.exec(script.textContent || '')?.[1]).find(Boolean);
       const ruffle = scripts.map(script => script.getAttribute('src')).find(src => /\/ruffle[^/]*\/ruffle\.js(?:\?|$)/i.test(src || ''));
