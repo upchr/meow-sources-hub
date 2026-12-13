@@ -97,7 +97,7 @@ def main() -> int:
         return 1
     new = re.sub(re.escape(START) + r".*?" + re.escape(END), block, text, flags=re.S)
     if new != text:
-        README.write_text(new, encoding="utf-8")
+        README.write_bytes(new.encode("utf-8"))
         print("[OK] README 统计块已更新")
     else:
         print("[OK] README 统计无变化")
