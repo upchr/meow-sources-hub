@@ -173,7 +173,7 @@
     return {root, blocks, videos};
   }
   Park.register({
-    key: SITE.key, name: SITE.name, version: '0.0.12', minAppVersion: '0.13.6',
+    key: SITE.key, name: SITE.name, version: '0.0.13', minAppVersion: '0.13.6',
     type: 'article', category: 'feed', color: '#488A7B', language: 'zh',
     description: '吃瓜图文，支持分类、标签、搜索与视频',
     i18n: {
@@ -248,8 +248,13 @@
           seen.add(id);
           items.push({id, title, cover: image(card.querySelector('img'), base), mediaKind: 'article'});
         }
+        // 有结果时页面也带有空状态模板。存在服务端结果区或卡片时仍须成功解析。
+        if (search && !items.length && !doc.querySelector('.search-ssr, .result-item, .video-item') &&
+            doc.querySelector('.search-result-page .result-nodata, .search-empty, .empty-result')) {
+          return {items, page, hasNext: false};
+        }
         if (!items.length && !doc.querySelector('.pagination, .tag-main-list, .video-list') &&
-            !(search && doc.querySelector('a.category-nav__link, .search-empty, .empty-result'))) throw Park.error('PARSE', '加载失败');
+            !(search && doc.querySelector('a.category-nav__link'))) throw Park.error('PARSE', '加载失败');
         return {items, page, hasNext: !!doc.querySelector('link[rel="next"], .pagination a.next, a[rel="next"]')};
       }
       for (const card of doc.querySelectorAll('article .post-card')) {

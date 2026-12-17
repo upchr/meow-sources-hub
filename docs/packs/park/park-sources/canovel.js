@@ -83,7 +83,7 @@
     },
     key: 'canovel',
     name: 'CA情色小说',
-    version: '0.0.10', minAppVersion: '0.9.2',
+    version: '0.0.11', minAppVersion: '0.9.2',
     type: 'novel',
     category: 'novel',
     language: 'zh',
@@ -142,7 +142,7 @@
         uploaded: main?.querySelector('time.published')?.getAttribute('datetime') || '',
         chapters: null,
         tags: labels.length ? [{namespace: 'tag', label: '标签', tags: [...new Set(labels)].map(name => ({name, keyword: name}))}] : [],
-        description: excerpt.length > 400 ? excerpt.slice(0, 400) + '…' : excerpt,
+        description: excerpt.length > 400 ? excerpt.slice(0, 400).replace(/[\uD800-\uDBFF]$/, '') + '…' : excerpt,
       };
     },
     async textChapter(value, chapterId) {
