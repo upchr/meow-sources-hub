@@ -20,7 +20,7 @@ RAW = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs"
 LIVE_PLACEHOLDER = "#EXTM3U\n# 直播源占位：接入后填充频道，CI 统计会自动计入 README\n"
 
 NOTES = (
-    "聚合源 hub：LunaTV源/Park源为每日自动同步的子仓，肥猫单仓/肥猫多仓为外部源直接挂载（多仓路径需 URL 编码）。"
+    "聚合源 hub：LunaTV源/Park源为每日自动同步的子仓，肥猫单仓/肥猫多仓为外部源直接挂载（肥猫单仓走 HTTPS 直连，避开 http→https 跳转；多仓路径需 URL 编码）。"
     "读取会列出全部仓并探测，导入时选一个仓，同一时刻一个仓生效。直播源见 /live（占位）"
 )
 
@@ -32,7 +32,7 @@ def cfg(base: str, relative: bool = False) -> dict:
     return {
         # 排序：肥猫双仓置顶 → 其余按站点数降序 → 18no（2 站）最下
         "urls": [
-            {"name": "肥猫单仓", "url": "http://肥猫.net"},
+            {"name": "肥猫单仓", "url": "https://xn--z7x900a.net/"},
             # /多仓 必须 URL 编码：原样中文路径服务端 404（实测）
             {"name": "肥猫多仓", "url": "https://6296.kstore.vip/%E5%A4%9A%E4%BB%93"},
             {"name": "脚本源", "url": f"{PAGES}/packs/scripts/config.all.json"},
