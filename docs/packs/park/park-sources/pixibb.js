@@ -139,6 +139,7 @@
     ['sexy-girls', 162], ['patreon', 455],
   ]);
   const pixiTagCache = new Map();
+  const pixiTagPending = new Map();
   function pixiSlug(value) {
     if (typeof value !== 'string' || value.length > 240 || !/^(?:[a-z0-9_-]|%[a-f0-9]{2})+$/i.test(value)) return false;
     try { return /^[\p{L}\p{N}_-]+$/u.test(decodeURIComponent(value)); } catch (_) { return false; }
@@ -153,22 +154,27 @@
     if (!pixiSlug(slug)) throw Park.error('PARSE', '标签数据格式无效');
     const known = pixiKnownTags.get(slug) || pixiTagCache.get(slug);
     if (known) return known;
-    const response = source.http.ensureOk(await source.http.get(SITE.home + '/tag/' + slug + '/'));
-    const doc = Park.html.parse(response.body);
-    const classes = (doc.querySelector('body')?.getAttribute('class') || '').split(/\s+/);
-    const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
-    if (!canonical || decodeURI(new URL(canonical, SITE.home).href) !== decodeURI(SITE.home + '/tag/' + slug + '/')) {
-      throw Park.error('PARSE', '标签数据格式无效');
-    }
-    // HTML 中公开的 alternate 标识可区分纯数字 slug 与 taxonomy ID。
-    const alternate = doc.querySelector('link[rel="alternate"][type="application/json"]')?.getAttribute('href') || '';
-    const archiveId = /\/wp-json\/wp\/v2\/tags\/([1-9]\d{0,9})\/?$/.exec(alternate)?.[1];
-    const id = archiveId ? 'tag-' + archiveId : classes.find(c => /^tag-[1-9]\d{0,9}$/.test(c) && c !== 'tag-' + slug);
-    if (!id || !classes.includes(id) || !classes.includes('tag')) throw Park.error('PARSE', '标签数据格式无效');
-    const value = Number(id.slice(4));
-    pixiTagCache.set(slug, value);
-    if (pixiTagCache.size > 512) pixiTagCache.delete(pixiTagCache.keys().next().value);
-    return value;
+    if (pixiTagPending.has(slug)) return pixiTagPending.get(slug);
+    const pending = (async () => {
+      const response = source.http.ensureOk(await source.http.get(SITE.home + '/tag/' + slug + '/'));
+      const doc = Park.html.parse(response.body);
+      const classes = (doc.querySelector('body')?.getAttribute('class') || '').split(/\s+/);
+      const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
+      if (!canonical || decodeURI(new URL(canonical, SITE.home).href) !== decodeURI(SITE.home + '/tag/' + slug + '/')) {
+        throw Park.error('PARSE', '标签数据格式无效');
+      }
+      // HTML 中公开的 alternate 标识可区分纯数字 slug 与 taxonomy ID。
+      const alternate = doc.querySelector('link[rel="alternate"][type="application/json"]')?.getAttribute('href') || '';
+      const archiveId = /\/wp-json\/wp\/v2\/tags\/([1-9]\d{0,9})\/?$/.exec(alternate)?.[1];
+      const id = archiveId ? 'tag-' + archiveId : classes.find(c => /^tag-[1-9]\d{0,9}$/.test(c) && c !== 'tag-' + slug);
+      if (!id || !classes.includes(id) || !classes.includes('tag')) throw Park.error('PARSE', '标签数据格式无效');
+      const value = Number(id.slice(4));
+      pixiTagCache.set(slug, value);
+      if (pixiTagCache.size > 512) pixiTagCache.delete(pixiTagCache.keys().next().value);
+      return value;
+    })();
+    pixiTagPending.set(slug, pending);
+    try { return await pending; } finally { pixiTagPending.delete(slug); }
   }
 
   async function pixiTaxonomy(source, article) {
@@ -190,9 +196,10 @@
     for (const field of classes) {
       if (field.startsWith('tag-') && !linkedClasses.has(field)) slugs.add(field.slice(4));
     }
-    for (const slug of slugs) {
-      tags.push({id: await pixiTagId(source, slug), slug, name: labels.get(slug) || slug, taxonomy: 'post_tag'});
-    }
+    const resolved = await Promise.all([...slugs].map(async slug => ({
+      id: await pixiTagId(source, slug), slug, name: labels.get(slug) || slug, taxonomy: 'post_tag',
+    })));
+    tags.push(...resolved);
     return {categories: categories.map(t => t.id), tags: tags.map(t => t.id),
       _embedded: {'wp:term': [categories, tags]}};
   }
@@ -290,8 +297,8 @@
 
   async function pixiItems(source, slugs, filters, limit = slugs.length) {
     const entries = [];
-    for (let start = 0; start < slugs.length && entries.length < limit; start += 3) {
-      const batch = await Promise.all(slugs.slice(start, start + 3).map(async slug => {
+    for (let start = 0; start < slugs.length && entries.length < limit; start += 6) {
+      const batch = await Promise.all(slugs.slice(start, start + 6).map(async slug => {
         try {
           const post = await pixiLoadPost(source, slug);
           const entry = allowed(source, post, filters) && item(post);
@@ -416,7 +423,7 @@
     "PixiBB": "PixiBB"
   }
 },
-    key: SITE.key, name: SITE.name, version: '0.0.9', minAppVersion: '0.9.2', type: 'comic', category: 'gallery',
+    key: SITE.key, name: SITE.name, version: '0.0.10', minAppVersion: '0.9.2', type: 'comic', category: 'gallery',
     color: SITE.color, description: SITE.description, homepage: SITE.home, domains: [SITE.domain], language: SITE.language,
     network: {mode: 'native', vpnHint: true}, imageHeaders: {Referer: SITE.home + '/'},
     linkPatterns: ['((?:sexy|cosplay)\\.pixibb\\.com/[^/?#]+)(?:/|[?#]|$)', 'hub\\.pixibb\\.com/([^/?#]+)(?:/|[?#]|$)'], idPattern: '^(?:cosplay-)?[1-9]\\d{0,14}$',
