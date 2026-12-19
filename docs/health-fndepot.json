@@ -1,11 +1,11 @@
 {
- "probed_at": "2026-12-18T18:24:20Z",
+ "probed_at": "2026-12-19T07:01:53Z",
  "total": 39,
- "usable": 33,
+ "usable": 30,
  "packs": {
   "fndepot": {
    "total": 39,
-   "usable": 33
+   "usable": 30
   }
  },
  "sites": [
@@ -15,7 +15,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 371,
+   "ms": 479,
    "msg": ""
   },
   {
@@ -24,7 +24,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 712,
+   "ms": 2720,
    "msg": ""
   },
   {
@@ -33,7 +33,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 118,
+   "ms": 114,
    "msg": ""
   },
   {
@@ -42,7 +42,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 187,
+   "ms": 165,
    "msg": ""
   },
   {
@@ -51,7 +51,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 108,
+   "ms": 96,
    "msg": ""
   },
   {
@@ -60,7 +60,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 236,
+   "ms": 242,
    "msg": ""
   },
   {
@@ -69,7 +69,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 56,
+   "ms": 55,
    "msg": ""
   },
   {
@@ -78,7 +78,7 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 9625,
+   "ms": 4523,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -87,7 +87,7 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 10209,
+   "ms": 6767,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -96,7 +96,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 224,
+   "ms": 194,
    "msg": ""
   },
   {
@@ -105,7 +105,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1202,
+   "ms": 1124,
    "msg": ""
   },
   {
@@ -114,17 +114,17 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 682,
+   "ms": 750,
    "msg": ""
   },
   {
    "key": "快车资源",
    "name": "快车资源",
    "pack": "fndepot",
-   "ok": true,
-   "n": 20,
-   "ms": 200,
-   "msg": ""
+   "ok": false,
+   "n": 0,
+   "ms": 10050,
+   "msg": "The read operation timed out"
   },
   {
    "key": "新浪点播",
@@ -132,7 +132,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 230,
+   "ms": 218,
    "msg": ""
   },
   {
@@ -141,7 +141,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 87,
+   "ms": 77,
    "msg": ""
   },
   {
@@ -150,7 +150,7 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 557,
+   "ms": 490,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -159,17 +159,17 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 561,
+   "ms": 495,
    "msg": ""
   },
   {
    "key": "最大资源",
    "name": "最大资源",
    "pack": "fndepot",
-   "ok": true,
-   "n": 20,
-   "ms": 88,
-   "msg": ""
+   "ok": false,
+   "n": 0,
+   "ms": 10037,
+   "msg": "The read operation timed out"
   },
   {
    "key": "极速资源",
@@ -177,17 +177,17 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 108,
+   "ms": 55,
    "msg": ""
   },
   {
    "key": "樱花资源",
    "name": "樱花资源",
    "pack": "fndepot",
-   "ok": true,
-   "n": 20,
-   "ms": 437,
-   "msg": ""
+   "ok": false,
+   "n": 0,
+   "ms": 218,
+   "msg": "HTTP Error 502: Bad Gateway"
   },
   {
    "key": "步步高资源",
@@ -195,7 +195,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1347,
+   "ms": 1215,
    "msg": ""
   },
   {
@@ -204,7 +204,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 231,
+   "ms": 198,
    "msg": ""
   },
   {
@@ -213,7 +213,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 120,
+   "ms": 252,
    "msg": ""
   },
   {
@@ -222,7 +222,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 219,
+   "ms": 205,
    "msg": ""
   },
   {
@@ -231,7 +231,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 117,
+   "ms": 104,
    "msg": ""
   },
   {
@@ -240,7 +240,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 97,
+   "ms": 94,
    "msg": ""
   },
   {
@@ -249,7 +249,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 2642,
+   "ms": 1934,
    "msg": ""
   },
   {
@@ -258,7 +258,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 76,
+   "ms": 47,
    "msg": ""
   },
   {
@@ -267,7 +267,7 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 417,
+   "ms": 480,
    "msg": "<urlopen error [Errno -2] Name or service not known>"
   },
   {
@@ -276,7 +276,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 244,
+   "ms": 217,
    "msg": ""
   },
   {
@@ -285,7 +285,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 565,
+   "ms": 397,
    "msg": ""
   },
   {
@@ -294,7 +294,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 721,
+   "ms": 662,
    "msg": ""
   },
   {
@@ -303,7 +303,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 90,
+   "ms": 48,
    "msg": ""
   },
   {
@@ -312,7 +312,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 232,
+   "ms": 219,
    "msg": ""
   },
   {
@@ -321,7 +321,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 78,
+   "ms": 134,
    "msg": ""
   },
   {
@@ -330,7 +330,7 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 52,
+   "ms": 49,
    "msg": "HTTP Error 403: Forbidden"
   },
   {
@@ -339,7 +339,7 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 226,
+   "ms": 234,
    "msg": "<urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal "
   },
   {
@@ -348,7 +348,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 411,
+   "ms": 326,
    "msg": ""
   },
   {
@@ -357,7 +357,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 237,
+   "ms": 210,
    "msg": ""
   }
  ]
