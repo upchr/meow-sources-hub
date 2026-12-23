@@ -20,7 +20,7 @@ RAW = "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs"
 LIVE_PLACEHOLDER = "#EXTM3U\n# 直播源占位：接入后填充频道，CI 统计会自动计入 README\n"
 
 NOTES = (
-    "聚合源 hub：LunaTV源/Park源为每日自动同步的子仓，肥猫单仓/肥猫多仓为外部源直接挂载（肥猫单仓走 HTTPS 直连，避开 http→https 跳转；多仓路径需 URL 编码）。"
+    "聚合源 hub：LunaTV源/Park源/HPP源为每日自动同步的子仓，肥猫单仓/肥猫多仓为外部源直接挂载（肥猫单仓走 HTTPS 直连，避开 http→https 跳转；多仓路径需 URL 编码）。"
     "读取会列出全部仓并探测，导入时选一个仓，同一时刻一个仓生效。直播源见 /live（占位）"
 )
 
@@ -38,6 +38,7 @@ def cfg(base: str, relative: bool = False) -> dict:
             {"name": "脚本源", "url": f"{PAGES}/packs/scripts/config.all.json"},
             {"name": "aiwex", "url": f"{PAGES}/packs/aiwex/config.all.json"},
             {"name": "Park源", "url": u("packs/park/config.all.json")},
+            {"name": "HPP源", "url": u("packs/hpp/config.all.json")},
             {"name": "LunaTV源", "url": u("packs/lunatv/config.all.json")},
             {"name": "Fndepot来源", "url": f"{PAGES}/packs/fndepot/config.all.json"},
             {"name": "18no", "url": f"{PAGES}/packs/18no/config.all.json"},

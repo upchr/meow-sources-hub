@@ -1,0 +1,912 @@
+{
+  "spider": "",
+  "sites": [
+    {
+      "key": "hpp_4kav",
+      "name": "4k-av",
+      "type": 3,
+      "api": "hpp:4kav",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_91porn",
+      "name": "91porn",
+      "type": 3,
+      "api": "hpp:91porn",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_ai2048",
+      "name": "麻豆传媒AI",
+      "type": 3,
+      "api": "hpp:ai2048",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_anfuns",
+      "name": "anfuns",
+      "type": 3,
+      "api": "hpp:anfuns",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_anime1.source",
+      "name": "Anime1",
+      "type": 3,
+      "api": "hpp:anime1.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_aowu",
+      "name": "嗷呜动漫",
+      "type": 3,
+      "api": "hpp:aowu",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_apple",
+      "name": "小苹果",
+      "type": 3,
+      "api": "hpp:apple",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_auete.source",
+      "name": "Auete影视",
+      "type": 3,
+      "api": "hpp:auete.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_av321.source",
+      "name": "321AV",
+      "type": 3,
+      "api": "hpp:av321.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_av591.source",
+      "name": "591AV",
+      "type": 3,
+      "api": "hpp:av591.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_avjb",
+      "name": "AVJB",
+      "type": 3,
+      "api": "hpp:avjb",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_avtoday",
+      "name": "avtoday",
+      "type": 3,
+      "api": "hpp:avtoday",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_bfzy.source",
+      "name": "暴风资源",
+      "type": 3,
+      "api": "hpp:bfzy.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_bl911",
+      "name": "911爆料网",
+      "type": 3,
+      "api": "hpp:bl911",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_cg91.source",
+      "name": "91吃瓜",
+      "type": 3,
+      "api": "hpp:cg91.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_chengguo.source",
+      "name": "橙果短剧",
+      "type": 3,
+      "api": "hpp:chengguo.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_ck69.source",
+      "name": "黄色仓库",
+      "type": 3,
+      "api": "hpp:ck69.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_dbku.source",
+      "name": "独播库",
+      "type": 3,
+      "api": "hpp:dbku.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_dhvideo.source",
+      "name": "豆花电影网",
+      "type": 3,
+      "api": "hpp:dhvideo.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_dpw.source",
+      "name": "66大片网",
+      "type": 3,
+      "api": "hpp:dpw.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_duanju55.source",
+      "name": "五五短剧",
+      "type": 3,
+      "api": "hpp:duanju55.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_duanjutt",
+      "name": "短剧天堂",
+      "type": 3,
+      "api": "hpp:duanjutt",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_duobo",
+      "name": "多播 duobo",
+      "type": 3,
+      "api": "hpp:duobo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_fanguo",
+      "name": "西饭短剧",
+      "type": 3,
+      "api": "hpp:fanguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_fhapi.source",
+      "name": "番号资源站",
+      "type": 3,
+      "api": "hpp:fhapi.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_gimy.source",
+      "name": "Gimy TV",
+      "type": 3,
+      "api": "hpp:gimy.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_girigiri.source",
+      "name": "GiriGiri",
+      "type": 3,
+      "api": "hpp:girigiri.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_gscenes",
+      "name": "基色短剧",
+      "type": 3,
+      "api": "hpp:gscenes",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_hanime",
+      "name": "Hanime1",
+      "type": 3,
+      "api": "hpp:hanime",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_hanime16.source",
+      "name": "H動漫 hanime16",
+      "type": 3,
+      "api": "hpp:hanime16.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_haose",
+      "name": "好色TV",
+      "type": 3,
+      "api": "hpp:haose",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_hdmoli",
+      "name": "hdmoli",
+      "type": 3,
+      "api": "hpp:hdmoli",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_heiliao.source",
+      "name": "黑料网",
+      "type": 3,
+      "api": "hpp:heiliao.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_hhkan.source",
+      "name": "好好看",
+      "type": 3,
+      "api": "hpp:hhkan.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_hjkk",
+      "name": "韩剧看看",
+      "type": 3,
+      "api": "hpp:hjkk",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_hkdoll",
+      "name": "玩偶姐姐",
+      "type": 3,
+      "api": "hpp:hkdoll",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_hl365.source",
+      "name": "黑料不打烊",
+      "type": 3,
+      "api": "hpp:hl365.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_hlws.source",
+      "name": "51黑料",
+      "type": 3,
+      "api": "hpp:hlws.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_huangdou.source",
+      "name": "黄桃短剧",
+      "type": 3,
+      "api": "hpp:huangdou.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_huangguo",
+      "name": "黄果短剧",
+      "type": 3,
+      "api": "hpp:huangguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_huangguoac",
+      "name": "黄果漫剧",
+      "type": 3,
+      "api": "hpp:huangguoac",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_huangpp",
+      "name": "黄泡泡",
+      "type": 3,
+      "api": "hpp:huangpp",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_ikunzy.source",
+      "name": "ikun资源站",
+      "type": 3,
+      "api": "hpp:ikunzy.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_iqiyizy.source",
+      "name": "爱奇艺资源站",
+      "type": 3,
+      "api": "hpp:iqiyizy.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_j18",
+      "name": "18J.TV",
+      "type": 3,
+      "api": "hpp:j18",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_javtiful.source",
+      "name": "Javtiful",
+      "type": 3,
+      "api": "hpp:javtiful.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_jdys",
+      "name": "绝对影视",
+      "type": 3,
+      "api": "hpp:jdys",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_jisu.source",
+      "name": "极速追剧",
+      "type": 3,
+      "api": "hpp:jisu.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_jpyy",
+      "name": "金牌影视",
+      "type": 3,
+      "api": "hpp:jpyy",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_juzong.source",
+      "name": "剧踪影院",
+      "type": 3,
+      "api": "hpp:juzong.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_local.cxkjg",
+      "name": "创享影视",
+      "type": 3,
+      "api": "hpp:local.cxkjg",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_local.dapian",
+      "name": "大片网",
+      "type": 3,
+      "api": "hpp:local.dapian",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_local.kanju",
+      "name": "看剧AI",
+      "type": 3,
+      "api": "hpp:local.kanju",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_local.kanmovie",
+      "name": "西瓜影视",
+      "type": 3,
+      "api": "hpp:local.kanmovie",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_local.ppnix",
+      "name": "PPnix",
+      "type": 3,
+      "api": "hpp:local.ppnix",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_lovebox.source",
+      "name": "18PORNY",
+      "type": 3,
+      "api": "hpp:lovebox.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_lz.source",
+      "name": "量子资源网",
+      "type": 3,
+      "api": "hpp:lz.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_madou",
+      "name": "麻豆社",
+      "type": 3,
+      "api": "hpp:madou",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_manko.source",
+      "name": "Manko",
+      "type": 3,
+      "api": "hpp:manko.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_meiguo",
+      "name": "美果",
+      "type": 3,
+      "api": "hpp:meiguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_mfdmgw.source",
+      "name": "免费动漫",
+      "type": 3,
+      "api": "hpp:mfdmgw.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_miguo",
+      "name": "米果",
+      "type": 3,
+      "api": "hpp:miguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_mrds",
+      "name": "每日大赛",
+      "type": 3,
+      "api": "hpp:mrds",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_mwxk62",
+      "name": "KKAV",
+      "type": 3,
+      "api": "hpp:mwxk62",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_netflixgc.source",
+      "name": "奈飞工厂",
+      "type": 3,
+      "api": "hpp:netflixgc.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_ningguo",
+      "name": "柠果",
+      "type": 3,
+      "api": "hpp:ningguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_pianku.source",
+      "name": "片库",
+      "type": 3,
+      "api": "hpp:pianku.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_porna91",
+      "name": "91Porna",
+      "type": 3,
+      "api": "hpp:porna91",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_pornhub",
+      "name": "Pornhub",
+      "type": 3,
+      "api": "hpp:pornhub",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_pornlulu",
+      "name": "撸撸视频 Pornlulu",
+      "type": 3,
+      "api": "hpp:pornlulu",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_porny",
+      "name": "91Porny（九色）",
+      "type": 3,
+      "api": "hpp:porny",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_ppp.source",
+      "name": "PPP.Porn",
+      "type": 3,
+      "api": "hpp:ppp.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_saohuo",
+      "name": "烧火电影",
+      "type": 3,
+      "api": "hpp:saohuo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_supjav.source",
+      "name": "SupJav",
+      "type": 3,
+      "api": "hpp:supjav.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_tangxin.vlog",
+      "name": "糖心Vlog",
+      "type": 3,
+      "api": "hpp:tangxin.vlog",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_taoguo",
+      "name": "桃果",
+      "type": 3,
+      "api": "hpp:taoguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_tiantian",
+      "name": "天天影视",
+      "type": 3,
+      "api": "hpp:tiantian",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_vivy.source",
+      "name": "vivyTV",
+      "type": 3,
+      "api": "hpp:vivy.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_wwgz",
+      "name": "农民影视",
+      "type": 3,
+      "api": "hpp:wwgz",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_xhamster",
+      "name": "xHamster",
+      "type": 3,
+      "api": "hpp:xhamster",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_xiaohys",
+      "name": "小红影视",
+      "type": 3,
+      "api": "hpp:xiaohys",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_xingya",
+      "name": "星芽短剧",
+      "type": 3,
+      "api": "hpp:xingya",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_xx9",
+      "name": "主播视频",
+      "type": 3,
+      "api": "hpp:xx9",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_yeguo.source",
+      "name": "野果短剧",
+      "type": 3,
+      "api": "hpp:yeguo.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_yingxi.source",
+      "name": "影夕视频",
+      "type": 3,
+      "api": "hpp:yingxi.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_youguo",
+      "name": "柚果",
+      "type": 3,
+      "api": "hpp:youguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.agedm",
+      "name": "AGE動漫",
+      "type": 3,
+      "api": "hpp:zhenguojian.agedm",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.beabox",
+      "name": "笔盒",
+      "type": 3,
+      "api": "hpp:zhenguojian.beabox",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.cg51",
+      "name": "51吃瓜",
+      "type": 3,
+      "api": "hpp:zhenguojian.cg51",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.chaoliu",
+      "name": "潮流AV",
+      "type": 3,
+      "api": "hpp:zhenguojian.chaoliu",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.dramasq",
+      "name": "DramasQ",
+      "type": 3,
+      "api": "hpp:zhenguojian.dramasq",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.dsd",
+      "name": "帝果",
+      "type": 3,
+      "api": "hpp:zhenguojian.dsd",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.eporner",
+      "name": "Eporner",
+      "type": 3,
+      "api": "hpp:zhenguojian.eporner",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.faguo",
+      "name": "发果",
+      "type": 3,
+      "api": "hpp:zhenguojian.faguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.fanguo",
+      "name": "飯果",
+      "type": 3,
+      "api": "hpp:zhenguojian.fanguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.fansly",
+      "name": "Fansly",
+      "type": 3,
+      "api": "hpp:zhenguojian.fansly",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.fyptt",
+      "name": "Fyptt",
+      "type": 3,
+      "api": "hpp:zhenguojian.fyptt",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.guanguo",
+      "name": "觀果",
+      "type": 3,
+      "api": "hpp:zhenguojian.guanguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.guipian",
+      "name": "鬼片網",
+      "type": 3,
+      "api": "hpp:zhenguojian.guipian",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.hanimetv",
+      "name": "Hanime.tv",
+      "type": 3,
+      "api": "hpp:zhenguojian.hanimetv",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.hanxiaoquan",
+      "name": "韓小圈",
+      "type": 3,
+      "api": "hpp:zhenguojian.hanxiaoquan",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.heguo",
+      "name": "河果",
+      "type": 3,
+      "api": "hpp:zhenguojian.heguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.heitao",
+      "name": "黑桃影视",
+      "type": 3,
+      "api": "hpp:zhenguojian.heitao",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.hentaihaven",
+      "name": "HentaiHaven",
+      "type": 3,
+      "api": "hpp:zhenguojian.hentaihaven",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.huaguo",
+      "name": "花果",
+      "type": 3,
+      "api": "hpp:zhenguojian.huaguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.huangdou",
+      "name": "黃豆",
+      "type": 3,
+      "api": "hpp:zhenguojian.huangdou",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.huangju",
+      "name": "劇果",
+      "type": 3,
+      "api": "hpp:zhenguojian.huangju",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.ikanbot",
+      "name": "ikanbot",
+      "type": 3,
+      "api": "hpp:zhenguojian.ikanbot",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.iwara",
+      "name": "Iwara",
+      "type": 3,
+      "api": "hpp:zhenguojian.iwara",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.jinguoduanju",
+      "name": "禁果短剧",
+      "type": 3,
+      "api": "hpp:zhenguojian.jinguoduanju",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.maoguo",
+      "name": "貓果",
+      "type": 3,
+      "api": "hpp:zhenguojian.maoguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.missav",
+      "name": "MissAV",
+      "type": 3,
+      "api": "hpp:zhenguojian.missav",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.niuguo",
+      "name": "牛果",
+      "type": 3,
+      "api": "hpp:zhenguojian.niuguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.piguo",
+      "name": "皮果",
+      "type": 3,
+      "api": "hpp:zhenguojian.piguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.redgifs",
+      "name": "RedGifs",
+      "type": 3,
+      "api": "hpp:zhenguojian.redgifs",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.rule34video",
+      "name": "Rule34Video",
+      "type": 3,
+      "api": "hpp:zhenguojian.rule34video",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.shorties",
+      "name": "Pornhub Shorties",
+      "type": 3,
+      "api": "hpp:zhenguojian.shorties",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.swag",
+      "name": "SWAG 短影片",
+      "type": 3,
+      "api": "hpp:zhenguojian.swag",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.thumbzilla",
+      "name": "Thumbzilla",
+      "type": 3,
+      "api": "hpp:zhenguojian.thumbzilla",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.tikporn",
+      "name": "Tik.Porn",
+      "type": 3,
+      "api": "hpp:zhenguojian.tikporn",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.tubesafari",
+      "name": "TubeSafari",
+      "type": 3,
+      "api": "hpp:zhenguojian.tubesafari",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.wangguo",
+      "name": "网果",
+      "type": 3,
+      "api": "hpp:zhenguojian.wangguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.wuguo",
+      "name": "伍果",
+      "type": 3,
+      "api": "hpp:zhenguojian.wuguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.xingguo",
+      "name": "星果",
+      "type": 3,
+      "api": "hpp:zhenguojian.xingguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.xvideos",
+      "name": "XVideos",
+      "type": 3,
+      "api": "hpp:zhenguojian.xvideos",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.yeguo",
+      "name": "野果",
+      "type": 3,
+      "api": "hpp:zhenguojian.yeguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zuida.source",
+      "name": "最大资源",
+      "type": 3,
+      "api": "hpp:zuida.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zy155.source",
+      "name": "155资源站",
+      "type": 3,
+      "api": "hpp:zy155.source",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zy360.source",
+      "name": "360资源站",
+      "type": 3,
+      "api": "hpp:zy360.source",
+      "searchable": 1
+    }
+  ],
+  "lives": [],
+  "parses": [],
+  "hppSources": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/packs/hpp/hpp-sources/",
+  "notes": "HPP 1.0 子仓：聚合多个上游 HGhub 插件集，按插件 ID/显示名去重取高版本，过滤猫窝宿主不支持的能力；插件由 CI 每日同步到 hpp-sources/"
+}

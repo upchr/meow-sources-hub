@@ -37,6 +37,9 @@ jobs:
       - name: 同步 Park 源脚本（→ packs/park）
         run: python3 scripts/sync_park.py
 
+      - name: 同步 HPP 插件（→ packs/hpp）
+        run: python3 scripts/sync_hpp.py
+
       - name: 生成发布目录 docs/（GitHub Pages 根）
         run: python3 scripts/build_docs.py
 
@@ -49,19 +52,23 @@ jobs:
         run: python3 scripts/split_health.py
         continue-on-error: true
 
-      # ── 探测：Park 走引擎，需要主仓 server/drpy ─────────────────────
-      - name: 检出 Park 引擎（主仓 server/drpy）
+      # ── 探测：Park / HPP 走引擎，需要主仓 server/drpy ────────────────
+      - name: 检出 Park/HPP 引擎（主仓 server/drpy）
         uses: actions/checkout@v4
         with:
           repository: upchr/meow
           path: meow-src
           sparse-checkout: server/drpy
 
-      - name: 安装 Park 引擎依赖
+      - name: 安装 Park/HPP 引擎依赖
         run: npm ci --omit=dev --prefix meow-src/server/drpy
 
       - name: 探测 Park 站（引擎直调）
         run: node scripts/probe_park.mjs
+        continue-on-error: true
+
+      - name: 探测 HPP 站（引擎直调）
+        run: node scripts/probe_hpp.mjs
         continue-on-error: true
 
       - name: 合并探测结果（→ docs/health.json）

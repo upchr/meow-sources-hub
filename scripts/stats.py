@@ -61,7 +61,7 @@ def health_line() -> str:
     for k, v in (h.get("packs") or {}).items():
         parts.append(k + " " + str(v.get("usable")) + "/" + str(v.get("total")))
     detail = ("（" + " · ".join(parts) + "）") if parts else ""
-    return ("| 实测可用（直连+Park） | " + str(h["usable"]) + "/" + str(h["total"]) + detail
+    return ("| 实测可用（直连+引擎） | " + str(h["usable"]) + "/" + str(h["total"]) + detail
             + " · " + str(h.get("probed_at", ""))[:10] + " |" + NL)
 
 

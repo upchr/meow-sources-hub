@@ -21,6 +21,10 @@
       "url": "packs/park/config.all.json"
     },
     {
+      "name": "HPP源",
+      "url": "packs/hpp/config.all.json"
+    },
+    {
       "name": "LunaTV源",
       "url": "packs/lunatv/config.all.json"
     },
@@ -33,5 +37,5 @@
       "url": "https://upchr.github.io/meow-sources-hub/packs/18no/config.all.json"
     }
   ],
-  "notes": "聚合源 hub：LunaTV源/Park源为每日自动同步的子仓，肥猫单仓/肥猫多仓为外部源直接挂载（肥猫单仓走 HTTPS 直连，避开 http→https 跳转；多仓路径需 URL 编码）。读取会列出全部仓并探测，导入时选一个仓，同一时刻一个仓生效。直播源见 /live（占位）"
+  "notes": "聚合源 hub：LunaTV源/Park源/HPP源为每日自动同步的子仓，肥猫单仓/肥猫多仓为外部源直接挂载（肥猫单仓走 HTTPS 直连，避开 http→https 跳转；多仓路径需 URL 编码）。读取会列出全部仓并探测，导入时选一个仓，同一时刻一个仓生效。直播源见 /live（占位）"
 }

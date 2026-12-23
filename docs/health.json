@@ -1,7 +1,7 @@
 {
- "probed_at": "2026-12-22T20:02:30Z",
- "total": 193,
- "usable": 142,
+ "probed_at": "2026-12-23T04:10:52Z",
+ "total": 322,
+ "usable": 225,
  "packs": {
   "lunatv": {
    "total": 69,
@@ -10,6 +10,10 @@
   "park": {
    "total": 85,
    "usable": 53
+  },
+  "hpp": {
+   "total": 129,
+   "usable": 83
   },
   "fndepot": {
    "total": 39,
@@ -366,6 +370,1167 @@
    "ok": true,
    "n": 20,
    "ms": 1972,
+   "msg": ""
+  },
+  {
+   "key": "hpp_4kav",
+   "name": "4k-av",
+   "pack": "hpp",
+   "ok": true,
+   "n": 67,
+   "ms": 3252,
+   "msg": ""
+  },
+  {
+   "key": "hpp_91porn",
+   "name": "91porn",
+   "pack": "hpp",
+   "ok": true,
+   "n": 24,
+   "ms": 3176,
+   "msg": ""
+  },
+  {
+   "key": "hpp_ai2048",
+   "name": "麻豆传媒AI",
+   "pack": "hpp",
+   "ok": true,
+   "n": 31,
+   "ms": 3841,
+   "msg": ""
+  },
+  {
+   "key": "hpp_anfuns",
+   "name": "anfuns",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 7309,
+   "msg": "页面暂时不可用（HTTP 401）"
+  },
+  {
+   "key": "hpp_anime1.source",
+   "name": "Anime1",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 2802,
+   "msg": "分类 ID 形如 2026 或 2026/秋"
+  },
+  {
+   "key": "hpp_aowu",
+   "name": "嗷呜动漫",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 5311,
+   "msg": "网络请求失败（www.aowu.tv）：Client network socket disconnected before secure T"
+  },
+  {
+   "key": "hpp_apple",
+   "name": "小苹果",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 6666,
+   "msg": "网络请求失败（c.xpgtv.net）：Client network socket disconnected before secure T"
+  },
+  {
+   "key": "hpp_auete.source",
+   "name": "Auete影视",
+   "pack": "hpp",
+   "ok": true,
+   "n": 47,
+   "ms": 3175,
+   "msg": ""
+  },
+  {
+   "key": "hpp_av321.source",
+   "name": "321AV",
+   "pack": "hpp",
+   "ok": true,
+   "n": 24,
+   "ms": 903,
+   "msg": ""
+  },
+  {
+   "key": "hpp_av591.source",
+   "name": "591AV",
+   "pack": "hpp",
+   "ok": true,
+   "n": 57,
+   "ms": 1017,
+   "msg": ""
+  },
+  {
+   "key": "hpp_avjb",
+   "name": "AVJB",
+   "pack": "hpp",
+   "ok": true,
+   "n": 38,
+   "ms": 3397,
+   "msg": ""
+  },
+  {
+   "key": "hpp_avtoday",
+   "name": "avtoday",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 3127,
+   "msg": "首页与分类均为空"
+  },
+  {
+   "key": "hpp_bfzy.source",
+   "name": "暴风资源",
+   "pack": "hpp",
+   "ok": true,
+   "n": 61,
+   "ms": 2191,
+   "msg": ""
+  },
+  {
+   "key": "hpp_bl911",
+   "name": "911爆料网",
+   "pack": "hpp",
+   "ok": true,
+   "n": 102,
+   "ms": 3455,
+   "msg": ""
+  },
+  {
+   "key": "hpp_cg91.source",
+   "name": "91吃瓜",
+   "pack": "hpp",
+   "ok": true,
+   "n": 19,
+   "ms": 1129,
+   "msg": ""
+  },
+  {
+   "key": "hpp_chengguo.source",
+   "name": "橙果短剧",
+   "pack": "hpp",
+   "ok": true,
+   "n": 57,
+   "ms": 968,
+   "msg": ""
+  },
+  {
+   "key": "hpp_ck69.source",
+   "name": "黄色仓库",
+   "pack": "hpp",
+   "ok": true,
+   "n": 56,
+   "ms": 1163,
+   "msg": ""
+  },
+  {
+   "key": "hpp_dbku.source",
+   "name": "独播库",
+   "pack": "hpp",
+   "ok": true,
+   "n": 71,
+   "ms": 642,
+   "msg": ""
+  },
+  {
+   "key": "hpp_dhvideo.source",
+   "name": "豆花电影网",
+   "pack": "hpp",
+   "ok": true,
+   "n": 60,
+   "ms": 1048,
+   "msg": ""
+  },
+  {
+   "key": "hpp_dpw.source",
+   "name": "66大片网",
+   "pack": "hpp",
+   "ok": true,
+   "n": 20,
+   "ms": 5746,
+   "msg": ""
+  },
+  {
+   "key": "hpp_duanju55.source",
+   "name": "五五短剧",
+   "pack": "hpp",
+   "ok": true,
+   "n": 24,
+   "ms": 2838,
+   "msg": ""
+  },
+  {
+   "key": "hpp_duanjutt",
+   "name": "短剧天堂",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 5619,
+   "msg": "首页与分类均为空"
+  },
+  {
+   "key": "hpp_duobo",
+   "name": "多播 duobo",
+   "pack": "hpp",
+   "ok": true,
+   "n": 24,
+   "ms": 4786,
+   "msg": ""
+  },
+  {
+   "key": "hpp_fanguo",
+   "name": "西饭短剧",
+   "pack": "hpp",
+   "ok": true,
+   "n": 30,
+   "ms": 983,
+   "msg": ""
+  },
+  {
+   "key": "hpp_fhapi.source",
+   "name": "番号资源站",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 5094,
+   "msg": "分类 ID 不合法"
+  },
+  {
+   "key": "hpp_gimy.source",
+   "name": "Gimy TV",
+   "pack": "hpp",
+   "ok": true,
+   "n": 96,
+   "ms": 4474,
+   "msg": ""
+  },
+  {
+   "key": "hpp_girigiri.source",
+   "name": "GiriGiri",
+   "pack": "hpp",
+   "ok": true,
+   "n": 60,
+   "ms": 1734,
+   "msg": ""
+  },
+  {
+   "key": "hpp_gscenes",
+   "name": "基色短剧",
+   "pack": "hpp",
+   "ok": true,
+   "n": 20,
+   "ms": 6997,
+   "msg": ""
+  },
+  {
+   "key": "hpp_hanime",
+   "name": "Hanime1",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 2164,
+   "msg": "页面暂时不可用（HTTP 403）"
+  },
+  {
+   "key": "hpp_hanime16.source",
+   "name": "H動漫 hanime16",
+   "pack": "hpp",
+   "ok": true,
+   "n": 129,
+   "ms": 1036,
+   "msg": ""
+  },
+  {
+   "key": "hpp_haose",
+   "name": "好色TV",
+   "pack": "hpp",
+   "ok": true,
+   "n": 32,
+   "ms": 5345,
+   "msg": ""
+  },
+  {
+   "key": "hpp_hdmoli",
+   "name": "hdmoli",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 2637,
+   "msg": "页面暂时不可用（HTTP 403）"
+  },
+  {
+   "key": "hpp_heiliao.source",
+   "name": "黑料网",
+   "pack": "hpp",
+   "ok": true,
+   "n": 16,
+   "ms": 2474,
+   "msg": ""
+  },
+  {
+   "key": "hpp_hhkan.source",
+   "name": "好好看",
+   "pack": "hpp",
+   "ok": true,
+   "n": 18,
+   "ms": 8958,
+   "msg": ""
+  },
+  {
+   "key": "hpp_hjkk",
+   "name": "韩剧看看",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 8206,
+   "msg": "网络请求失败（www.hanjukankan.com）：Client network socket disconnected before "
+  },
+  {
+   "key": "hpp_hkdoll",
+   "name": "玩偶姐姐",
+   "pack": "hpp",
+   "ok": true,
+   "n": 171,
+   "ms": 2811,
+   "msg": ""
+  },
+  {
+   "key": "hpp_hl365.source",
+   "name": "黑料不打烊",
+   "pack": "hpp",
+   "ok": true,
+   "n": 30,
+   "ms": 874,
+   "msg": ""
+  },
+  {
+   "key": "hpp_hlws.source",
+   "name": "51黑料",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 4102,
+   "msg": "首页与分类均为空"
+  },
+  {
+   "key": "hpp_huangdou.source",
+   "name": "黄桃短剧",
+   "pack": "hpp",
+   "ok": true,
+   "n": 82,
+   "ms": 1990,
+   "msg": ""
+  },
+  {
+   "key": "hpp_huangguo",
+   "name": "黄果短剧",
+   "pack": "hpp",
+   "ok": true,
+   "n": 39,
+   "ms": 10154,
+   "msg": ""
+  },
+  {
+   "key": "hpp_huangguoac",
+   "name": "黄果漫剧",
+   "pack": "hpp",
+   "ok": true,
+   "n": 39,
+   "ms": 1473,
+   "msg": ""
+  },
+  {
+   "key": "hpp_huangpp",
+   "name": "黄泡泡",
+   "pack": "hpp",
+   "ok": true,
+   "n": 16,
+   "ms": 10381,
+   "msg": ""
+  },
+  {
+   "key": "hpp_ikunzy.source",
+   "name": "ikun资源站",
+   "pack": "hpp",
+   "ok": true,
+   "n": 20,
+   "ms": 8891,
+   "msg": ""
+  },
+  {
+   "key": "hpp_iqiyizy.source",
+   "name": "爱奇艺资源站",
+   "pack": "hpp",
+   "ok": true,
+   "n": 92,
+   "ms": 7987,
+   "msg": ""
+  },
+  {
+   "key": "hpp_j18",
+   "name": "18J.TV",
+   "pack": "hpp",
+   "ok": true,
+   "n": 44,
+   "ms": 2950,
+   "msg": ""
+  },
+  {
+   "key": "hpp_javtiful.source",
+   "name": "Javtiful",
+   "pack": "hpp",
+   "ok": true,
+   "n": 69,
+   "ms": 5127,
+   "msg": ""
+  },
+  {
+   "key": "hpp_jdys",
+   "name": "绝对影视",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 8618,
+   "msg": "首页与分类均为空"
+  },
+  {
+   "key": "hpp_jisu.source",
+   "name": "极速追剧",
+   "pack": "hpp",
+   "ok": true,
+   "n": 60,
+   "ms": 971,
+   "msg": ""
+  },
+  {
+   "key": "hpp_jpyy",
+   "name": "金牌影视",
+   "pack": "hpp",
+   "ok": true,
+   "n": 30,
+   "ms": 1900,
+   "msg": ""
+  },
+  {
+   "key": "hpp_juzong.source",
+   "name": "剧踪影院",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 19176,
+   "msg": "HPP 调用超时（catalog.list > 7000ms）"
+  },
+  {
+   "key": "hpp_local.cxkjg",
+   "name": "创享影视",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 4309,
+   "msg": "创享影视 HTTP 404"
+  },
+  {
+   "key": "hpp_local.dapian",
+   "name": "大片网",
+   "pack": "hpp",
+   "ok": true,
+   "n": 50,
+   "ms": 6421,
+   "msg": ""
+  },
+  {
+   "key": "hpp_local.kanju",
+   "name": "看剧AI",
+   "pack": "hpp",
+   "ok": true,
+   "n": 20,
+   "ms": 12925,
+   "msg": ""
+  },
+  {
+   "key": "hpp_local.kanmovie",
+   "name": "西瓜影视",
+   "pack": "hpp",
+   "ok": true,
+   "n": 113,
+   "ms": 987,
+   "msg": ""
+  },
+  {
+   "key": "hpp_local.ppnix",
+   "name": "PPnix",
+   "pack": "hpp",
+   "ok": true,
+   "n": 79,
+   "ms": 1340,
+   "msg": ""
+  },
+  {
+   "key": "hpp_lovebox.source",
+   "name": "18PORNY",
+   "pack": "hpp",
+   "ok": true,
+   "n": 80,
+   "ms": 1566,
+   "msg": ""
+  },
+  {
+   "key": "hpp_lz.source",
+   "name": "量子资源网",
+   "pack": "hpp",
+   "ok": true,
+   "n": 106,
+   "ms": 6093,
+   "msg": ""
+  },
+  {
+   "key": "hpp_madou",
+   "name": "麻豆社",
+   "pack": "hpp",
+   "ok": true,
+   "n": 20,
+   "ms": 1201,
+   "msg": ""
+  },
+  {
+   "key": "hpp_manko.source",
+   "name": "Manko",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 5813,
+   "msg": "分类 ID 形如 category:Censored 或 genre:Amateur"
+  },
+  {
+   "key": "hpp_meiguo",
+   "name": "美果",
+   "pack": "hpp",
+   "ok": true,
+   "n": 61,
+   "ms": 2580,
+   "msg": ""
+  },
+  {
+   "key": "hpp_mfdmgw.source",
+   "name": "免费动漫",
+   "pack": "hpp",
+   "ok": true,
+   "n": 110,
+   "ms": 2424,
+   "msg": ""
+  },
+  {
+   "key": "hpp_miguo",
+   "name": "米果",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 4250,
+   "msg": "分类 ID 无效"
+  },
+  {
+   "key": "hpp_mrds",
+   "name": "每日大赛",
+   "pack": "hpp",
+   "ok": true,
+   "n": 26,
+   "ms": 767,
+   "msg": ""
+  },
+  {
+   "key": "hpp_mwxk62",
+   "name": "KKAV",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 7259,
+   "msg": "旧 API 分类不能映射为静态站分类，请重新选择分类"
+  },
+  {
+   "key": "hpp_netflixgc.source",
+   "name": "奈飞工厂",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 1729,
+   "msg": "站点返回 403"
+  },
+  {
+   "key": "hpp_ningguo",
+   "name": "柠果",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 4579,
+   "msg": "分类 ID 无效"
+  },
+  {
+   "key": "hpp_pianku.source",
+   "name": "片库",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 561,
+   "msg": "分类 ID 不合法"
+  },
+  {
+   "key": "hpp_porna91",
+   "name": "91Porna",
+   "pack": "hpp",
+   "ok": true,
+   "n": 68,
+   "ms": 744,
+   "msg": ""
+  },
+  {
+   "key": "hpp_pornhub",
+   "name": "Pornhub",
+   "pack": "hpp",
+   "ok": true,
+   "n": 65,
+   "ms": 2042,
+   "msg": ""
+  },
+  {
+   "key": "hpp_pornlulu",
+   "name": "撸撸视频 Pornlulu",
+   "pack": "hpp",
+   "ok": true,
+   "n": 72,
+   "ms": 2263,
+   "msg": ""
+  },
+  {
+   "key": "hpp_porny",
+   "name": "91Porny（九色）",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 7186,
+   "msg": "页面暂时不可用（HTTP 403）"
+  },
+  {
+   "key": "hpp_ppp.source",
+   "name": "PPP.Porn",
+   "pack": "hpp",
+   "ok": true,
+   "n": 78,
+   "ms": 3649,
+   "msg": ""
+  },
+  {
+   "key": "hpp_saohuo",
+   "name": "烧火电影",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 5695,
+   "msg": "页面暂时不可用（HTTP 522）"
+  },
+  {
+   "key": "hpp_supjav.source",
+   "name": "SupJav",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 1620,
+   "msg": "Cloudflare 验证未通过：请在浏览器过验证后，把 cf_clearance 与 UA 填进插件设置"
+  },
+  {
+   "key": "hpp_tangxin.vlog",
+   "name": "糖心Vlog",
+   "pack": "hpp",
+   "ok": true,
+   "n": 64,
+   "ms": 1615,
+   "msg": ""
+  },
+  {
+   "key": "hpp_taoguo",
+   "name": "桃果",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 4761,
+   "msg": "网页没有可识别的最新列表"
+  },
+  {
+   "key": "hpp_tiantian",
+   "name": "天天影视",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 850,
+   "msg": "网络请求失败（op.ysdqjs.cn）：getaddrinfo ENOTFOUND op.ysdqjs.cn"
+  },
+  {
+   "key": "hpp_vivy.source",
+   "name": "vivyTV",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 7703,
+   "msg": "响应不是合法 JSON"
+  },
+  {
+   "key": "hpp_wwgz",
+   "name": "农民影视",
+   "pack": "hpp",
+   "ok": true,
+   "n": 48,
+   "ms": 623,
+   "msg": ""
+  },
+  {
+   "key": "hpp_xhamster",
+   "name": "xHamster",
+   "pack": "hpp",
+   "ok": true,
+   "n": 6,
+   "ms": 1539,
+   "msg": ""
+  },
+  {
+   "key": "hpp_xiaohys",
+   "name": "小红影视",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 5256,
+   "msg": "响应不是合法 JSON"
+  },
+  {
+   "key": "hpp_xingya",
+   "name": "星芽短剧",
+   "pack": "hpp",
+   "ok": true,
+   "n": 24,
+   "ms": 941,
+   "msg": ""
+  },
+  {
+   "key": "hpp_xx9",
+   "name": "主播视频",
+   "pack": "hpp",
+   "ok": true,
+   "n": 20,
+   "ms": 7760,
+   "msg": ""
+  },
+  {
+   "key": "hpp_yeguo.source",
+   "name": "野果短剧",
+   "pack": "hpp",
+   "ok": true,
+   "n": 73,
+   "ms": 2264,
+   "msg": ""
+  },
+  {
+   "key": "hpp_yingxi.source",
+   "name": "影夕视频",
+   "pack": "hpp",
+   "ok": true,
+   "n": 42,
+   "ms": 986,
+   "msg": ""
+  },
+  {
+   "key": "hpp_youguo",
+   "name": "柚果",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 2489,
+   "msg": "响应不是合法 JSON"
+  },
+  {
+   "key": "hpp_zhenguojian.agedm",
+   "name": "AGE動漫",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 2195,
+   "msg": "AGE 介面暫時不可用"
+  },
+  {
+   "key": "hpp_zhenguojian.beabox",
+   "name": "笔盒",
+   "pack": "hpp",
+   "ok": true,
+   "n": 60,
+   "ms": 5815,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.cg51",
+   "name": "51吃瓜",
+   "pack": "hpp",
+   "ok": true,
+   "n": 74,
+   "ms": 1777,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.chaoliu",
+   "name": "潮流AV",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 9456,
+   "msg": "首页与分类均为空"
+  },
+  {
+   "key": "hpp_zhenguojian.dramasq",
+   "name": "DramasQ",
+   "pack": "hpp",
+   "ok": true,
+   "n": 95,
+   "ms": 2103,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.dsd",
+   "name": "帝果",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 1625,
+   "msg": "帝果暫時不可用"
+  },
+  {
+   "key": "hpp_zhenguojian.eporner",
+   "name": "Eporner",
+   "pack": "hpp",
+   "ok": true,
+   "n": 12,
+   "ms": 3045,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.faguo",
+   "name": "发果",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 2713,
+   "msg": "发果暫時不可用"
+  },
+  {
+   "key": "hpp_zhenguojian.fanguo",
+   "name": "飯果",
+   "pack": "hpp",
+   "ok": true,
+   "n": 23,
+   "ms": 971,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.fansly",
+   "name": "Fansly",
+   "pack": "hpp",
+   "ok": true,
+   "n": 9,
+   "ms": 3425,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.fyptt",
+   "name": "Fyptt",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 2184,
+   "msg": "Fyptt 请求失败"
+  },
+  {
+   "key": "hpp_zhenguojian.guanguo",
+   "name": "觀果",
+   "pack": "hpp",
+   "ok": true,
+   "n": 83,
+   "ms": 1647,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.guipian",
+   "name": "鬼片網",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 4234,
+   "msg": "首页与分类均为空"
+  },
+  {
+   "key": "hpp_zhenguojian.hanimetv",
+   "name": "Hanime.tv",
+   "pack": "hpp",
+   "ok": true,
+   "n": 29,
+   "ms": 1285,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.hanxiaoquan",
+   "name": "韓小圈",
+   "pack": "hpp",
+   "ok": true,
+   "n": 36,
+   "ms": 11031,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.heguo",
+   "name": "河果",
+   "pack": "hpp",
+   "ok": true,
+   "n": 63,
+   "ms": 999,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.heitao",
+   "name": "黑桃影视",
+   "pack": "hpp",
+   "ok": true,
+   "n": 110,
+   "ms": 4119,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.hentaihaven",
+   "name": "HentaiHaven",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 2062,
+   "msg": "HentaiHaven 需要人機驗證，請在瀏覽器完成後重試"
+  },
+  {
+   "key": "hpp_zhenguojian.huaguo",
+   "name": "花果",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 15447,
+   "msg": "花果暫時不可用"
+  },
+  {
+   "key": "hpp_zhenguojian.huangdou",
+   "name": "黃豆",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 11437,
+   "msg": "黃豆加密回應長度無效"
+  },
+  {
+   "key": "hpp_zhenguojian.huangju",
+   "name": "劇果",
+   "pack": "hpp",
+   "ok": true,
+   "n": 60,
+   "ms": 5466,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.ikanbot",
+   "name": "ikanbot",
+   "pack": "hpp",
+   "ok": true,
+   "n": 53,
+   "ms": 1673,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.iwara",
+   "name": "Iwara",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 2051,
+   "msg": "Iwara 要求人機驗證"
+  },
+  {
+   "key": "hpp_zhenguojian.jinguoduanju",
+   "name": "禁果短剧",
+   "pack": "hpp",
+   "ok": true,
+   "n": 48,
+   "ms": 5037,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.maoguo",
+   "name": "貓果",
+   "pack": "hpp",
+   "ok": true,
+   "n": 8,
+   "ms": 1209,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.missav",
+   "name": "MissAV",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 9371,
+   "msg": "MissAV 请求失败"
+  },
+  {
+   "key": "hpp_zhenguojian.niuguo",
+   "name": "牛果",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 849,
+   "msg": "牛果回傳資料格式無效"
+  },
+  {
+   "key": "hpp_zhenguojian.piguo",
+   "name": "皮果",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 1851,
+   "msg": "皮果暫時不可用"
+  },
+  {
+   "key": "hpp_zhenguojian.redgifs",
+   "name": "RedGifs",
+   "pack": "hpp",
+   "ok": true,
+   "n": 24,
+   "ms": 5014,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.rule34video",
+   "name": "Rule34Video",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 17632,
+   "msg": "HPP 调用超时（catalog.list > 7000ms）"
+  },
+  {
+   "key": "hpp_zhenguojian.shorties",
+   "name": "Pornhub Shorties",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 3,
+   "msg": "首页与分类均为空"
+  },
+  {
+   "key": "hpp_zhenguojian.swag",
+   "name": "SWAG 短影片",
+   "pack": "hpp",
+   "ok": true,
+   "n": 16,
+   "ms": 992,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.thumbzilla",
+   "name": "Thumbzilla",
+   "pack": "hpp",
+   "ok": true,
+   "n": 12,
+   "ms": 3263,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.tikporn",
+   "name": "Tik.Porn",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 611,
+   "msg": "首页与分类均为空"
+  },
+  {
+   "key": "hpp_zhenguojian.tubesafari",
+   "name": "TubeSafari",
+   "pack": "hpp",
+   "ok": true,
+   "n": 119,
+   "ms": 2707,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.wangguo",
+   "name": "网果",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 1384,
+   "msg": "网果暫時不可用"
+  },
+  {
+   "key": "hpp_zhenguojian.wuguo",
+   "name": "伍果",
+   "pack": "hpp",
+   "ok": true,
+   "n": 29,
+   "ms": 918,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.xingguo",
+   "name": "星果",
+   "pack": "hpp",
+   "ok": true,
+   "n": 20,
+   "ms": 2097,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zhenguojian.xvideos",
+   "name": "XVideos",
+   "pack": "hpp",
+   "ok": false,
+   "n": 0,
+   "ms": 9298,
+   "msg": "首页与分类均为空"
+  },
+  {
+   "key": "hpp_zhenguojian.yeguo",
+   "name": "野果",
+   "pack": "hpp",
+   "ok": true,
+   "n": 60,
+   "ms": 2754,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zuida.source",
+   "name": "最大资源",
+   "pack": "hpp",
+   "ok": true,
+   "n": 116,
+   "ms": 7104,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zy155.source",
+   "name": "155资源站",
+   "pack": "hpp",
+   "ok": true,
+   "n": 49,
+   "ms": 7647,
+   "msg": ""
+  },
+  {
+   "key": "hpp_zy360.source",
+   "name": "360资源站",
+   "pack": "hpp",
+   "ok": true,
+   "n": 20,
+   "ms": 7765,
    "msg": ""
   },
   {
