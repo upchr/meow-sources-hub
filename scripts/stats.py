@@ -65,6 +65,42 @@ def health_line() -> str:
             + " · " + str(h.get("probed_at", ""))[:10] + " |" + NL)
 
 
+def gh_slug(url: str) -> str:
+    """从 GitHub raw / 仓库地址提取 owner/repo（取不到就返回空串）。"""
+    u = str(url or "").strip()
+    m = re.match(r"https?://raw\.githubusercontent\.com/([^/]+/[^/]+)/", u)
+    if not m:
+        m = re.match(r"https?://github\.com/([^/]+/[^/#?]+)", u)
+    return m.group(1) if m else ""
+
+
+def upstream_note(pack: str) -> str:
+    """hpp / park / lunatv 在子仓明细后补充上游来源（来自各自 meta.json）。"""
+    if pack not in ("hpp", "park", "lunatv"):
+        return ""
+    mf = DOCS / "packs" / pack / "meta.json"
+    if not mf.exists():
+        return ""
+    try:
+        meta = json.loads(mf.read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    if pack == "hpp":
+        slugs = []
+        for u in meta.get("upstreams") or []:
+            slug = gh_slug((u or {}).get("manifest", ""))
+            if slug and slug not in slugs:
+                slugs.append(slug)
+        if slugs:
+            links = "、".join("[" + s + "](https://github.com/" + s + ")" for s in slugs)
+            return "（上游：" + links + "）"
+        return ""
+    slug = gh_slug(meta.get("upstream") or meta.get("upstream_index") or "")
+    if slug:
+        return "（上游：[" + slug + "](https://github.com/" + slug + ")）"
+    return ""
+
+
 def main() -> int:
     root_cfg = json.loads((DOCS / "config.all.json").read_text(encoding="utf-8"))
     depot_count = len(root_cfg.get("urls", []))
@@ -92,7 +128,7 @@ def main() -> int:
         # 明细已在顶部列出，这里跳过避免重复
         if name == 'fatcat':
             continue
-        block += "- `" + name + "`：" + str(n) + " 条" + NL
+        block += "- `" + name + "`：" + str(n) + " 条" + upstream_note(name) + NL
     block += END
 
     text = README.read_text(encoding="utf-8")
