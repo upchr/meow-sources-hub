@@ -1,5 +1,5 @@
 {
- "probed_at": "2026-12-22T20:02:08Z",
+ "probed_at": "2026-12-23T04:17:02Z",
  "total": 39,
  "usable": 33,
  "packs": {
@@ -15,7 +15,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 487,
+   "ms": 317,
    "msg": ""
   },
   {
@@ -24,7 +24,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1097,
+   "ms": 589,
    "msg": ""
   },
   {
@@ -33,7 +33,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 820,
+   "ms": 140,
    "msg": ""
   },
   {
@@ -42,7 +42,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 778,
+   "ms": 480,
    "msg": ""
   },
   {
@@ -51,7 +51,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1560,
+   "ms": 224,
    "msg": ""
   },
   {
@@ -60,7 +60,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1097,
+   "ms": 324,
    "msg": ""
   },
   {
@@ -69,7 +69,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 481,
+   "ms": 163,
    "msg": ""
   },
   {
@@ -78,8 +78,8 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 1813,
-   "msg": "Expecting value: line 1 column 1 (char 0)"
+   "ms": 3013,
+   "msg": "<urlopen error [Errno -5] No address associated with hostname>"
   },
   {
    "key": "卧龙资源2",
@@ -87,8 +87,8 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 4938,
-   "msg": "Expecting value: line 1 column 1 (char 0)"
+   "ms": 3019,
+   "msg": "<urlopen error [Errno -5] No address associated with hostname>"
   },
   {
    "key": "天涯资源",
@@ -96,7 +96,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 635,
+   "ms": 231,
    "msg": ""
   },
   {
@@ -105,7 +105,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1628,
+   "ms": 1265,
    "msg": ""
   },
   {
@@ -114,7 +114,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1644,
+   "ms": 1074,
    "msg": ""
   },
   {
@@ -123,7 +123,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 648,
+   "ms": 340,
    "msg": ""
   },
   {
@@ -132,7 +132,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 307,
+   "ms": 161,
    "msg": ""
   },
   {
@@ -141,7 +141,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 517,
+   "ms": 238,
    "msg": ""
   },
   {
@@ -150,7 +150,7 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 1325,
+   "ms": 517,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -159,7 +159,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 803,
+   "ms": 738,
    "msg": ""
   },
   {
@@ -168,7 +168,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 865,
+   "ms": 257,
    "msg": ""
   },
   {
@@ -177,7 +177,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 439,
+   "ms": 95,
    "msg": ""
   },
   {
@@ -186,7 +186,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 444,
+   "ms": 429,
    "msg": ""
   },
   {
@@ -195,7 +195,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1930,
+   "ms": 1386,
    "msg": ""
   },
   {
@@ -204,7 +204,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1077,
+   "ms": 314,
    "msg": ""
   },
   {
@@ -213,7 +213,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 470,
+   "ms": 261,
    "msg": ""
   },
   {
@@ -222,7 +222,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 962,
+   "ms": 248,
    "msg": ""
   },
   {
@@ -231,7 +231,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 349,
+   "ms": 332,
    "msg": ""
   },
   {
@@ -240,7 +240,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 449,
+   "ms": 154,
    "msg": ""
   },
   {
@@ -249,7 +249,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1974,
+   "ms": 1151,
    "msg": ""
   },
   {
@@ -258,7 +258,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 431,
+   "ms": 141,
    "msg": ""
   },
   {
@@ -267,7 +267,7 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 110,
+   "ms": 225,
    "msg": "<urlopen error [Errno 104] Connection reset by peer>"
   },
   {
@@ -276,7 +276,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 521,
+   "ms": 296,
    "msg": ""
   },
   {
@@ -285,7 +285,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1343,
+   "ms": 487,
    "msg": ""
   },
   {
@@ -294,7 +294,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1586,
+   "ms": 1040,
    "msg": ""
   },
   {
@@ -303,7 +303,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 474,
+   "ms": 196,
    "msg": ""
   },
   {
@@ -312,7 +312,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 842,
+   "ms": 314,
    "msg": ""
   },
   {
@@ -321,7 +321,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 869,
+   "ms": 318,
    "msg": ""
   },
   {
@@ -330,7 +330,7 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 260,
+   "ms": 59,
    "msg": "HTTP Error 403: Forbidden"
   },
   {
@@ -339,8 +339,8 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 13699,
-   "msg": "Expecting value: line 1 column 1 (char 0)"
+   "ms": 3011,
+   "msg": "<urlopen error [Errno -5] No address associated with hostname>"
   },
   {
    "key": "魔都资源",
@@ -348,7 +348,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 712,
+   "ms": 348,
    "msg": ""
   },
   {
@@ -357,7 +357,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1972,
+   "ms": 236,
    "msg": ""
   }
  ]
