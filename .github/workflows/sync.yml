@@ -31,17 +31,23 @@ jobs:
         with:
           python-version: '3.11'
 
+      # 故障隔离：任一子仓同步失败只跳过该子仓（保留仓库内上次可用产物），
+      # 继续生成索引/探测/提交，避免单一上游故障拖停整条流水线。
       - name: 同步 LunaTV 苹果CMS 站（→ packs/lunatv）
         run: python3 scripts/sync_lunatv.py
+        continue-on-error: true
 
       - name: 同步 Park 源脚本（→ packs/park）
         run: python3 scripts/sync_park.py
+        continue-on-error: true
 
       - name: 同步 HPP 插件（→ packs/hpp）
         run: python3 scripts/sync_hpp.py
+        continue-on-error: true
 
       - name: 生成发布目录 docs/（GitHub Pages 根）
         run: python3 scripts/build_docs.py
+        continue-on-error: true
 
       # ── 探测：LunaTV 纯 HTTP，不需要引擎 ────────────────────────────
       - name: 探测 type1 直连站（LunaTV + Fndepot，纯 HTTP）
@@ -62,6 +68,7 @@ jobs:
 
       - name: 安装 Park/HPP 引擎依赖
         run: npm ci --omit=dev --prefix meow-src/server/drpy
+        continue-on-error: true
 
       - name: 探测 Park 站（引擎直调）
         run: node scripts/probe_park.mjs
@@ -77,6 +84,7 @@ jobs:
 
       - name: 更新 README 统计 + 生成 docs/index.html
         run: python3 scripts/stats.py
+        continue-on-error: true
 
       - name: 仅当有变化时提交
         run: |

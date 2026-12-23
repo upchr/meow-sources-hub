@@ -19,7 +19,9 @@
 不阻断整体；只有「一个插件都没成功」才返回非 0（且不覆盖已有产物）。
 """
 import json
+import os
 import re
+import shutil
 import sys
 import time
 import urllib.parse
@@ -255,10 +257,21 @@ def pick_better(a: dict, b: dict) -> dict:
     return a if a["priority"] <= b["priority"] else b
 
 
+def write_text_atomic(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_bytes(text.encode("utf-8"))
+    os.replace(tmp, path)
+
+
 def main() -> int:
     all_recs, all_skipped, upstream_stats = [], [], []
     for idx, up in enumerate(UPSTREAMS):
-        recs, skipped = load_upstream(up, idx)
+        try:
+            recs, skipped = load_upstream(up, idx)
+        except Exception as exc:  # noqa: BLE001
+            # 单个上游出现意外异常只跳过它，其余上游照常聚合并重建子仓
+            recs, skipped = [], [{"upstream": up["name"], "reason": f"处理异常: {str(exc)[:100]}"}]
         all_recs.extend(recs)
         all_skipped.extend(skipped)
         upstream_stats.append({
@@ -270,7 +283,7 @@ def main() -> int:
         print(f"[sync] {up['name']}: 通过 {len(recs)}，跳过 {len(skipped)}")
 
     if not all_recs:
-        print("[ERROR] 所有上游都没有可用插件，拒绝生成空产物", file=sys.stderr)
+        print("[ERROR] 所有上游都没有可用插件，拒绝生成空产物（保留旧 hpp 子仓）", file=sys.stderr)
         return 1
 
     # 第一轮：同插件 ID 去重（高版本优先，平局按上游优先级）
@@ -309,17 +322,20 @@ def main() -> int:
     selected = sorted(by_name.values(), key=lambda r: r["id"].lower())
     names = [f"{r['id']}.js" for r in selected]
 
-    # 全部下载/校验完成后再落盘（避免半途失败把上次可用产物清空）
+    # 全部下载/校验完成后再原子替换产物目录（失败时旧 hpp 子仓原样保留）
     PACK_DIR.mkdir(parents=True, exist_ok=True)
-    if OUT_DIR.exists():
-        for old in OUT_DIR.glob("*.js"):
-            old.unlink()
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    tmp_dir = PACK_DIR / (OUT_DIR.name + ".tmp")
+    if tmp_dir.exists():
+        shutil.rmtree(tmp_dir)
+    tmp_dir.mkdir(parents=True)
     for rec in selected:
-        (OUT_DIR / f"{rec['id']}.js").write_bytes(rec["source"])
-    (OUT_DIR / "index.json").write_text(
-        json.dumps(names, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        (tmp_dir / f"{rec['id']}.js").write_bytes(rec["source"])
+    (tmp_dir / "index.json").write_bytes(
+        (json.dumps(names, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     )
+    if OUT_DIR.exists():
+        shutil.rmtree(OUT_DIR)
+    tmp_dir.rename(OUT_DIR)
 
     sites = [
         {
@@ -342,7 +358,7 @@ def main() -> int:
             "过滤猫窝宿主不支持的能力；插件由 CI 每日同步到 hpp-sources/"
         ),
     }
-    CONFIG_FILE.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_atomic(CONFIG_FILE, json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
 
     meta = {
         "synced_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
@@ -356,7 +372,7 @@ def main() -> int:
         "skipped": all_skipped,
         "dedup_dropped": id_dropped + name_dropped,
     }
-    META_FILE.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_atomic(META_FILE, json.dumps(meta, ensure_ascii=False, indent=2) + "\n")
     print(f"[OK] HPP 子仓: {len(selected)} 站（候选 {len(all_recs)}，"
           f"ID 去重 {len(id_dropped)}，同名去重 {len(name_dropped)}，过滤/失败 {len(all_skipped)}）")
     return 0

@@ -17,7 +17,9 @@
 """
 import hashlib
 import json
+import os
 import re
+import shutil
 import sys
 import time
 import urllib.request
@@ -57,6 +59,13 @@ def load_index() -> dict:
     return json.loads(fetch(INDEX_URL, timeout=30).decode("utf-8"))
 
 
+def write_text_atomic(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_bytes(text.encode("utf-8"))
+    os.replace(tmp, path)
+
+
 def main() -> int:
     try:
         idx = load_index()
@@ -69,14 +78,9 @@ def main() -> int:
         print("[ERROR] 上游索引无 sources，拒绝生成空产物", file=sys.stderr)
         return 1
 
-    # 清理旧产物目录（保证上游删掉的源不会残留在我们的 index 里）
-    if OUT_DIR.exists():
-        for f in OUT_DIR.glob("*.js"):
-            f.unlink()
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-
     names = []
     skipped = []
+    files = {}
     # 上游 index 自带显示名（如 "Chub AI"）；站点表用 name，不再拿英文 key 顶
     name_by_key = {}
     for item in sources:
@@ -103,19 +107,29 @@ def main() -> int:
         if b"Park.register" not in data:
             skipped.append({"key": key, "reason": "不含 Park.register"})
             continue
-        (OUT_DIR / filename).write_bytes(data)
+        files[filename] = data
         names.append(filename)
         if display:
             name_by_key[key] = display
 
     if not names:
-        print("[ERROR] 无任何可用源，拒绝生成空产物", file=sys.stderr)
+        print("[ERROR] 无任何可用源，拒绝生成空产物（保留旧 park 子仓）", file=sys.stderr)
         return 1
 
     names.sort()
-    (OUT_DIR / "index.json").write_text(
-        json.dumps(names, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    # 原子替换产物目录：全部下载/校验完成后才动旧文件，失败时旧 park 子仓原样保留
+    tmp_dir = OUT_DIR.parent / (OUT_DIR.name + ".tmp")
+    if tmp_dir.exists():
+        shutil.rmtree(tmp_dir)
+    tmp_dir.mkdir(parents=True)
+    for fn in names:
+        (tmp_dir / fn).write_bytes(files[fn])
+    (tmp_dir / "index.json").write_bytes(
+        (json.dumps(names, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     )
+    if OUT_DIR.exists():
+        shutil.rmtree(OUT_DIR)
+    tmp_dir.rename(OUT_DIR)
 
     # 生成 park 子仓配置：每个源一个 park:<key> 站点。
     # parkSources 必须写完整 abs URL —— ApiServer.syncParkSources 直接拼
@@ -137,9 +151,7 @@ def main() -> int:
         "notes": "Park 协议子仓：源脚本每日同步自上游，Park.register 格式，每个已按 sha256 校验",
     }
     pack_file = OUT_DIR.parent / "config.all.json"
-    pack_file.write_text(
-        json.dumps(pack_cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    write_text_atomic(pack_file, json.dumps(pack_cfg, ensure_ascii=False, indent=2) + "\n")
     print(f"[OK] 生成子仓配置 {pack_file.relative_to(ROOT)}: {len(sites)} 站")
 
     meta = {
@@ -155,8 +167,7 @@ def main() -> int:
             "每个源已按上游 sha256 校验。"
         ),
     }
-    META_FILE.parent.mkdir(parents=True, exist_ok=True)
-    META_FILE.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_atomic(META_FILE, json.dumps(meta, ensure_ascii=False, indent=2) + "\n")
     print(f"[OK] 同步 {len(names)}/{len(sources)} 个源 -> {OUT_DIR.relative_to(ROOT)}")
     if skipped:
         print(f"[WARN] 跳过 {len(skipped)} 条: {skipped[:3]}")

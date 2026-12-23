@@ -13,16 +13,16 @@
       "url": "https://upchr.github.io/meow-sources-hub/packs/scripts/config.all.json"
     },
     {
+      "name": "HPP源",
+      "url": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/packs/hpp/config.all.json"
+    },
+    {
       "name": "aiwex",
       "url": "https://upchr.github.io/meow-sources-hub/packs/aiwex/config.all.json"
     },
     {
       "name": "Park源",
       "url": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/packs/park/config.all.json"
-    },
-    {
-      "name": "HPP源",
-      "url": "https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/packs/hpp/config.all.json"
     },
     {
       "name": "LunaTV源",
