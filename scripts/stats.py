@@ -86,15 +86,8 @@ def upstream_note(pack: str) -> str:
     except Exception:
         return ""
     if pack == "hpp":
-        slugs = []
-        for u in meta.get("upstreams") or []:
-            slug = gh_slug((u or {}).get("manifest", ""))
-            if slug and slug not in slugs:
-                slugs.append(slug)
-        if slugs:
-            links = "、".join("[" + s + "](https://github.com/" + s + ")" for s in slugs)
-            return "（上游：" + links + "）"
-        return ""
+        # 只写应用生态主仓库（HGhub 宿主 + 插件协议），不铺开各插件仓
+        return "（上游：[Minireel/HGhub](https://github.com/Minireel/HGhub)）"
     slug = gh_slug(meta.get("upstream") or meta.get("upstream_index") or "")
     if slug:
         return "（上游：[" + slug + "](https://github.com/" + slug + ")）"

@@ -16,7 +16,7 @@
 - `肥猫单仓`：外部源
 - `肥猫多仓`：外部源
 - `scripts`：136 条
-- `hpp`：129 条（上游：[leohenshuai/hghub-plugins](https://github.com/leohenshuai/hghub-plugins)、[lionlee0724/hghub-plugin](https://github.com/lionlee0724/hghub-plugin)、[poisonhs/HGhub-Plugin](https://github.com/poisonhs/HGhub-Plugin)、[skfunghk/hghub-plugins](https://github.com/skfunghk/hghub-plugins)、[CoderL98/hghub-plugins](https://github.com/CoderL98/hghub-plugins)、[davncl-star/hghub-hongguo-plugins](https://github.com/davncl-star/hghub-hongguo-plugins)、[brady2037/hghub-plugin](https://github.com/brady2037/hghub-plugin)、[Beihaisir/HGhub-plugins](https://github.com/Beihaisir/HGhub-plugins)）
+- `hpp`：129 条（上游：[Minireel/HGhub](https://github.com/Minireel/HGhub)）
 - `aiwex`：97 条
 - `park`：85 条（上游：[twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park)）
 - `lunatv`：69 条（上游：[hafrey1/LunaTV-config](https://github.com/hafrey1/LunaTV-config)）
