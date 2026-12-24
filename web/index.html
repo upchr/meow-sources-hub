@@ -57,7 +57,7 @@
 
   <div class="stats">
     <div class="stat clickable" id="card-live"><b id="s-live">0</b><span>直播频道</span></div>
-    <div class="stat"><b id="s-live-web">0</b><span>网页直播</span></div>
+    <div class="stat clickable" id="card-live-web"><b id="s-live-web">0</b><span>网页直播</span></div>
     <div class="stat clickable" id="card-vod"><b id="s-vod">153</b><span>点播站</span></div>
     <div class="stat clickable" id="card-repos"><b id="s-repos">3</b><span>源仓</span></div>
   </div>
@@ -194,15 +194,18 @@
       return Promise.all(repos.map(function (r) {
         return fetchRepo(r.id).catch(function () { return null })
       }).concat([
-        fetch('./live?t=' + Date.now()).then(function (r) { return r.text() }).catch(function () { return '' })
+        fetch('./live?t=' + Date.now()).then(function (r) { return r.text() }).catch(function () { return '' }),
+        fetch('./live-web?t=' + Date.now()).then(function (r) { return r.text() }).catch(function () { return '' })
       ])).then(function (res) {
         var sites = 0
         for (var i = 0; i < repos.length; i++) {
           if (res[i] && res[i].sites) sites += res[i].sites.length
         }
         var lives = (res[repos.length].match(/^#EXTINF/gm) || []).length
+        var liveWeb = (res[repos.length + 1].match(/^#EXTINF/gm) || []).length
         document.getElementById('s-vod').textContent = sites || '—'
         document.getElementById('s-live').textContent = lives || '—'
+        document.getElementById('s-live-web').textContent = liveWeb || '—'
         document.getElementById('s-repos').textContent = repos.length || '—'
       })
     })
@@ -260,6 +263,29 @@
       })
     }
 
+    function renderLiveWeb() {
+      document.getElementById('m-body').innerHTML = '<div class="loading">加载中…</div>'
+      fetch('./live-web?t=' + Date.now()).then(function (r) { return r.text() }).then(function (t) {
+        var groups = {}
+        var cur = '未分组'
+        t.split('\n').forEach(function (line) {
+          if (line.indexOf('#EXTINF') === 0) {
+            var g = /group-title="([^"]*)"/.exec(line)
+            var name = line.slice(line.lastIndexOf(',') + 1).trim()
+            if (g) cur = g[1]
+            if (name) { (groups[cur] = groups[cur] || []).push(name) }
+          }
+        })
+        var html = ''
+        Object.keys(groups).forEach(function (g) {
+          html += '<div class="grp"><h4>' + esc(g) + ' · ' + groups[g].length + ' 台</h4><div class="chips">'
+          html += groups[g].map(function (n) { return '<span class="chip">' + esc(n) + '</span>' }).join('')
+          html += '</div></div>'
+        })
+        document.getElementById('m-body').innerHTML = html || '<div class="loading">网页直播清单为空</div>'
+      })
+    }
+
     function renderRepos() {
       reloadIndex().then(function () {
       return Promise.all(REPOS.map(function (r) {
@@ -290,6 +316,10 @@
     document.getElementById('card-live').addEventListener('click', function () {
       openModal('直播台清单', '直播源（当前占位）', '<div class="loading">加载中…</div>')
       renderLive()
+    })
+    document.getElementById('card-live-web').addEventListener('click', function () {
+      openModal('网页直播清单', 'HTML 页面源（webview://），能否播放取决于页面自身', '<div class="loading">加载中…</div>')
+      renderLiveWeb()
     })
     document.getElementById('card-vod').addEventListener('click', function () {
       var meta = '各仓站点，导入 /vod 后可在「源」里切换'
