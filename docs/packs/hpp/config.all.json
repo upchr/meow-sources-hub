@@ -604,6 +604,13 @@
       "searchable": 1
     },
     {
+      "key": "hpp_youzi.source",
+      "name": "柚子短剧",
+      "type": 3,
+      "api": "hpp:youzi.source",
+      "searchable": 1
+    },
+    {
       "key": "hpp_zhenguojian.agedm",
       "name": "AGE動漫",
       "type": 3,

@@ -1,7 +1,7 @@
 export const meta = {
   id: 'mrds',
   name: '每日大赛',
-  version: '1.0.3',
+  version: '1.0.4',
   protocol: 1,
   description: '每日大赛（mrds.com，吃瓜站，含多条镜像线路可切换）：15 个栏目、搜索、详情与 HLS 播放。',
   author: 'community',
@@ -94,7 +94,9 @@ export default function (hg) {
       const sample = body.slice(0, 65536);
       // 目标页面必须有本站内容标记；空页、停放页、200 验证页不晋升为当前镜像。
       const challenge = /cf-chl-|challenge-platform|<title>\s*(?:Just a moment|Attention Required)|Checking your browser|verify you are human/i.test(sample);
-      const content = /class=["'][^"']*(?:dplayer|post-title|post-content|post-card|post-list|page-navigator)|<article\b/i.test(body);
+      const content = /class=["'][^"']*(?:dplayer|post-title|post-content|post-card|post-list|page-navigator)|<article\b/i.test(body)
+        // 搜索零结果页没有任何文章标记，只有主题的空状态块
+        || (parsed.pathname.indexOf('/search/') === 0 && /class=["']empty-state-block["']/.test(body));
       if (!body.trim() || challenge || !content) {
         last = new hg.PluginError('UPSTREAM_CHANGED', '镜像未返回可识别的目标内容页'); continue;
       }

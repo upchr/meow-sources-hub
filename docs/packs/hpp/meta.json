@@ -1,5 +1,5 @@
 {
-  "synced_date": "2026-12-23",
+  "synced_date": "2026-12-24",
   "output": "hpp-sources/index.json 为文件名数组，<id>.js 均为 HPP 1.0 单文件插件；meta.id 与文件名一致，猫窝 ApiServer.syncHppSources 可直接读取。",
   "upstreams": [
     {
@@ -17,7 +17,7 @@
     {
       "name": "poisonhs",
       "manifest": "https://raw.githubusercontent.com/poisonhs/HGhub-Plugin/main/manifest/manifest.json",
-      "candidate": 32,
+      "candidate": 33,
       "skipped": 0
     },
     {
@@ -51,8 +51,8 @@
       "skipped": 1
     }
   ],
-  "candidate_total": 200,
-  "selected_total": 129,
+  "candidate_total": 201,
+  "selected_total": 130,
   "duplicate_id_dropped": 54,
   "duplicate_name_dropped": 17,
   "skipped": [
@@ -127,12 +127,12 @@
       "id": "avjb",
       "upstream": "lionlee0724",
       "version": "1.0.2",
-      "reason": "同 ID 已被 leohenshuai@1.0.2 取代"
+      "reason": "同 ID 已被 leohenshuai@1.0.3 取代"
     },
     {
       "id": "avtoday",
       "upstream": "leohenshuai",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "reason": "同 ID 已被 lionlee0724@1.0.6 取代"
     },
     {
@@ -156,7 +156,7 @@
     {
       "id": "haose",
       "upstream": "leohenshuai",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "reason": "同 ID 已被 lionlee0724@1.0.4 取代"
     },
     {
@@ -187,25 +187,25 @@
       "id": "mrds",
       "upstream": "lionlee0724",
       "version": "1.0.3",
-      "reason": "同 ID 已被 leohenshuai@1.0.3 取代"
+      "reason": "同 ID 已被 leohenshuai@1.0.4 取代"
     },
     {
       "id": "mwxk62",
       "upstream": "lionlee0724",
       "version": "1.0.5",
-      "reason": "同 ID 已被 leohenshuai@1.1.7 取代"
+      "reason": "同 ID 已被 leohenshuai@1.1.8 取代"
     },
     {
       "id": "porna91",
       "upstream": "leohenshuai",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "reason": "同 ID 已被 lionlee0724@1.0.5 取代"
     },
     {
       "id": "pornhub",
-      "upstream": "leohenshuai",
-      "version": "1.0.2",
-      "reason": "同 ID 已被 lionlee0724@1.0.3 取代"
+      "upstream": "lionlee0724",
+      "version": "1.0.3",
+      "reason": "同 ID 已被 leohenshuai@1.0.3 取代"
     },
     {
       "id": "pornlulu",
@@ -216,7 +216,7 @@
     {
       "id": "porny",
       "upstream": "leohenshuai",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "reason": "同 ID 已被 lionlee0724@1.0.3 取代"
     },
     {
@@ -229,12 +229,12 @@
       "id": "xhamster",
       "upstream": "lionlee0724",
       "version": "1.0.3",
-      "reason": "同 ID 已被 leohenshuai@1.0.4 取代"
+      "reason": "同 ID 已被 leohenshuai@1.0.5 取代"
     },
     {
       "id": "xingya",
       "upstream": "leohenshuai",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "reason": "同 ID 已被 lionlee0724@1.0.6 取代"
     },
     {
@@ -427,7 +427,7 @@
       "id": "pornhub",
       "upstream": "CoderL98",
       "version": "1.0.1",
-      "reason": "同 ID 已被 lionlee0724@1.0.3 取代"
+      "reason": "同 ID 已被 leohenshuai@1.0.3 取代"
     },
     {
       "id": "wwgz",
@@ -439,7 +439,7 @@
       "id": "xhamster",
       "upstream": "CoderL98",
       "version": "1.0.1",
-      "reason": "同 ID 已被 leohenshuai@1.0.4 取代"
+      "reason": "同 ID 已被 leohenshuai@1.0.5 取代"
     },
     {
       "id": "xingya",
@@ -523,7 +523,7 @@
       "id": "zhenguojian.pornhub",
       "name": "Pornhub",
       "upstream": "davncl-star",
-      "reason": "同名站点已保留 pornhub（lionlee0724@1.0.3）"
+      "reason": "同名站点已保留 pornhub（leohenshuai@1.0.3）"
     },
     {
       "id": "zhenguojian.wwgz",
@@ -535,7 +535,7 @@
       "id": "zhenguojian.xhamster",
       "name": "xHamster",
       "upstream": "davncl-star",
-      "reason": "同名站点已保留 xhamster（leohenshuai@1.0.4）"
+      "reason": "同名站点已保留 xhamster（leohenshuai@1.0.5）"
     },
     {
       "id": "zhenguojian.xingya",

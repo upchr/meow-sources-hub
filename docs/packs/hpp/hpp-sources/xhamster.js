@@ -1,7 +1,7 @@
 export const meta = {
   id: 'xhamster',
   name: 'xHamster',
-  version: '1.0.4',
+  version: '1.0.5',
   protocol: 1,
   description: 'xHamster：分类、搜索、详情与多清晰度播放。',
   author: 'community',
@@ -181,6 +181,27 @@ export default function (hg) {
     return Number.isFinite(n) && n > 0 ? n : 1;
   }
 
+  // 列表页 DOM 只渲染前几张卡片，其余在 window.initials 里；取不到时回落到 DOM
+  function parseList(html) {
+    let props;
+    const at = html.indexOf('window.initials=');
+    if (at >= 0) {
+      try {
+        const data = JSON.parse(html.slice(at + 16, html.indexOf('</script>', at)).trim().replace(/;$/, ''));
+        props = (data.layoutPage && data.layoutPage.videoListProps && data.layoutPage.videoListProps.videoThumbProps)
+          || (data.searchResult && data.searchResult.videoThumbProps);
+      } catch (_) { /* 结构变化时回落 DOM */ }
+    }
+    if (!Array.isArray(props) || !props.length) return parseCards(html);
+    return props.filter(function (v) { return v.pageURL && v.title; }).map(function (v) {
+      const item = { id: pathId(v.pageURL), title: String(v.title).trim(), type: 'movie' };
+      if (v.thumbURL) item.cover = absUrl(v.thumbURL);
+      const d = Number(v.duration);
+      if (d > 0) item.badge = (d >= 3600 ? Math.floor(d / 3600) + ':' + String(Math.floor(d / 60) % 60).padStart(2, '0') : String(Math.floor(d / 60)).padStart(2, '0')) + ':' + String(d % 60).padStart(2, '0');
+      return item;
+    });
+  }
+
   function parseCards(html) {
     const doc = hg.html.parse(html);
     const items = [];
@@ -312,7 +333,7 @@ export default function (hg) {
     home: {
       async getSections(params, ctx) {
         const html = await fetchHtml(origin() + '/newest', ctx);
-        return { items: [{ id: 'newest', title: '最新', layout: 'grid', items: parseCards(html) }], next: null };
+        return { items: [{ id: 'newest', title: '最新', layout: 'grid', items: parseList(html) }], next: null };
       },
     },
 
@@ -326,7 +347,7 @@ export default function (hg) {
         let url = origin() + href;
         if (page > 1) url += '/' + page;
         const html = await fetchHtml(url, ctx);
-        const items = parseCards(html);
+        const items = parseList(html);
         return { items, next: items.length ? String(page + 1) : null };
       },
     },
@@ -337,7 +358,7 @@ export default function (hg) {
         if (!q) return { items: [], next: null };
         const page = pageOf(params && params.cursor);
         const html = await fetchHtml(origin() + '/search/' + encodeURIComponent(q) + '?page=' + page, ctx);
-        const items = parseCards(html);
+        const items = parseList(html);
         return { items, next: items.length ? String(page + 1) : null };
       },
     },

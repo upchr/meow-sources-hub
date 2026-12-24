@@ -18,7 +18,7 @@ export const meta = {
 const SITE = 'https://cn.pornhub.com';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const TABS = [
-  { id: 'sy', label: '最新精选' },
+  { id: 'sy', label: '首页' },
   { id: 'cm', label: '最新' },
   { id: 'mv', label: '最多观看' },
   { id: 'ht', label: '最热' },
@@ -40,7 +40,7 @@ export default function (hg) {
     throw new hg.PluginError(code, message, extra);
   }
 
-  async function fetchHtml(url, ctx) {
+  async function fetchHtml(url, ctx, search) {
     const res = await hg.http.fetch({
       url,
       headers: headers(),
@@ -50,6 +50,7 @@ export default function (hg) {
       maxBytes: 8 * 1024 * 1024,
       signal: ctx && ctx.signal,
     });
+    if (search && (res.status === 200 || res.status === 404) && hg.html.parse(res.data).first('.noResultsWrapper')) return '';
     if (!res.ok) fail('UPSTREAM_ERROR', '页面暂时不可用（HTTP ' + res.status + '）');
     return res.data;
   }
@@ -76,8 +77,10 @@ export default function (hg) {
     return Number.isFinite(n) && n > 0 ? n : 1;
   }
 
-  function parseCards(html) {
-    const doc = hg.html.parse(html);
+  // scope：页面主列表容器。菜单里的“热门/推荐”和页底区块不属于搜索或分类结果
+  function parseCards(html, scope) {
+    let doc = hg.html.parse(html);
+    if (scope) doc = doc.first(scope) || doc;
     const items = [];
     const nodes = doc.select('li.videoBox, li.pcVideoListItem, li.videoblock');
     const seen = {};   // 「最热」等页面里推荐位与列表会出现同一视频
@@ -116,7 +119,7 @@ export default function (hg) {
 
     home: {
       async getSections(params, ctx) {
-        const html = await fetchHtml(origin() + '/', ctx);
+        const html = await fetchHtml(listUrl('sy', 1), ctx);
         return { items: [{ id: 'home', title: '首页', layout: 'grid', items: parseCards(html) }], next: null };
       },
     },
@@ -129,7 +132,7 @@ export default function (hg) {
         const id = (params && params.categoryId) || 'sy';
         const page = pageOf(params && params.cursor);
         const html = await fetchHtml(listUrl(id, page), ctx);
-        const items = parseCards(html);
+        const items = parseCards(html, '#videoCategory');
         return { items, next: items.length ? String(page + 1) : null };
       },
     },
@@ -139,8 +142,10 @@ export default function (hg) {
         const q = params && params.query ? String(params.query).trim() : '';
         if (!q) return { items: [], next: null };
         const page = pageOf(params && params.cursor);
-        const html = await fetchHtml(origin() + '/video/search?search=' + encodeURIComponent(q) + '&page=' + page, ctx);
-        const items = parseCards(html);
+        const html = await fetchHtml(origin() + '/video/search?search=' + encodeURIComponent(q) + '&page=' + page, ctx, true);
+        if (!html) return { items: [], next: null };
+        if (!hg.html.parse(html).first('#videoSearchResult')) fail('UPSTREAM_CHANGED', '搜索页缺少结果列表');
+        const items = parseCards(html, '#videoSearchResult');
         return { items, next: items.length ? String(page + 1) : null };
       },
     },

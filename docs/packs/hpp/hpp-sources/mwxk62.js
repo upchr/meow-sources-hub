@@ -1,9 +1,9 @@
 export const meta = {
   id: 'mwxk62',
   name: 'KKAV',
-  version: '1.1.7',
+  version: '1.1.8',
   protocol: 1,
-  description: 'KKAV 动态入口，保留旧 API 兼容并适配公开静态首页、分类分页和详情。静态作品使用独立 ID，不覆盖旧记录；静态播放、搜索和封面尚未适配。',
+  description: 'KKAV 动态入口，保留旧 API 兼容并适配公开静态首页、分类分页和详情。静态作品使用独立 ID，不覆盖旧记录；静态播放和封面尚未适配。',
   author: 'community',
   kind: 'source',
   mature: true,
@@ -65,7 +65,7 @@ export default function (hg) {
     if (r.status === 429) fail('RATE_LIMITED', '站点请求过于频繁');
     if (r.status === 404) fail('NOT_FOUND', '站点页面不存在');
     if (!r.ok) fail('UPSTREAM_ERROR', '静态页面不可用（HTTP ' + r.status + '）');
-    if (r.url && (r.url.split(/[?#]/)[0] !== SITE + path || !/^https:\/\//.test(r.url)))
+    if (r.url && (r.url.split('#')[0] !== SITE + path || !/^https:\/\//.test(r.url)))
       fail('UPSTREAM_CHANGED', '静态页面重定向到其他地址');
     const text = String(r.data || '');
     if (text.length > 512 * 1024) fail('UPSTREAM_ERROR', '静态页面超过大小限制');
@@ -632,7 +632,36 @@ export default function (hg) {
         if (!q) return { items: [], next: null };
         ctx = readContext(ctx);
         await resolveSite(ctx);
-        if (siteMode === 'html') fail('UNSUPPORTED', '静态站搜索尚未适配');
+        if (siteMode === 'html') {
+          if (q.length > 200) fail('INVALID_ARGUMENT', '关键词过长');
+          const key = encodeURIComponent(q);
+          const cursor = params.cursor || '';
+          const parts = /^html:search:([1-9]\d{0,4}):(.+)$/.exec(cursor);
+          if (cursor && (!parts || parts[2] !== key)) fail('INVALID_ARGUMENT', '搜索游标与关键词不匹配');
+          const page = parts ? Number(parts[1]) : 1;
+          // Official SearchDrawer uses list.jsp?s=. Never follow an arbitrary pager URL.
+          const path = '/list.jsp?s=' + key + (page > 1 ? '&page=' + page : '');
+          const doc = (await staticDocument(path, ctx)).doc;
+          const section = doc.select('section.section-content').find(function (s) {
+            const heading = s.first('.container-header .t');
+            return heading && /搜索|搜尋/.test(heading.text()) && staticTitle(heading, false) === q;
+          });
+          if (!section) fail('UPSTREAM_CHANGED', '未找到与关键词一致的搜索分区');
+          const pager = section.first('nav.pagination');
+          if (!pager) fail('UPSTREAM_CHANGED', '搜索分页结构已变化');
+          const items = await staticCards(section, ctx);
+          if (!items.length && !section.select('.avdata').length && !pager.select('a[href]').length && section.first('.grid')) return { items: [], next: null };
+          function isPage(a, n) {
+            const href = (a.attr('href') || '').replace(/&amp;/g, '&');
+            const match = /^\/list\.jsp\?(?:tagid=&tj=&)?s=([^&]+)&page=(\d+)$/.exec(href);
+            if (!match || Number(match[2]) !== n) return false;
+            try { return decodeURIComponent(match[1].replace(/\+/g, '%20')) === q; } catch (_) { return false; }
+          }
+          const active = pager.first('a.active');
+          if (!items.length || !active || !isPage(active, page)) fail('UPSTREAM_CHANGED', '搜索页码或结果不匹配');
+          const more = page < 99999 && pager.select('a[href]').some(function(a){return isPage(a, page + 1);});
+          return { items, next: more ? 'html:search:' + (page + 1) + ':' + key : null };
+        }
         return listPage(params, ctx, '&keyword=' + encodeURIComponent(q));
       },
     },

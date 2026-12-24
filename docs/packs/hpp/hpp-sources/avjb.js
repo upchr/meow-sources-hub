@@ -1,7 +1,7 @@
 export const meta = {
   id: 'avjb',
   name: 'AVJB',
-  version: '1.0.2',
+  version: '1.0.3',
   protocol: 1,
   description: 'AVJB（avjb.com）：分类（运行时从站点分类页解析）、搜索、免费视频 HLS 播放。会员/金币/VIP 内容游客无法播放，已在列表中过滤。',
   author: 'community',
@@ -52,8 +52,14 @@ export default function (hg) {
   }
 
   // 只保留游客可播的免费卡片（class 无 private / premium）
-  function parseCards(html) {
-    const doc = hg.html.parse(html);
+  // 搜索页在结果容器外还有“推荐视频”区块（零结果时也在），只读结果容器
+  const SEARCH_BOX = '#list_videos_videos_list_search_result_items';
+  function parseCards(html, search) {
+    let doc = hg.html.parse(html);
+    if (search) {
+      doc = doc.first(SEARCH_BOX);
+      if (!doc) fail('UPSTREAM_CHANGED', '搜索页缺少结果列表');
+    }
     const nodes = doc.select('div.item');
     const items = [];
     const seen = {};
@@ -102,7 +108,7 @@ export default function (hg) {
       first = false;
       if (p > 1 && currentPage(html) !== p) { more = false; break; }   // 越界页回落
       fetched++;
-      const items = parseCards(html);
+      const items = parseCards(html, path.indexOf('/search/') === 0);
       for (let i = 0; i < items.length; i++) {
         const num = items[i].id.split('/')[0];
         if (seen[num]) continue;
@@ -119,7 +125,7 @@ export default function (hg) {
       try {
         const peekHtml = await fetchHtml(SITE + path + (p + 1) + '/', ctx);
         if (peekHtml !== null && currentPage(peekHtml) === p + 1) {
-          const peek = parseCards(peekHtml).filter(function (x) { return !seen[x.id.split('/')[0]]; });
+          const peek = parseCards(peekHtml, path.indexOf('/search/') === 0).filter(function (x) { return !seen[x.id.split('/')[0]]; });
           if (peek.length) next = (p + 1) + '~' + Object.keys(seen).slice(-40).join(',');
         }
       } catch (_) {}
