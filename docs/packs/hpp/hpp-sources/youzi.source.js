@@ -1,9 +1,9 @@
 export const meta = {
   id: 'youzi.source',
   name: '柚子短剧',
-  version: '1.0.0',
+  version: '1.0.1',
   protocol: 1,
-  description: '柚子短剧（youzidj.com）：首页五个分区、短剧/AI 成人/魔改/换脸分类分页、搜索、详情与 HLS 播放；播放前自动建立访客账户，并用 900 秒播放 Cookie 交给宿主媒体代理。',
+  description: '柚子短剧（youzidj.com）：首页五个分区、短剧/AI 成人/魔改/换脸分类分页、搜索、详情与 HLS 播放；多季作品按季拆分条目并各自取分集；播放前自动建立访客账户，并用 900 秒播放 Cookie 交给宿主媒体代理。',
   author: 'community',
   kind: 'source',
   mature: true,
@@ -116,22 +116,35 @@ export default function (hg) {
   }
 
   function itemFromPath(path) {
-    const m = String(path || '').match(/^\/(dramas|ai-adult|ai-face-swap)\/([a-z0-9-]+)\/?$/i);
+    const m = String(path || '').match(/^\/(dramas|ai-adult|ai-face-swap)\/([a-z0-9-]+)(?:\/season-(\d+))?\/?$/i);
     if (!m) return null;
     const kind = m[1].toLowerCase();
     const slug = m[2].toLowerCase();
     if (kind === 'ai-adult' && slug === 'remix') return null;
-    return { id: kind + '/' + slug, kind: kind, slug: slug, type: kind === 'dramas' ? 'series' : 'short' };
+    const season = kind === 'dramas' && m[3] ? Number(m[3]) : 0;
+    return {
+      id: kind + '/' + slug + (season ? '@s' + season : ''),
+      kind: kind,
+      slug: slug,
+      season: season,
+      type: kind === 'dramas' ? 'series' : 'short',
+    };
   }
 
   function parseMediaId(raw) {
     const s = norm(raw).replace(/^\/+|\/+$/g, '');
-    const m = s.match(/^(dramas|ai-adult|ai-face-swap)\/([a-z0-9-]+)$/i);
+    const m = s.match(/^(dramas|ai-adult|ai-face-swap)\/([a-z0-9-]+)(?:(?:@s|\/season-)(\d+))?$/i);
     if (!m) return null;
     const kind = m[1].toLowerCase();
     const slug = m[2].toLowerCase();
     if (kind === 'ai-adult' && slug === 'remix') return null;
-    return { id: kind + '/' + slug, kind: kind, slug: slug };
+    const season = kind === 'dramas' && m[3] ? Number(m[3]) : 0;
+    return {
+      id: kind + '/' + slug + (season ? '@s' + season : ''),
+      kind: kind,
+      slug: slug,
+      season: season,
+    };
   }
 
   function pageOf(cursor) {
@@ -183,7 +196,7 @@ export default function (hg) {
           break;
         }
       }
-      if (!info || seen[info.id]) continue;
+      if (!info) continue;
 
       const titleEl = card.first('.drama-card-title');
       let title = titleEl ? norm(titleEl.attr('title') || titleEl.text()) : '';
@@ -192,6 +205,17 @@ export default function (hg) {
         title = title.replace(/^查看详情[：:]\s*/, '');
       }
       if (!title) continue;
+
+      // 多季作品在站内是“每季一张卡、同一详情地址”：按标题里的第N季拆成独立条目，
+      // 否则去重会把季卡吞掉，详情也只会落到没有分集的总览页。
+      if (info.kind === 'dramas' && !info.season) {
+        const sm = title.match(/第\s*(\d+)\s*季/);
+        if (sm) {
+          info.season = Number(sm[1]);
+          info.id = 'dramas/' + info.slug + '@s' + info.season;
+        }
+      }
+      if (seen[info.id]) continue;
 
       const img = card.first('img');
       let cover = '';
@@ -325,13 +349,30 @@ export default function (hg) {
   function episodePathOf(mediaId, episodeId) {
     const info = parseMediaId(mediaId);
     if (!info) return null;
-    if (info.kind !== 'dramas') return '/' + info.id + '/';
+    if (info.kind !== 'dramas') return '/' + info.kind + '/' + info.slug + '/';
     const m = String(episodeId || '').match(/^s(\d+)e(\d+)$/i);
     if (!m) return null;
-    return '/' + info.id + '/season-' + m[1] + '/episode-' + m[2] + '/';
+    return '/dramas/' + info.slug + '/season-' + m[1] + '/episode-' + m[2] + '/';
   }
 
-  function episodesOf(doc, info) {
+  function seasonNumbersOf(doc, info) {
+    const out = [];
+    if (!info || info.kind !== 'dramas') return out;
+    const prefix = '/dramas/' + info.slug + '/season-';
+    const links = doc.select('a[href*="/season-"]');
+    for (let i = 0; i < links.length; i++) {
+      const path = pathOf(links[i].attr('href'));
+      if (path.indexOf(prefix) !== 0) continue;
+      const m = path.slice(prefix.length).match(/^(\d+)\/?$/);
+      if (!m) continue;
+      const n = Number(m[1]);
+      if (Number.isFinite(n) && n > 0 && out.indexOf(n) < 0) out.push(n);
+    }
+    out.sort(function (a, b) { return a - b; });
+    return out;
+  }
+
+  function episodesOf(doc, info, withSeason) {
     const list = [];
     const seen = {};
     if (info.kind === 'dramas') {
@@ -353,7 +394,7 @@ export default function (hg) {
           index: list.length + 1,
           season: season,
           episodeNumber: episodeNumber,
-          label: '第' + (shown || String(episodeNumber)) + '集',
+          label: (withSeason ? '第' + season + '季 ' : '') + '第' + (shown || String(episodeNumber)) + '集',
         });
       }
     } else {
@@ -485,7 +526,9 @@ export default function (hg) {
         const info = parseMediaId(rawId);
         if (!info) fail('INVALID_ARGUMENT', '作品 ID 不合法');
 
-        const doc = await fetchDoc('/' + info.id + '/', ctx);
+        let pagePath = '/' + info.kind + '/' + info.slug + '/';
+        if (info.kind === 'dramas' && info.season) pagePath = '/dramas/' + info.slug + '/season-' + info.season + '/';
+        const doc = await fetchDoc(pagePath, ctx);
         const h1 = doc.first('h1');
         let title = h1 ? norm(h1.text()) : '';
         if (!title) {
@@ -515,7 +558,30 @@ export default function (hg) {
         const tags = detailTags(doc);
         if (tags) detail.tags = tags;
 
-        const episodes = episodesOf(doc, info);
+        let episodes = episodesOf(doc, info, false);
+        if (!episodes.length && info.kind === 'dramas' && !info.season) {
+          const seasons = seasonNumbersOf(doc, info);
+          const merged = [];
+          const seenEp = {};
+          for (let i = 0; i < seasons.length; i++) {
+            try {
+              const seasonDoc = await fetchDoc('/dramas/' + info.slug + '/season-' + seasons[i] + '/', ctx);
+              const rows = episodesOf(seasonDoc, info, true);
+              for (let j = 0; j < rows.length; j++) {
+                if (seenEp[rows[j].id]) continue;
+                seenEp[rows[j].id] = true;
+                merged.push(rows[j]);
+              }
+            } catch (err) {
+              if (err && err.code === 'CANCELLED') throw err;
+            }
+          }
+          merged.sort(function (a, b) {
+            return (a.season - b.season) || (a.episodeNumber - b.episodeNumber);
+          });
+          for (let i = 0; i < merged.length; i++) merged[i].index = i + 1;
+          episodes = merged;
+        }
         if (!episodes.length) fail('UPSTREAM_CHANGED', '详情页没有可播分集');
         detail.playlists = [
           { id: 'main', label: '主线路', kind: 'main', episodes: episodes },
@@ -532,7 +598,7 @@ export default function (hg) {
         if (!info) fail('INVALID_ARGUMENT', '作品 ID 不合法');
 
         let episodeId = String((params && params.episodeId) || '').trim();
-        if (info.kind === 'dramas' && !episodeId) episodeId = 's1e1';
+        if (info.kind === 'dramas' && !episodeId) episodeId = 's' + (info.season || 1) + 'e1';
         const fp = episodePathOf(mediaId, episodeId);
         if (!fp) fail('INVALID_ARGUMENT', '分集 ID 不合法');
 
@@ -565,9 +631,13 @@ export default function (hg) {
         const ep = path.match(/^\/dramas\/([a-z0-9-]+)\/season-(\d+)\/episode-(\d+)\/?$/i);
         if (ep) {
           return {
-            mediaId: 'dramas/' + ep[1].toLowerCase(),
+            mediaId: 'dramas/' + ep[1].toLowerCase() + '@s' + Number(ep[2]),
             episodeId: 's' + Number(ep[2]) + 'e' + Number(ep[3]),
           };
+        }
+        const season = path.match(/^\/dramas\/([a-z0-9-]+)\/season-(\d+)\/?$/i);
+        if (season) {
+          return { mediaId: 'dramas/' + season[1].toLowerCase() + '@s' + Number(season[2]) };
         }
         const detail = path.match(/^\/dramas\/([a-z0-9-]+)\/?$/i);
         if (detail) return { mediaId: 'dramas/' + detail[1].toLowerCase() };
