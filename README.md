@@ -11,6 +11,7 @@
 | 点播站（各子仓合计） | 558 |
 | 实测可用（直连+引擎） | 224/323（lunatv 55/69 · park 52/85 · hpp 84/130 · fndepot 33/39） · 2026-12-24 |
 | 直播频道 | 114 |
+| 网页直播频道 | 496 |
 
 子仓明细：
 - `肥猫单仓`：外部源
@@ -32,14 +33,18 @@
 | 点播 · hub 直链 | Pages 不可达 | `https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/vod-raw` |
 | 直播 · Pages | 推荐 | `https://upchr.github.io/meow-sources-hub/live` |
 | 直播 · hub 直链 | Pages 不可达 | `https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live.m3u` |
+| 网页直播 · Pages | 推荐（HTML 网页源） | `https://upchr.github.io/meow-sources-hub/live-web` |
+| 网页直播 · hub 直链 | Pages 不可达 | `https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live-web.m3u` |
 
-`/vod` / `/live` 是短路径；导入后是多仓结构，读取时列出全部仓，挑一个导入，同一时刻只有一个仓生效。CDN 缓存约 5~10 分钟，加 `?t=时间戳` 可取最新。
+`/vod` / `/live` / `/live-web` 是短路径；导入后是多仓结构，读取时列出全部仓，挑一个导入，同一时刻只有一个仓生效。CDN 缓存约 5~10 分钟，加 `?t=时间戳` 可取最新。
+
+`/live-web` 是 HTML 网页直播源（`webview://` 页面地址，上游整理自 Newbox_webview.txt 的网页条目并补充官方网页入口），需猫窝端内网页播放出口；可与 `/live` 在「直播 → 源管理」同时添加、按需启用。网页频道能否播放取决于页面自身的登录/VIP/地区限制和 WebView 兼容性。
 
 ## 怎么用
 
 1. 复制上面的导入地址。
 2. 猫窝 → 设置 → 源 → 配置源 → 粘贴 → 导入。多源在「源」里切仓；
-3. 直播源到「直播 → 源管理 → 添加」。
+3. 直播源（含网页直播源）到「直播 → 源管理 → 添加」，可同时启用多个源。
 
 ## 许可
 

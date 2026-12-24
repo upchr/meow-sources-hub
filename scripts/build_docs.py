@@ -7,6 +7,7 @@ docs/ 是 Pages 根，同时也是 raw 的 `main/docs/`，所有产物同域自�
   vod-relative   点播·相对路径版（新版本应用支持，旧版不解析）
   config.all.json 与 vod 相同（兼容别名）
   live / live.m3u 直播（占位）
+  live-web / live-web.m3u 网页直播（HTML 页面源，webview://）
   index.html     说明页（由 stats.py 生成）
   packs/         子仓产物（scripts/aiwex/park/hpp/lunatv/fndepot/18no/fatcat），与入口同域
 """
@@ -33,7 +34,7 @@ PACK_DEFS = [
 
 NOTES = (
     "聚合源 hub：LunaTV源/Park源/HPP源为每日自动同步的子仓，肥猫单仓/肥猫多仓为外部源直接挂载（肥猫单仓走 HTTPS 直连，避开 http→https 跳转；多仓路径需 URL 编码）。"
-    "读取会列出全部仓并探测，导入时选一个仓，同一时刻一个仓生效。直播源见 /live（占位）"
+    "读取会列出全部仓并探测，导入时选一个仓，同一时刻一个仓生效。直播源见 /live，网页直播源见 /live-web"
 )
 
 
@@ -89,6 +90,10 @@ def main() -> int:
     if not live_file.exists():
         live_file.write_text(LIVE_PLACEHOLDER, encoding="utf-8")
     (DOCS / "live").write_text(live_file.read_text(encoding="utf-8"), encoding="utf-8")
+
+    web_live_file = DOCS / "live-web.m3u"
+    if web_live_file.exists():
+        (DOCS / "live-web").write_bytes(web_live_file.read_bytes())
 
     print(f"[OK] docs/ 已生成: {sorted(p.name for p in DOCS.iterdir())}")
     return 0

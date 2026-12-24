@@ -45,6 +45,10 @@ jobs:
         run: python3 scripts/sync_hpp.py
         continue-on-error: true
 
+      - name: 同步网页直播源（→ docs/live-web.m3u）
+        run: python3 scripts/sync_live_web.py
+        continue-on-error: true
+
       - name: 生成发布目录 docs/（GitHub Pages 根）
         run: python3 scripts/build_docs.py
         continue-on-error: true

@@ -57,6 +57,7 @@
 
   <div class="stats">
     <div class="stat clickable" id="card-live"><b id="s-live">114</b><span>直播频道</span></div>
+    <div class="stat"><b id="s-live-web">496</b><span>网页直播</span></div>
     <div class="stat clickable" id="card-vod"><b id="s-vod">558</b><span>点播站</span></div>
     <div class="stat clickable" id="card-repos"><b id="s-repos">9</b><span>源仓</span></div>
   </div>
@@ -78,7 +79,7 @@
 
   <div class="card">
     <h2>直播源</h2>
-    <p>直播源（114 台，按站分组），导入后在「直播」里使用。</p>
+    <p>直播源（114 台，按站分组）与网页直播源（HTML 页面地址，webview://），导入后在「直播」里使用。</p>
     <div class="entry">
       <span class="tag">直播</span>
       <span class="url" id="u-live">https://upchr.github.io/meow-sources-hub/live</span>
@@ -89,6 +90,17 @@
       <span class="url" id="u-live-raw">https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live.m3u</span>
       <button class="copy" data-copy="u-live-raw">复制</button>
     </div>
+    <div class="entry" style="margin-top:8px">
+      <span class="tag" style="background:#0f766e">网页直播</span>
+      <span class="url" id="u-live-web">https://upchr.github.io/meow-sources-hub/live-web</span>
+      <button class="copy" data-copy="u-live-web">复制</button>
+    </div>
+    <div class="entry" style="margin-top:8px">
+      <span class="tag" style="background:#6b7280">直链</span>
+      <span class="url" id="u-live-web-raw">https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live-web.m3u</span>
+      <button class="copy" data-copy="u-live-web-raw">复制</button>
+    </div>
+    <div class="note">网页直播依赖猫窝端内网页播放器，能否播放取决于页面自身的登录/VIP/地区限制和 WebView 兼容性；可与普通直播源同时添加、按需启用。</div>
   </div>
 
   <div class="card">
@@ -96,7 +108,7 @@
     <ol>
       <li>点上面的「复制」，把地址复制到剪贴板。</li>
       <li>猫窝 → <code>设置</code> → <code>源</code> → <code>配置源</code>，粘贴点播地址 → 导入。</li>
-      <li>直播源接入后，猫窝 → <code>直播</code> → 源管理 → <code>添加</code>，粘贴直播地址。</li>
+      <li>直播源 / 网页直播源到猫窝 → <code>直播</code> → 源管理 → <code>添加</code>，粘贴直播地址，可同时启用多个源。</li>
       <li>导入后在「源」里切仓，返回首页下拉刷新即生效。</li>
     </ol>
     <div class="note">地址走 GitHub Pages（CDN 缓存约 5~10 分钟）。要即时拿最新版可在地址后加 <code>?t=时间戳</code>；raw 备用地址见 README。</div>

@@ -5,6 +5,7 @@
   - 源仓：docs/config.all.json 的 urls 数量
   - 点播站：docs/packs/*/config.all.json 的 sites 数量（fatcat 为外部挂载，不计入）
   - 直播频道：docs/live.m3u 的频道行（非 # 开头）
+  - 网页直播频道：docs/live-web.m3u 的频道行（webview:// 页面源）
   - 实测可用：docs/health.json（scripts/probe.py 本地生成；没有就省略该行）
 """
 import json
@@ -44,6 +45,18 @@ def count_live_channels() -> int:
             line = line.strip()
             if line and not line.startswith("#"):
                 total += 1
+    return total
+
+
+def count_live_web_channels() -> int:
+    f = DOCS / "live-web.m3u"
+    if not f.exists():
+        return 0
+    total = 0
+    for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            total += 1
     return total
 
 
@@ -104,6 +117,7 @@ def main() -> int:
 
     vod_sites = sum(n for name, n in packs if name != "fatcat")
     live_channels = count_live_channels()
+    live_web_channels = count_live_web_channels()
 
     block = START + NL
     block += "| 指标 | 数量 |" + NL
@@ -112,6 +126,8 @@ def main() -> int:
     block += "| 点播站（各子仓合计） | " + str(vod_sites) + " |" + NL
     block += health_line()
     block += "| 直播频道 | " + str(live_channels) + " |" + NL
+    if live_web_channels:
+        block += "| 网页直播频道 | " + str(live_web_channels) + " |" + NL
     block += NL + "子仓明细：" + NL
     # 排序：外部肥猫双仓置顶 → 按站点数降序；18no（2 站）自然落在最下
     for name in ('肥猫单仓', '肥猫多仓'):
@@ -138,6 +154,7 @@ def main() -> int:
     if WEB.exists():
         html = WEB.read_text(encoding="utf-8")
         html = re.sub(r'(id="s-live">)\d+(<)', r'\g<1>' + str(live_channels) + r'\g<2>', html)
+        html = re.sub(r'(id="s-live-web">)\d+(<)', r'\g<1>' + str(live_web_channels) + r'\g<2>', html)
         html = re.sub(r'(id="s-vod">)\d+(<)', r'\g<1>' + str(vod_sites) + r'\g<2>', html)
         html = re.sub(r'(id="s-repos">)\d+(<)', r'\g<1>' + str(depot_count) + r'\g<2>', html)
         DOCS.mkdir(exist_ok=True)
@@ -150,7 +167,8 @@ def main() -> int:
     else:
         print("[WARN] web/index.html 模板不存在，跳过面板生成")
 
-    print("[STATS] 源仓=" + str(depot_count) + " 点播站=" + str(vod_sites) + " 直播=" + str(live_channels))
+    print("[STATS] 源仓=" + str(depot_count) + " 点播站=" + str(vod_sites) + " 直播=" + str(live_channels)
+          + " 网页直播=" + str(live_web_channels))
     return 0
 
 
