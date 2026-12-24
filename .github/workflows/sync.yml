@@ -74,6 +74,12 @@ jobs:
         run: npm ci --omit=dev --prefix meow-src/server/drpy
         continue-on-error: true
 
+      # 直播清单每天重生成：4 个 Park 直播源的流地址带短时效签名，
+      # 静态快照放一天就大面积失效（实测 12-22 快照到 12-24 仅 10/114 可播）。
+      - name: 刷新直播清单（Park 引擎 → docs/live.m3u）
+        run: node scripts/sync_live.mjs
+        continue-on-error: true
+
       - name: 探测 Park 站（引擎直调）
         run: node scripts/probe_park.mjs
         continue-on-error: true
