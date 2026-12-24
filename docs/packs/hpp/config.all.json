@@ -828,6 +828,13 @@
       "searchable": 1
     },
     {
+      "key": "hpp_zhenguojian.soopshortvideo",
+      "name": "SOOP 短视频",
+      "type": 3,
+      "api": "hpp:zhenguojian.soopshortvideo",
+      "searchable": 1
+    },
+    {
       "key": "hpp_zhenguojian.swag",
       "name": "SWAG 短影片",
       "type": 3,

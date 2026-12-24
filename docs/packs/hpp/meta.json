@@ -35,7 +35,7 @@
     {
       "name": "davncl-star",
       "manifest": "https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/manifest.json",
-      "candidate": 53,
+      "candidate": 54,
       "skipped": 9
     },
     {
@@ -51,8 +51,8 @@
       "skipped": 1
     }
   ],
-  "candidate_total": 201,
-  "selected_total": 130,
+  "candidate_total": 202,
+  "selected_total": 131,
   "duplicate_id_dropped": 54,
   "duplicate_name_dropped": 17,
   "skipped": [
