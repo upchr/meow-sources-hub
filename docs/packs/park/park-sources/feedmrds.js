@@ -186,7 +186,7 @@
     return {root, blocks, videos};
   }
   Park.register({
-    key: SITE.key, name: SITE.name, version: '0.0.15', minAppVersion: '0.13.6',
+    key: SITE.key, name: SITE.name, version: '0.0.16', minAppVersion: '0.13.6',
     type: 'article', category: 'feed', color: '#488A7B', language: 'zh',
     description: '吃瓜图文，支持分类、标签、搜索与视频',
     i18n: {
@@ -206,7 +206,7 @@
     defaultFeed: 'recommend',
     feeds: [
       {key: 'recommend', label: '推荐'},
-      {key: 'category', label: '分类', options: [option('category', '分类')]},
+      {key: 'category', label: '分类', directory: {option: 'category', mode: 'page'}, options: [option('category', '分类')]},
       {key: 'tag', label: '标签', options: [
         {key: 'tagPage', label: '标签页', type: 'number', default: 1},
         {...option('tag', '标签'), dependsOn: ['tagPage']},
