@@ -1,5 +1,5 @@
 {
-  "synced_date": "2026-12-25",
+  "synced_date": "2026-12-26",
   "output": "hpp-sources/index.json 为文件名数组，<id>.js 均为 HPP 1.0 单文件插件；meta.id 与文件名一致，猫窝 ApiServer.syncHppSources 可直接读取。",
   "upstreams": [
     {
