@@ -123,6 +123,7 @@ function stableImageRef(url, headers) {
 }
 
 export const meta = {
+  category: 'anime',
   updateUrl: 'https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/agedm.js',
   id: 'zhenguojian.agedm',
   name: 'AGE動漫',

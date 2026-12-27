@@ -126,6 +126,7 @@ function stableImageRef(url, headers) {
 // host / API host / UA 均為上游公開常數，不是使用者憑據；guest token 只存於記憶體，不寫入 storage。
 
 export const meta = {
+  category: 'drama',
   updateUrl: 'https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/huangju.js',
   id: 'zhenguojian.huangju',
   name: '劇果',

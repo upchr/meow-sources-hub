@@ -124,6 +124,7 @@ function stableImageRef(url, headers) {
 
 
 export const meta = {
+  category: 'adult-short',
   mature: true,
   updateUrl: 'https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/fyptt.js',
   id: 'zhenguojian.fyptt',
@@ -325,7 +326,7 @@ export default function createPlugin(hg) {
           } catch { continue; }
           if (!/\.(mp4|m3u8)$/i.test(url.pathname)) continue;
           seen.add(raw);
-          streams.push({ url: url.href, kind: 'media', format: /\.m3u8$/i.test(url.pathname) ? 'hls' : 'mp4', label: '原畫', headers: { Referer: embed, 'User-Agent': UA } });
+          streams.push({ url: url.href, kind: 'media', format: /\.m3u8$/i.test(url.pathname) ? 'hls' : 'progressive', label: '原畫', headers: { Referer: embed, 'User-Agent': UA } });
         }
         if (!streams.length) pluginError(hg, 'UNSUPPORTED', '此影片暂無可用播放地址');
         streams[0].preferred = true;

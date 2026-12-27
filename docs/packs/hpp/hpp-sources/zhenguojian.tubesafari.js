@@ -124,6 +124,7 @@ function stableImageRef(url, headers) {
 
 
 export const meta = {
+  category: 'adult-av',
   updateUrl: 'https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/tubesafari.js',
   id: 'zhenguojian.tubesafari',
   name: 'TubeSafari',

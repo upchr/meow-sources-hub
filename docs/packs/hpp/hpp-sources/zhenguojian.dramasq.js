@@ -126,6 +126,7 @@ function stableImageRef(url, headers) {
 // Site structure, category ids and player markup are upstream public constants,
 // not user credentials. No account, cookie or signed URL is stored.
 export const meta = {
+  category: 'drama',
   updateUrl: 'https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/dramasq.js',
   id: 'zhenguojian.dramasq',
   name: 'DramasQ',

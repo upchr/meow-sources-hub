@@ -124,6 +124,7 @@ function stableImageRef(url, headers) {
 
 
 export const meta = {
+  category: 'adult-short',
   updateUrl: 'https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/shorties.js',
   id: 'zhenguojian.shorties',
   name: 'Pornhub Shorties',

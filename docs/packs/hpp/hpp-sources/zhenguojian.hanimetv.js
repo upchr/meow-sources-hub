@@ -124,6 +124,7 @@ function stableImageRef(url, headers) {
 
 
 export const meta = {
+  category: 'adult-anime',
   mature: true,
   updateUrl: 'https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/hanimetv.js',
   id: 'zhenguojian.hanimetv', name: 'Hanime.tv', version: '0.6.22', protocol: 1, kind: 'source',

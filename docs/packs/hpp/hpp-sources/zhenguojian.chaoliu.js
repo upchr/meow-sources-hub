@@ -123,6 +123,7 @@ function stableImageRef(url, headers) {
 }
 
 export const meta = {
+  category: 'adult-av',
   mature: true,
   updateUrl: 'https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/chaoliu.js',
   id: 'zhenguojian.chaoliu',

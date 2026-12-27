@@ -124,6 +124,7 @@ function stableImageRef(url, headers) {
 
 
 export const meta = {
+  category: 'adult-anime',
   mature: true,
   updateUrl: 'https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/rule34video.js',
   id: 'zhenguojian.rule34video', name: 'Rule34Video', version: '0.6.22', protocol: 1, kind: 'source',

@@ -128,6 +128,7 @@ function stableImageRef(url, headers) {
 // 下列備援域名取自上游公開選線設定（jsdelivr d.txt / DNS TXT），實測同協定可解密。
 
 export const meta = {
+  category: 'drama',
   updateUrl: 'https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/huangdou.js',
   id: 'zhenguojian.huangdou',
   name: '黃豆',
