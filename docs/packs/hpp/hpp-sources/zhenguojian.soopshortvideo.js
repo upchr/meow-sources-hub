@@ -270,7 +270,7 @@ export default function (hg) {
     if (!/^[1-9]\d{0,11}$/.test(id)) fail('INVALID_ARGUMENT', '影片 ID 無效');
     const data = await requestJson(
       'https://api.m.sooplive.co.kr/station/video/a/view',
-      { method: 'POST', form: { nTitleNo: id, nApiLevel: 10 }, headers: { Referer: VOD + id }, cache: { ttlSec: 60, staleIfErrorSec: 0 } },
+      { method: 'POST', form: { nTitleNo: id, nApiLevel: '10' }, headers: { Referer: VOD + id }, cache: { ttlSec: 60, staleIfErrorSec: 0 } },
       ctx,
       '詳情',
     );

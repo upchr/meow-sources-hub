@@ -625,6 +625,20 @@
       "searchable": 1
     },
     {
+      "key": "hpp_zhenguojian.cam4",
+      "name": "CAM4",
+      "type": 3,
+      "api": "hpp:zhenguojian.cam4",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.camwhoresbayrecording",
+      "name": "CamwhoresBay 亞洲錄播",
+      "type": 3,
+      "api": "hpp:zhenguojian.camwhoresbayrecording",
+      "searchable": 1
+    },
+    {
       "key": "hpp_zhenguojian.cg51",
       "name": "51吃瓜",
       "type": 3,
@@ -636,6 +650,13 @@
       "name": "潮流AV",
       "type": 3,
       "api": "hpp:zhenguojian.chaoliu",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.drama91",
+      "name": "91短劇",
+      "type": 3,
+      "api": "hpp:zhenguojian.drama91",
       "searchable": 1
     },
     {
@@ -779,6 +800,13 @@
       "searchable": 1
     },
     {
+      "key": "hpp_zhenguojian.koreanbjrecording",
+      "name": "KoreanBJ 錄播",
+      "type": 3,
+      "api": "hpp:zhenguojian.koreanbjrecording",
+      "searchable": 1
+    },
+    {
       "key": "hpp_zhenguojian.maoguo",
       "name": "貓果",
       "type": 3,
@@ -807,6 +835,20 @@
       "searchable": 1
     },
     {
+      "key": "hpp_zhenguojian.popkontvrecording",
+      "name": "PopkonTV 錄播",
+      "type": 3,
+      "api": "hpp:zhenguojian.popkontvrecording",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.popkontvshortvideo",
+      "name": "PopkonTV 短视频",
+      "type": 3,
+      "api": "hpp:zhenguojian.popkontvshortvideo",
+      "searchable": 1
+    },
+    {
       "key": "hpp_zhenguojian.redgifs",
       "name": "RedGifs",
       "type": 3,
@@ -828,10 +870,38 @@
       "searchable": 1
     },
     {
+      "key": "hpp_zhenguojian.sinparty",
+      "name": "SinParty",
+      "type": 3,
+      "api": "hpp:zhenguojian.sinparty",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.sooplive",
+      "name": "SOOP",
+      "type": 3,
+      "api": "hpp:zhenguojian.sooplive",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.sooprecording",
+      "name": "SOOP 錄播",
+      "type": 3,
+      "api": "hpp:zhenguojian.sooprecording",
+      "searchable": 1
+    },
+    {
       "key": "hpp_zhenguojian.soopshortvideo",
       "name": "SOOP 短视频",
       "type": 3,
       "api": "hpp:zhenguojian.soopshortvideo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.stripchatasia",
+      "name": "Stripchat 亞洲直播",
+      "type": 3,
+      "api": "hpp:zhenguojian.stripchatasia",
       "searchable": 1
     },
     {
@@ -881,6 +951,13 @@
       "name": "星果",
       "type": 3,
       "api": "hpp:zhenguojian.xingguo",
+      "searchable": 1
+    },
+    {
+      "key": "hpp_zhenguojian.xlovecam",
+      "name": "XloveCam",
+      "type": 3,
+      "api": "hpp:zhenguojian.xlovecam",
       "searchable": 1
     },
     {

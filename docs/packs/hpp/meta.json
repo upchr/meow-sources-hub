@@ -35,8 +35,8 @@
     {
       "name": "davncl-star",
       "manifest": "https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/manifest.json",
-      "candidate": 54,
-      "skipped": 9
+      "candidate": 65,
+      "skipped": 10
     },
     {
       "name": "brady2037",
@@ -51,8 +51,8 @@
       "skipped": 1
     }
   ],
-  "candidate_total": 202,
-  "selected_total": 131,
+  "candidate_total": 213,
+  "selected_total": 142,
   "duplicate_id_dropped": 54,
   "duplicate_name_dropped": 17,
   "skipped": [
@@ -115,6 +115,11 @@
       "upstream": "davncl-star",
       "id": "zhenguojian.porn91",
       "reason": "宿主不支持: network.mode=browser"
+    },
+    {
+      "upstream": "davncl-star",
+      "id": "zhenguojian.rouvideodrama",
+      "reason": "宿主不支持: requires:transform.segment"
     },
     {
       "upstream": "Beihaisir",

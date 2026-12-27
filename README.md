@@ -8,16 +8,16 @@
 | 指标 | 数量 |
 |---|---|
 | 源仓（多仓索引） | 9 |
-| 点播站（各子仓合计） | 559 |
-| 实测可用（直连+引擎） | 220/324（lunatv 55/69 · park 51/85 · hpp 81/131 · fndepot 33/39） · 2026-12-27 |
-| 直播频道 | 136 |
+| 点播站（各子仓合计） | 570 |
+| 实测可用（直连+引擎） | 226/335（lunatv 56/69 · park 50/85 · hpp 87/142 · fndepot 33/39） · 2026-12-27 |
+| 直播频道 | 135 |
 | 网页直播频道 | 496 |
 
 子仓明细：
 - `肥猫单仓`：外部源
 - `肥猫多仓`：外部源
+- `hpp`：142 条（上游：[Minireel/HGhub](https://github.com/Minireel/HGhub)）
 - `scripts`：136 条
-- `hpp`：131 条（上游：[Minireel/HGhub](https://github.com/Minireel/HGhub)）
 - `aiwex`：97 条
 - `park`：85 条（上游：[twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park)）
 - `lunatv`：69 条（上游：[hafrey1/LunaTV-config](https://github.com/hafrey1/LunaTV-config)）

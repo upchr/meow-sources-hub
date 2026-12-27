@@ -9,12 +9,12 @@
       "url": "https://6296.kstore.vip/%E5%A4%9A%E4%BB%93"
     },
     {
-      "name": "脚本源",
-      "url": "https://upchr.github.io/meow-sources-hub/packs/scripts/config.all.json"
-    },
-    {
       "name": "HPP源",
       "url": "packs/hpp/config.all.json"
+    },
+    {
+      "name": "脚本源",
+      "url": "https://upchr.github.io/meow-sources-hub/packs/scripts/config.all.json"
     },
     {
       "name": "aiwex",
