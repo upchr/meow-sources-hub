@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-28T07:52:39Z",
+  "updated": "2026-12-28T08:03:33Z",
   "mode": "fresh",
-  "channel_count": 341,
-  "line_count": 494,
+  "channel_count": 635,
+  "line_count": 2348,
   "epg_url": "http://epg.51zmt.top:8000/e.xml",
   "sources": [
     {
@@ -22,7 +22,7 @@
       "upstream_updated_at": "2026-12-28T04:09:25Z",
       "updated_source": "github_commit",
       "commits_7d": 28,
-      "age_hours": 3.7,
+      "age_hours": 3.9,
       "epg": "http://epg.51zmt.top:8000/e.xml",
       "content_hash": "a79165b64cbd5ad643b1792429a37038a24102b6108cecb15d7e6c8217d245df",
       "last_changed_at": "2026-12-28T07:04:02Z",
@@ -46,25 +46,54 @@
       "upstream_updated_at": "2026-12-26T20:48:30Z",
       "updated_source": "m3u_date",
       "commits_7d": 5,
-      "age_hours": 35.1,
+      "age_hours": 35.3,
       "epg": "",
       "content_hash": "ad9216711311029c59e3c4340b1d731f0008dbac3101b45a4840933ce18bdd1f",
       "last_changed_at": "2026-12-28T07:04:02Z",
       "status": "delayed",
       "accepted": true
+    },
+    {
+      "id": "kimwang-lite",
+      "name": "kimwang_lite",
+      "url": "https://raw.githubusercontent.com/kimwang1978/collect-txt/main/bbxx365_lite.m3u",
+      "homepage": "https://github.com/kimwang1978/collect-txt",
+      "license": "unknown",
+      "role": "supplement",
+      "priority": 30,
+      "fetch_status": 200,
+      "used_url": "https://raw.githubusercontent.com/kimwang1978/collect-txt/main/bbxx365_lite.m3u",
+      "bytes": 1144816,
+      "entries": 7471,
+      "valid_urls": 7452,
+      "valid_url_ratio": 0.997,
+      "status": "probe_only",
+      "accepted": true,
+      "note": "仅按 GitHub Actions 探活筛选",
+      "epg": "https://live.fanmingming.cn/e.xml",
+      "content_hash": "24bef16fee8b2ce461b9d02b1bcab0f6886cae886711b6b3fed9d6d5990ec594"
     }
   ],
   "merge": {
-    "ignored_channels": 2,
+    "ignored_channels": 206,
     "ignored_urls": 0,
-    "dropped_conflicts": 0,
-    "duplicate_lines": 3,
+    "dropped_conflicts": 66,
+    "duplicate_lines": 420,
     "per_source_channels": {
-      "vbskycn": 302,
-      "best-fan": 56
+      "vbskycn": 229,
+      "best-fan": 53,
+      "kimwang-lite": 457
     },
-    "upstream_channel_count": 341,
-    "line_count": 494,
+    "probe": {
+      "enabled": true,
+      "candidates": 7439,
+      "ok": 2348,
+      "failed": 5091,
+      "timeout_seconds": 8.0,
+      "workers": 64
+    },
+    "upstream_channel_count": 635,
+    "line_count": 2348,
     "epg_url": "http://epg.51zmt.top:8000/e.xml"
   }
 }
