@@ -1,0 +1,404 @@
+{
+  "epg_url": "http://epg.51zmt.top:8000/e.xml",
+  "max_lines_per_channel": 4,
+  "min_output_channels": 20,
+  "min_valid_url_ratio": 0.8,
+  "max_bytes": 1048576,
+  "max_entries": 2000,
+  "fresh_hours": 24,
+  "max_age_hours": 48,
+  "grace_hours": 72,
+  "unchanged_reject_days": 7,
+  "min_commits_7d": 3,
+  "upstreams": [
+    {
+      "id": "vbskycn",
+      "name": "vbskycn/iptv",
+      "url": "https://gh-proxy.com/raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv4.m3u",
+      "fallback_urls": [
+        "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u"
+      ],
+      "homepage": "https://github.com/vbskycn/iptv",
+      "license": "GPL-3.0",
+      "role": "supplement",
+      "priority": 10,
+      "enabled": true,
+      "freshness": {
+        "kind": "github_commit",
+        "repo": "vbskycn/iptv",
+        "path": "tv/iptv4.m3u"
+      },
+      "github_repo": "vbskycn/iptv",
+      "github_path": "tv/iptv4.m3u"
+    },
+    {
+      "id": "best-fan",
+      "name": "best-fan/iptv-sources",
+      "url": "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8",
+      "fallback_urls": [],
+      "homepage": "https://github.com/best-fan/iptv-sources",
+      "license": "unknown",
+      "role": "primary",
+      "priority": 20,
+      "enabled": true,
+      "freshness": {
+        "kind": "m3u_date",
+        "regex": "^#DATE:\\s*(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})",
+        "tz_offset_hours": 8
+      },
+      "github_repo": "best-fan/iptv-sources",
+      "github_path": "cn_all.m3u8"
+    }
+  ],
+  "channels": [
+    {
+      "id": "cctv1",
+      "name": "CCTV-1 综合",
+      "group": "央视频道",
+      "epg_id": "1"
+    },
+    {
+      "id": "cctv2",
+      "name": "CCTV-2 财经",
+      "group": "央视频道",
+      "epg_id": "2"
+    },
+    {
+      "id": "cctv3",
+      "name": "CCTV-3 综艺",
+      "group": "央视频道",
+      "epg_id": "3"
+    },
+    {
+      "id": "cctv4",
+      "name": "CCTV-4 中文国际",
+      "group": "央视频道",
+      "epg_id": "4"
+    },
+    {
+      "id": "cctv5",
+      "name": "CCTV-5 体育",
+      "group": "央视频道",
+      "epg_id": "5"
+    },
+    {
+      "id": "cctv5p",
+      "name": "CCTV-5+ 体育赛事",
+      "group": "央视频道",
+      "epg_id": "6"
+    },
+    {
+      "id": "cctv6",
+      "name": "CCTV-6 电影",
+      "group": "央视频道",
+      "epg_id": "7"
+    },
+    {
+      "id": "cctv7",
+      "name": "CCTV-7 国防军事",
+      "group": "央视频道",
+      "epg_id": "8"
+    },
+    {
+      "id": "cctv8",
+      "name": "CCTV-8 电视剧",
+      "group": "央视频道",
+      "epg_id": "9"
+    },
+    {
+      "id": "cctv9",
+      "name": "CCTV-9 纪录",
+      "group": "央视频道",
+      "epg_id": "10"
+    },
+    {
+      "id": "cctv10",
+      "name": "CCTV-10 科教",
+      "group": "央视频道",
+      "epg_id": "11"
+    },
+    {
+      "id": "cctv11",
+      "name": "CCTV-11 戏曲",
+      "group": "央视频道",
+      "epg_id": "12"
+    },
+    {
+      "id": "cctv12",
+      "name": "CCTV-12 社会与法",
+      "group": "央视频道",
+      "epg_id": "13"
+    },
+    {
+      "id": "cctv13",
+      "name": "CCTV-13 新闻",
+      "group": "央视频道",
+      "epg_id": "14"
+    },
+    {
+      "id": "cctv14",
+      "name": "CCTV-14 少儿",
+      "group": "央视频道",
+      "epg_id": "15"
+    },
+    {
+      "id": "cctv15",
+      "name": "CCTV-15 音乐",
+      "group": "央视频道",
+      "epg_id": "16"
+    },
+    {
+      "id": "cctv16",
+      "name": "CCTV-16 奥林匹克",
+      "group": "央视频道",
+      "epg_id": "1864"
+    },
+    {
+      "id": "cctv17",
+      "name": "CCTV-17 农业农村",
+      "group": "央视频道",
+      "epg_id": "17"
+    },
+    {
+      "id": "cgtn",
+      "name": "CGTN",
+      "group": "央视频道"
+    },
+    {
+      "id": "cgtn_fr",
+      "name": "CGTN 法语",
+      "group": "央视频道"
+    },
+    {
+      "id": "cgtn_es",
+      "name": "CGTN 西语",
+      "group": "央视频道"
+    },
+    {
+      "id": "cgtn_ar",
+      "name": "CGTN 阿语",
+      "group": "央视频道"
+    },
+    {
+      "id": "cgtn_doc",
+      "name": "CGTN 纪录",
+      "group": "央视频道"
+    },
+    {
+      "id": "sat_北京卫视",
+      "name": "北京卫视",
+      "group": "卫视频道",
+      "epg_id": "30"
+    },
+    {
+      "id": "sat_湖南卫视",
+      "name": "湖南卫视",
+      "group": "卫视频道",
+      "epg_id": "27"
+    },
+    {
+      "id": "sat_东方卫视",
+      "name": "东方卫视",
+      "group": "卫视频道",
+      "epg_id": "31"
+    },
+    {
+      "id": "sat_四川卫视",
+      "name": "四川卫视",
+      "group": "卫视频道",
+      "epg_id": "56"
+    },
+    {
+      "id": "sat_天津卫视",
+      "name": "天津卫视",
+      "group": "卫视频道",
+      "epg_id": "39"
+    },
+    {
+      "id": "sat_安徽卫视",
+      "name": "安徽卫视",
+      "group": "卫视频道",
+      "epg_id": "32"
+    },
+    {
+      "id": "sat_山东卫视",
+      "name": "山东卫视",
+      "group": "卫视频道",
+      "epg_id": "38"
+    },
+    {
+      "id": "sat_广东卫视",
+      "name": "广东卫视",
+      "group": "卫视频道",
+      "epg_id": "33"
+    },
+    {
+      "id": "sat_广西卫视",
+      "name": "广西卫视",
+      "group": "卫视频道",
+      "epg_id": "43"
+    },
+    {
+      "id": "sat_江苏卫视",
+      "name": "江苏卫视",
+      "group": "卫视频道",
+      "epg_id": "29"
+    },
+    {
+      "id": "sat_江西卫视",
+      "name": "江西卫视",
+      "group": "卫视频道",
+      "epg_id": "50"
+    },
+    {
+      "id": "sat_河北卫视",
+      "name": "河北卫视",
+      "group": "卫视频道",
+      "epg_id": "45"
+    },
+    {
+      "id": "sat_河南卫视",
+      "name": "河南卫视",
+      "group": "卫视频道",
+      "epg_id": "47"
+    },
+    {
+      "id": "sat_浙江卫视",
+      "name": "浙江卫视",
+      "group": "卫视频道",
+      "epg_id": "28"
+    },
+    {
+      "id": "sat_海南卫视",
+      "name": "海南卫视",
+      "group": "卫视频道"
+    },
+    {
+      "id": "sat_深圳卫视",
+      "name": "深圳卫视",
+      "group": "卫视频道",
+      "epg_id": "34"
+    },
+    {
+      "id": "sat_湖北卫视",
+      "name": "湖北卫视",
+      "group": "卫视频道",
+      "epg_id": "48"
+    },
+    {
+      "id": "sat_山西卫视",
+      "name": "山西卫视",
+      "group": "卫视频道",
+      "epg_id": "54"
+    },
+    {
+      "id": "sat_东南卫视",
+      "name": "东南卫视",
+      "group": "卫视频道",
+      "epg_id": "41"
+    },
+    {
+      "id": "sat_贵州卫视",
+      "name": "贵州卫视",
+      "group": "卫视频道",
+      "epg_id": "44"
+    },
+    {
+      "id": "sat_辽宁卫视",
+      "name": "辽宁卫视",
+      "group": "卫视频道",
+      "epg_id": "36"
+    },
+    {
+      "id": "sat_重庆卫视",
+      "name": "重庆卫视",
+      "group": "卫视频道",
+      "epg_id": "40"
+    },
+    {
+      "id": "sat_黑龙江卫视",
+      "name": "黑龙江卫视",
+      "group": "卫视频道",
+      "epg_id": "46"
+    },
+    {
+      "id": "sat_内蒙古卫视",
+      "name": "内蒙古卫视",
+      "group": "卫视频道",
+      "epg_id": "52"
+    },
+    {
+      "id": "sat_宁夏卫视",
+      "name": "宁夏卫视",
+      "group": "卫视频道",
+      "epg_id": "53"
+    },
+    {
+      "id": "sat_陕西卫视",
+      "name": "陕西卫视",
+      "group": "卫视频道",
+      "epg_id": "55"
+    },
+    {
+      "id": "sat_甘肃卫视",
+      "name": "甘肃卫视",
+      "group": "卫视频道",
+      "epg_id": "42"
+    },
+    {
+      "id": "sat_吉林卫视",
+      "name": "吉林卫视",
+      "group": "卫视频道",
+      "epg_id": "51"
+    },
+    {
+      "id": "sat_云南卫视",
+      "name": "云南卫视",
+      "group": "卫视频道",
+      "epg_id": "58"
+    },
+    {
+      "id": "sat_三沙卫视",
+      "name": "三沙卫视",
+      "group": "卫视频道",
+      "epg_id": "72"
+    },
+    {
+      "id": "sat_青海卫视",
+      "name": "青海卫视",
+      "group": "卫视频道",
+      "epg_id": "59"
+    },
+    {
+      "id": "sat_新疆卫视",
+      "name": "新疆卫视",
+      "group": "卫视频道",
+      "epg_id": "57"
+    },
+    {
+      "id": "sat_西藏卫视",
+      "name": "西藏卫视",
+      "group": "卫视频道",
+      "epg_id": "71"
+    },
+    {
+      "id": "sat_兵团卫视",
+      "name": "兵团卫视",
+      "group": "卫视频道",
+      "epg_id": "61"
+    },
+    {
+      "id": "sat_延边卫视",
+      "name": "延边卫视",
+      "group": "卫视频道",
+      "epg_id": "63"
+    },
+    {
+      "id": "golden_eagle",
+      "name": "金鹰卡通",
+      "group": "少儿频道",
+      "aliases": [],
+      "epg_id": "69"
+    }
+  ]
+}

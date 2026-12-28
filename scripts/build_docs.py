@@ -6,7 +6,8 @@ docs/ 是 Pages 根，同时也是 raw 的 `main/docs/`，所有产物同域自�
   vod-raw        点播·绝对路径版，指向 raw 域（raw 直链专用）
   vod-relative   点播·相对路径版（新版本应用支持，旧版不解析）
   config.all.json 与 vod 相同（兼容别名）
-  live / live.m3u 直播（占位）
+  live / live.m3u 直播（Park 引擎生成）
+  iptv/live / iptv/live.m3u 公共 IPTV 直播（vbskycn + best-fan 每日合并）
   live-web / live-web.m3u 网页直播（HTML 页面源，webview://）
   index.html     说明页（由 stats.py 生成）
   packs/         子仓产物（scripts/aiwex/park/hpp/lunatv/fndepot/18no/fatcat），与入口同域

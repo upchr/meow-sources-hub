@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - '.github/workflows/sync.yml'
+      - 'scripts/sync_live_iptv.py'
+      - 'scripts/live_upstreams.json'
   schedule:
     # UTC 01:47 / 13:47（北京 09:47 / 21:47）。
     # 不用 UTC 0 点：那是全球 cron 洪峰，schedule 事件会被延迟甚至丢弃；
@@ -48,6 +50,14 @@ jobs:
       - name: 同步网页直播源（→ docs/live-web.m3u）
         run: python3 scripts/sync_live_web.py
         continue-on-error: true
+
+      # 公共 IPTV 独立于 Park 的短时效直播流：按新鲜度/活跃度准入，
+      # 合并去重到 docs/iptv/live.m3u（短路径 /iptv/live），失败保留旧产物。
+      - name: 同步公共 IPTV 直播源（→ docs/iptv/live.m3u）
+        run: python3 scripts/sync_live_iptv.py
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 生成发布目录 docs/（GitHub Pages 根）
         run: python3 scripts/build_docs.py
