@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-28T07:08:12Z",
+  "updated": "2026-12-28T07:51:41Z",
   "mode": "fresh",
-  "channel_count": 59,
-  "line_count": 210,
+  "channel_count": 341,
+  "line_count": 494,
   "epg_url": "http://epg.51zmt.top:8000/e.xml",
   "sources": [
     {
@@ -11,7 +11,7 @@
       "url": "https://gh-proxy.com/raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv4.m3u",
       "homepage": "https://github.com/vbskycn/iptv",
       "license": "GPL-3.0",
-      "role": "supplement",
+      "role": "primary",
       "priority": 10,
       "fetch_status": 200,
       "used_url": "https://gh-proxy.com/raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv4.m3u",
@@ -22,7 +22,7 @@
       "upstream_updated_at": "2026-12-28T04:09:25Z",
       "updated_source": "github_commit",
       "commits_7d": 28,
-      "age_hours": 3.0,
+      "age_hours": 3.7,
       "epg": "http://epg.51zmt.top:8000/e.xml",
       "content_hash": "a79165b64cbd5ad643b1792429a37038a24102b6108cecb15d7e6c8217d245df",
       "last_changed_at": "2026-12-28T07:04:02Z",
@@ -35,7 +35,7 @@
       "url": "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8",
       "homepage": "https://github.com/best-fan/iptv-sources",
       "license": "unknown",
-      "role": "primary",
+      "role": "supplement",
       "priority": 20,
       "fetch_status": 200,
       "used_url": "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8",
@@ -46,7 +46,7 @@
       "upstream_updated_at": "2026-12-26T20:48:30Z",
       "updated_source": "m3u_date",
       "commits_7d": 5,
-      "age_hours": 34.3,
+      "age_hours": 35.1,
       "epg": "",
       "content_hash": "ad9216711311029c59e3c4340b1d731f0008dbac3101b45a4840933ce18bdd1f",
       "last_changed_at": "2026-12-28T07:04:02Z",
@@ -55,16 +55,16 @@
     }
   ],
   "merge": {
-    "ignored_channels": 286,
+    "ignored_channels": 2,
     "ignored_urls": 0,
     "dropped_conflicts": 0,
     "duplicate_lines": 3,
     "per_source_channels": {
-      "vbskycn": 22,
-      "best-fan": 54
+      "vbskycn": 302,
+      "best-fan": 56
     },
-    "upstream_channel_count": 59,
-    "line_count": 210,
+    "upstream_channel_count": 341,
+    "line_count": 494,
     "epg_url": "http://epg.51zmt.top:8000/e.xml"
   }
 }

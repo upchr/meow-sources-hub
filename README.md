@@ -29,7 +29,7 @@
 | fndepot | 公开源包（由上游整理） |
 | 18no | 公开源包（由上游整理） |
 | 直播 / 网页直播清单 | 公开上游整理（Park 引擎直播源、`Newbox_webview` 网页条目等） |
-| 公共 IPTV 直播 | [vbskycn/iptv](https://github.com/vbskycn/iptv)（GPL-3.0，补充源）、[best-fan/iptv-sources](https://github.com/best-fan/iptv-sources)（许可证未声明，主源）；由 CI 每日合并去重 |
+| 公共 IPTV 直播 | [vbskycn/iptv](https://github.com/vbskycn/iptv)（GPL-3.0，主源：地方台/影视回放/卫视等）、[best-fan/iptv-sources](https://github.com/best-fan/iptv-sources)（许可证未声明，补充源：央视频道与卫视多线路）；由 CI 每日合并去重 |
 
 各上游可能随时变更或停止维护，本仓库仅跟随同步，不对其内容与可用性负责。
 
@@ -44,7 +44,7 @@
 | 点播站（各子仓合计） | 570 |
 | 实测可用（直连+引擎） | 231/335（lunatv 56/69 · park 51/85 · hpp 91/142 · fndepot 33/39） · 2026-12-28 |
 | 直播频道 | 136 |
-| 公共 IPTV 直播频道 | 59 |
+| 公共 IPTV 直播频道 | 341 |
 | 网页直播频道 | 496 |
 
 子仓明细：
@@ -74,7 +74,7 @@
 
 `/vod` / `/live` / `/iptv/live` / `/live-web` 是短路径；导入后是多仓结构，读取时列出全部仓，挑一个导入，同一时刻只有一个仓生效。CDN 缓存约 5~10 分钟，加 `?t=时间戳` 可取最新。
 
-`/iptv/live` 是公共 IPTV 直播源（央视、卫视等，独立于 Park 的短时效直播流），由 CI 每日从 `vbskycn/iptv` 和 `best-fan/iptv-sources` 拉取并按频道合并去重；上游过期超过 72 小时、连续 7 天内容无变化或解析异常时不会拿来刷新列表，而是保留上次可用产物并在同目录 `live-status.json` 标记 `degraded`。可与 `/live`、`/live-web` 在「直播 → 源管理」同时添加、按需启用。
+`/iptv/live` 是公共 IPTV 直播源（央视、卫视、地方台、影视/春晚回放等，独立于 Park 的短时效直播流），由 CI 每日从 `vbskycn/iptv` 和 `best-fan/iptv-sources` 拉取并按频道合并去重；上游过期超过 72 小时、连续 7 天内容无变化或解析异常时不会拿来刷新列表，而是保留上次可用产物并在同目录 `live-status.json` 标记 `degraded`。可与 `/live`、`/live-web` 在「直播 → 源管理」同时添加、按需启用。
 
 `/live-web` 是 HTML 网页直播源（`webview://` 页面地址，上游整理自 Newbox_webview.txt 的网页条目并补充官方网页入口），需猫窝端内网页播放出口；可与 `/live` 在「直播 → 源管理」同时添加、按需启用。网页频道能否播放取决于页面自身的登录/VIP/地区限制和 WebView 兼容性。
 

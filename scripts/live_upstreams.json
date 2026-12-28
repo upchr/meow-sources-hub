@@ -20,7 +20,7 @@
       ],
       "homepage": "https://github.com/vbskycn/iptv",
       "license": "GPL-3.0",
-      "role": "supplement",
+      "role": "primary",
       "priority": 10,
       "enabled": true,
       "freshness": {
@@ -38,7 +38,7 @@
       "fallback_urls": [],
       "homepage": "https://github.com/best-fan/iptv-sources",
       "license": "unknown",
-      "role": "primary",
+      "role": "supplement",
       "priority": 20,
       "enabled": true,
       "freshness": {
@@ -400,5 +400,37 @@
       "aliases": [],
       "epg_id": "69"
     }
+  ],
+  "include_unknown_channels": true,
+  "ignore_groups": [
+    "更新时间"
+  ],
+  "ignore_names": [
+    "支持作者",
+    "关于本源",
+    "更新时间"
+  ],
+  "group_aliases": {
+    "卫视台": "卫视频道",
+    "卡通频道": "儿童频道",
+    "地方台": "地方频道",
+    "电视剧频道": "电影频道",
+    "影视回放": "电影频道"
+  },
+  "group_order": [
+    "央视频道",
+    "卫视频道",
+    "地方频道",
+    "电影频道",
+    "纪录频道",
+    "春晚频道",
+    "儿童频道",
+    "少儿频道",
+    "体育频道",
+    "港澳台",
+    "音乐频道",
+    "解说频道",
+    "数字频道",
+    "其他"
   ]
 }

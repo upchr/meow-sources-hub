@@ -224,8 +224,19 @@ CGTN_ALIASES = {
 }
 
 
+INVALID_NAME_RE = re.compile(r"^\d{4}[-/]\d{1,2}[-/]\d{1,2}(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?$")
+
+
+def normalize_group(raw: str, aliases: dict) -> str:
+    g = re.sub(r"[^\u4e00-\u9fffA-Za-z0-9]+", "", str(raw or "")).strip()
+    if not g:
+        return ""
+    return aliases.get(g, g)
+
+
 class ChannelMatcher:
-    def __init__(self, channels: list[dict]):
+    def __init__(self, cfg: dict):
+        channels = cfg.get("channels") or []
         self.by_id = {c["id"]: c for c in channels}
         self.zh: dict[str, str] = {}
         for c in channels:
@@ -235,6 +246,11 @@ class ChannelMatcher:
             keys = [c["name"]] + list(c.get("aliases") or [])
             for k in keys:
                 self.zh[compact(clean_name(k))] = cid
+        self.include_unknown = bool(cfg.get("include_unknown_channels", False))
+        self.ignore_groups = {str(x).strip() for x in (cfg.get("ignore_groups") or []) if str(x).strip()}
+        self.ignore_names = {str(x).strip() for x in (cfg.get("ignore_names") or []) if str(x).strip()}
+        self.group_aliases = dict(cfg.get("group_aliases") or {})
+        self._extra_seen: dict[str, dict] = {}
 
     def match(self, raw_name: str) -> str | None:
         cleaned = clean_name(raw_name)
@@ -263,6 +279,40 @@ class ChannelMatcher:
         if cid:
             return cid
         return None
+
+    def resolve(self, raw_name: str, raw_group: str = "") -> dict | None:
+        """已知频道走固定白名单；未知频道在 include_unknown_channels 时按清洗后名称动态归组。"""
+        cid = self.match(raw_name)
+        if cid:
+            return self.by_id[cid]
+        if not self.include_unknown:
+            return None
+        g_raw = str(raw_group or "").strip()
+        if g_raw in self.ignore_groups:
+            return None
+        cleaned = clean_name(raw_name)
+        if not cleaned or cleaned in self.ignore_names or INVALID_NAME_RE.match(cleaned):
+            return None
+        g = normalize_group(g_raw, self.group_aliases)
+        if g in self.ignore_groups:
+            return None
+        if not g or g in ("未分组", "General", "News", "其它", "Update", "更新时间"):
+            if cleaned.endswith("卫视"):
+                g = "卫视频道"
+            elif cleaned.upper().startswith("CCTV"):
+                g = "央视频道"
+            elif "电影" in cleaned or "影视" in cleaned or "剧场" in cleaned:
+                g = "电影频道"
+            elif "少儿" in cleaned or "卡通" in cleaned:
+                g = "儿童频道"
+            else:
+                g = "其他"
+        key = "x_" + compact(cleaned)
+        meta = self._extra_seen.get(key)
+        if meta is None:
+            meta = {"id": key, "name": cleaned, "group": g, "extra": True}
+            self._extra_seen[key] = meta
+        return meta
 
 
 def content_hash(entries: list[dict]) -> str:
@@ -490,7 +540,7 @@ def process_upstream(up: dict, cfg: dict, prev_src: dict | None, now: dt.datetim
 
 def merge_sources(cfg: dict, accepted: list[tuple[dict, list[dict]]], matcher: ChannelMatcher, now: dt.datetime) -> tuple[str, int, int, dict]:
     """合并已采纳上游，返回 (m3u文本, 频道数, 线路数, 统计信息)。"""
-    # 频道键 -> {cid, lines: [line], logo}
+    # 频道键 -> {meta, lines: [line], logo, seq}
     channels: dict[str, dict] = {}
     url_to_cid: dict[str, str] = {}
     stats = {"ignored_channels": 0, "ignored_urls": 0, "dropped_conflicts": 0, "duplicate_lines": 0, "per_source_channels": {}}
@@ -504,17 +554,24 @@ def merge_sources(cfg: dict, accepted: list[tuple[dict, list[dict]]], matcher: C
             if not url.startswith(("http://", "https://")):
                 stats["ignored_urls"] += 1
                 continue
-            cid = matcher.match(e.get("name") or e.get("raw_name") or "")
-            if not cid:
+            meta = matcher.resolve(
+                e.get("name") or e.get("raw_name") or "",
+                e.get("group") or "",
+            )
+            if not meta:
                 stats["ignored_channels"] += 1
                 continue
+            cid = meta["id"]
             # 同 URL 出现在不同频道下：保留先到（更高优先级）的频道，记录冲突
             prev_cid = url_to_cid.get(url)
             if prev_cid and prev_cid != cid:
                 stats["dropped_conflicts"] += 1
                 continue
             url_to_cid[url] = cid
-            cm = channels.setdefault(cid, {"lines": [], "urls": {}, "logo": ""})
+            cm = channels.get(cid)
+            if cm is None:
+                cm = {"meta": meta, "lines": [], "urls": {}, "logo": "", "seq": len(channels)}
+                channels[cid] = cm
             if not cm["logo"] and e.get("logo"):
                 cm["logo"] = e["logo"]
             if url in cm["urls"]:
@@ -535,12 +592,41 @@ def merge_sources(cfg: dict, accepted: list[tuple[dict, list[dict]]], matcher: C
     out_lines = []
     channel_count = 0
     line_count = 0
-    channel_cfgs = cfg.get("channels") or []
-    for ch_cfg in channel_cfgs:
-        cid = ch_cfg["id"]
-        cm = channels.get(cid)
-        if not cm or not cm["lines"]:
-            continue
+    known_cfgs = cfg.get("channels") or []
+    known_by_group: dict[str, list[dict]] = {}
+    known_ids = set()
+    for ch in known_cfgs:
+        known_by_group.setdefault(ch.get("group", "其他"), []).append(ch)
+        known_ids.add(ch["id"])
+
+    group_order = list(cfg.get("group_order") or [])
+    for c in known_cfgs:
+        g = c.get("group", "其他")
+        if g not in group_order:
+            group_order.append(g)
+    for cm in channels.values():
+        g = cm["meta"].get("group", "其他")
+        if g not in group_order:
+            group_order.append(g)
+    if "其他" not in group_order:
+        group_order.append("其他")
+
+    # 输出顺序：固定分组顺序；每组先是已知核心频道（按配置顺序），再是动态频道（按首次出现顺序）
+    ordered_metas: list[tuple[dict, dict]] = []
+    for g in group_order:
+        for ch in known_by_group.get(g, []):
+            cm = channels.get(ch["id"])
+            if cm and cm["lines"]:
+                ordered_metas.append((ch, cm))
+        extras = [
+            (cid, cm) for cid, cm in channels.items()
+            if cid not in known_ids and cm["meta"].get("group", "其他") == g and cm["lines"]
+        ]
+        extras.sort(key=lambda item: item[1].get("seq", 0))
+        for _, cm in extras:
+            ordered_metas.append((cm["meta"], cm))
+
+    for ch_cfg, cm in ordered_metas:
         lines = cm["lines"][:max_lines]
         if not lines:
             continue
@@ -598,7 +684,7 @@ def main() -> int:
     now = now_utc()
     prev = load_prev_status()
     prev_map = prev_source_map(prev)
-    matcher = ChannelMatcher(cfg.get("channels") or [])
+    matcher = ChannelMatcher(cfg)
 
     source_states: list[dict] = []
     accepted: list[tuple[dict, list[dict]]] = []

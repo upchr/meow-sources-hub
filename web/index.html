@@ -80,7 +80,7 @@
 
   <div class="card">
     <h2>直播源</h2>
-    <p>三类可同时添加到「直播 → 源管理」：公共 IPTV（央视/卫视，每日自动合并去重）、网页直播源（HTML 页面地址，webview://）与 Park 直播源（按站分组）。</p>
+    <p>三类可同时添加到「直播 → 源管理」：公共 IPTV（央视、卫视、地方台、影视回放等，每日自动合并去重）、网页直播源（HTML 页面地址，webview://）与 Park 直播源（按站分组）。</p>
     <div class="entry">
       <span class="tag" style="background:#7c3aed">公共 IPTV</span>
       <span class="url" id="u-iptv">https://upchr.github.io/meow-sources-hub/iptv/live</span>
@@ -311,7 +311,7 @@
           html += groups[g].map(function (n) { return '<span class="chip">' + esc(n) + '</span>' }).join('')
           html += '</div></div>'
         })
-        var meta = '央视 / 卫视等公共 IPTV，来自 vbskycn + best-fan，每日自动合并去重'
+        var meta = '央视 / 卫视 / 地方台 / 影视回放等公共 IPTV，来自 vbskycn + best-fan，每日自动合并去重'
         if (st && st.sources && st.sources.length) {
           meta += ' · ' + st.sources.map(function (s) {
             return (s.name || s.id || '') + ':' + (s.status || '')
@@ -379,7 +379,7 @@
       renderLive()
     })
     document.getElementById('card-iptv').addEventListener('click', function () {
-      openModal('公共 IPTV 清单', '央视 / 卫视等公共频道，每日自动合并去重', '<div class="loading">加载中…</div>')
+      openModal('公共 IPTV 清单', '央视 / 卫视 / 地方台 / 影视回放等公共频道，每日自动合并去重', '<div class="loading">加载中…</div>')
       renderIptv()
     })
     document.getElementById('card-live-web').addEventListener('click', function () {
