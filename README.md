@@ -65,12 +65,12 @@
 |---|---|---|
 | 点播 · Pages | 推荐 | `https://upchr.github.io/meow-sources-hub/vod` |
 | 点播 · hub 直链 | Pages 不可达 | `https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/vod-raw` |
-| 直播 · Pages | 推荐 | `https://upchr.github.io/meow-sources-hub/live` |
-| 直播 · hub 直链 | Pages 不可达 | `https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live.m3u` |
 | 公共 IPTV 直播 · Pages | 推荐 | `https://upchr.github.io/meow-sources-hub/iptv/live` |
 | 公共 IPTV 直播 · hub 直链 | Pages 不可达 | `https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/iptv/live.m3u` |
 | 网页直播 · Pages | 推荐（HTML 网页源） | `https://upchr.github.io/meow-sources-hub/live-web` |
 | 网页直播 · hub 直链 | Pages 不可达 | `https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live-web.m3u` |
+| 直播 · Pages | 推荐 | `https://upchr.github.io/meow-sources-hub/live` |
+| 直播 · hub 直链 | Pages 不可达 | `https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live.m3u` |
 
 `/vod` / `/live` / `/iptv/live` / `/live-web` 是短路径；导入后是多仓结构，读取时列出全部仓，挑一个导入，同一时刻只有一个仓生效。CDN 缓存约 5~10 分钟，加 `?t=时间戳` 可取最新。
 

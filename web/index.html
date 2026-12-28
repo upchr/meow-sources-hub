@@ -56,9 +56,9 @@
   </header>
 
   <div class="stats">
-    <div class="stat clickable" id="card-live"><b id="s-live">0</b><span>直播频道</span></div>
     <div class="stat clickable" id="card-iptv"><b id="s-iptv">0</b><span>公共 IPTV</span></div>
     <div class="stat clickable" id="card-live-web"><b id="s-live-web">0</b><span>网页直播</span></div>
+    <div class="stat clickable" id="card-live"><b id="s-live">0</b><span>直播频道</span></div>
     <div class="stat clickable" id="card-vod"><b id="s-vod">153</b><span>点播站</span></div>
     <div class="stat clickable" id="card-repos"><b id="s-repos">3</b><span>源仓</span></div>
   </div>
@@ -80,18 +80,8 @@
 
   <div class="card">
     <h2>直播源</h2>
-    <p>三类可同时添加到「直播 → 源管理」：Park 直播源（按站分组）、公共 IPTV（央视/卫视，每日自动合并去重）与网页直播源（HTML 页面地址，webview://）。</p>
+    <p>三类可同时添加到「直播 → 源管理」：公共 IPTV（央视/卫视，每日自动合并去重）、网页直播源（HTML 页面地址，webview://）与 Park 直播源（按站分组）。</p>
     <div class="entry">
-      <span class="tag">直播</span>
-      <span class="url" id="u-live">https://upchr.github.io/meow-sources-hub/live</span>
-      <button class="copy" data-copy="u-live">复制</button>
-    </div>
-    <div class="entry" style="margin-top:8px">
-      <span class="tag" style="background:#6b7280">直链</span>
-      <span class="url" id="u-live-raw">https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live.m3u</span>
-      <button class="copy" data-copy="u-live-raw">复制</button>
-    </div>
-    <div class="entry" style="margin-top:8px">
       <span class="tag" style="background:#7c3aed">公共 IPTV</span>
       <span class="url" id="u-iptv">https://upchr.github.io/meow-sources-hub/iptv/live</span>
       <button class="copy" data-copy="u-iptv">复制</button>
@@ -110,6 +100,16 @@
       <span class="tag" style="background:#6b7280">直链</span>
       <span class="url" id="u-live-web-raw">https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live-web.m3u</span>
       <button class="copy" data-copy="u-live-web-raw">复制</button>
+    </div>
+    <div class="entry" style="margin-top:8px">
+      <span class="tag">直播</span>
+      <span class="url" id="u-live">https://upchr.github.io/meow-sources-hub/live</span>
+      <button class="copy" data-copy="u-live">复制</button>
+    </div>
+    <div class="entry" style="margin-top:8px">
+      <span class="tag" style="background:#6b7280">直链</span>
+      <span class="url" id="u-live-raw">https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live.m3u</span>
+      <button class="copy" data-copy="u-live-raw">复制</button>
     </div>
     <div class="note">公共 IPTV 来自 vbskycn 与 best-fan，每日自动合并去重，上游过期 72 小时或异常时不会刷新列表；网页直播依赖猫窝端内网页播放器，能否播放取决于页面自身的登录/VIP/地区限制和 WebView 兼容性。三类源可同时添加、按需启用。</div>
   </div>
