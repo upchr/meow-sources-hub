@@ -130,7 +130,7 @@ export const meta = {
   name: 'SOOP 短视频',
   version: '0.6.22',
   protocol: 1,
-  description: '韓國性感舞蹈、比基尼、內衣短影片，依原站標籤篩選。',
+  description: '韓國性感舞蹈、比基尼、內衣、性感女cam 短影片，依原站標籤篩選。',
   author: 'CoderL98/hghub-plugins (adapted)',
   kind: 'source',
   linkDomains: ['vod.sooplive.co.kr', 'sooplive.co.kr', 'sooplive.com', 'api.m.sooplive.co.kr'],
@@ -141,11 +141,12 @@ export const meta = {
 const VOD = 'https://vod.sooplive.co.kr/player/';
 const UA = 'Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Mobile Safari/537.36';
 const FILE_TYPE = 'CATCH';
-const VOD_CATEGORY = '00130000';
+const SCAN_PAGES = 5;
 const FEEDS = [
-  { key: 'sexyDance', label: '性感舞蹈', query: '섹시댄스' },
-  { key: 'bikini', label: '比基尼', query: '비키니' },
-  { key: 'lingerie', label: '內衣', query: '란제리' },
+  { key: 'sexyDance', label: '性感舞蹈', query: '섹시댄스', hashSearch: true },
+  { key: 'bikini', label: '比基尼', query: '비키니', hashSearch: true },
+  { key: 'lingerie', label: '內衣', query: '란제리', hashSearch: false },
+  { key: 'sexyCam', label: '性感女cam', query: '섹시여캠', hashSearch: true },
 ];
 const FOCUS_TAG = /^(?:섹시댄스|섹시여캠|섹시남캠|비키니|란제리)$/;
 const CAM_TAG = /^(?:여캠|남캠|신입여캠|신입남캠)$/;
@@ -168,12 +169,16 @@ export default function (hg) {
     return [];
   }
 
-  function matchesFocus(row) {
-    if (!row || row.file_type !== FILE_TYPE || String(row.vod_category) !== VOD_CATEGORY) return false;
+  function matchesFocus(row, query) {
+    if (!row || row.file_type !== FILE_TYPE) return false;
     const tags = textOf(row.hash_tags);
     const has = function (re) { return tags.some(function (t) { return re.test(t); }); };
     if (has(FOCUS_TAG)) return true;
-    return has(CAM_TAG) && has(/^섹시$/) && has(/^댄스$/);
+    if (has(CAM_TAG) && has(/^섹시$/) && has(/^댄스$/)) return true;
+    // 「란제리」等關鍵字在站方是標題搜尋（isHashSearch=0），命中列多半沒有對應標籤。
+    const title = String(row.title || '');
+    if (query) return title.includes(query);
+    return /(?:섹시댄스|비키니|란제리|섹시여캠)/.test(title);
   }
 
   function blocked(row) {
@@ -201,8 +206,8 @@ export default function (hg) {
     return undefined;
   }
 
-  function itemOf(row) {
-    if (!matchesFocus(row) || blocked(row)) return null;
+  function itemOf(row, query) {
+    if (!matchesFocus(row, query) || blocked(row)) return null;
     const id = String(row.title_no || '');
     const title = String(row.title || '').trim();
     if (!/^[1-9]\d{0,11}$/.test(id) || !title) return null;
@@ -247,9 +252,9 @@ export default function (hg) {
     return data;
   }
 
-  async function searchFeed(query, page, ctx) {
+  async function searchPage(query, page, hashSearch, ctx) {
     const url = 'https://sch.sooplive.co.kr/api.php' +
-      '?l=DF&m=vodSearch&w=webk&isMobile=0&szType=json&c=UTF-8&v=5.0&tab=vod&isHashSearch=0' +
+      '?l=DF&m=vodSearch&w=webk&isMobile=0&szType=json&c=UTF-8&v=5.0&tab=vod&isHashSearch=' + (hashSearch ? '1' : '0') +
       '&szKeyword=' + encodeURIComponent(query) +
       '&szFileType=' + encodeURIComponent(FILE_TYPE) +
       '&szTerm=1year&nPageNo=' + page + '&nListCnt=30&location=total_search&szOrder=view_cnt';
@@ -257,13 +262,28 @@ export default function (hg) {
     if (Number(data.RESULT) !== 1 || !Array.isArray(data.DATA)) {
       fail('UPSTREAM_CHANGED', '搜尋返回結構已變化');
     }
-    const items = [];
-    for (let i = 0; i < data.DATA.length; i++) {
-      const it = itemOf(data.DATA[i]);
-      if (it) items.push(it);
+    return data;
+  }
+
+  async function searchFeed(query, page, ctx, hashSearch) {
+    const useHash = hashSearch !== false;
+    const seen = new Set();
+    let current = page;
+    for (let scanned = 0; scanned < SCAN_PAGES; scanned++) {
+      const data = await searchPage(query, current, useHash, ctx);
+      const items = [];
+      for (let i = 0; i < data.DATA.length; i++) {
+        const it = itemOf(data.DATA[i], query);
+        if (!it || seen.has(it.id)) continue;
+        seen.add(it.id);
+        items.push(it);
+      }
+      if (items.length || data.HAS_MORE_LIST !== true) {
+        return { items: items, next: data.HAS_MORE_LIST === true ? String(current + 1) : null };
+      }
+      current += 1;
     }
-    const more = data.HAS_MORE_LIST === true && items.length > 0;
-    return { items: items, next: more ? String(page + 1) : null };
+    return { items: [], next: String(current) };
   }
 
   async function metadata(id, ctx) {
@@ -317,9 +337,9 @@ export default function (hg) {
         const sections = [];
         for (let i = 0; i < FEEDS.length; i++) {
           const feed = FEEDS[i];
-          const page = await searchFeed(feed.query, 1, ctx);
+          const page = await searchFeed(feed.query, 1, ctx, feed.hashSearch);
           if (page.items.length) {
-            sections.push({ id: feed.key, title: feed.label, layout: 'grid', imageAspect: 'portrait', items: page.items.slice(0, 12) });
+            sections.push({ id: feed.key, title: feed.label, layout: 'grid', imageAspect: 'portrait', more: page.next !== null, items: page.items.slice(0, 12) });
           }
         }
         return { items: sections, next: null };
@@ -327,7 +347,7 @@ export default function (hg) {
       async listSection(params, ctx) {
         const feed = findFeed(params && params.sectionId);
         if (!feed) fail('INVALID_ARGUMENT', '未知分區');
-        return searchFeed(feed.query, pageOf(params && params.cursor), ctx);
+        return searchFeed(feed.query, pageOf(params && params.cursor), ctx, feed.hashSearch);
       },
     },
 
@@ -337,7 +357,7 @@ export default function (hg) {
       },
       async list(params, ctx) {
         const feed = findFeed(params && params.categoryId) || FEEDS[0];
-        return searchFeed(feed.query, pageOf(params && params.cursor), ctx);
+        return searchFeed(feed.query, pageOf(params && params.cursor), ctx, feed.hashSearch);
       },
     },
 
@@ -345,19 +365,7 @@ export default function (hg) {
       async search(params, ctx) {
         const q = params && params.query ? String(params.query).trim() : '';
         if (!q) return { items: [], next: null };
-        const data = await requestJson(
-          'https://sch.sooplive.co.kr/api.php?l=DF&m=vodSearch&w=webk&isMobile=0&szType=json&c=UTF-8&v=5.0&tab=vod&isHashSearch=0' +
-          '&szKeyword=' + encodeURIComponent(q) + '&szFileType=' + encodeURIComponent(FILE_TYPE) +
-          '&szTerm=1year&nPageNo=' + pageOf(params && params.cursor) + '&nListCnt=30&location=total_search&szOrder=view_cnt',
-          {}, ctx, '搜尋',
-        );
-        if (Number(data.RESULT) !== 1 || !Array.isArray(data.DATA)) fail('UPSTREAM_CHANGED', '搜尋返回結構已變化');
-        const items = [];
-        for (let i = 0; i < data.DATA.length; i++) {
-          const it = itemOf(data.DATA[i]);
-          if (it) items.push(it);
-        }
-        return { items: items, next: data.HAS_MORE_LIST === true && items.length > 0 ? String(pageOf(params && params.cursor) + 1) : null };
+        return searchFeed(q, pageOf(params && params.cursor), ctx, false);
       },
     },
 

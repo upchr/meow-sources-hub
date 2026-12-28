@@ -124,14 +124,14 @@ function stableImageRef(url, headers) {
 
 
 export const meta = {
-  category: 'adult-av',
+  category: 'adult-live',
   mature: true,
   updateUrl: 'https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/soop.js',
   id: 'zhenguojian.sooplive',
   name: 'SOOP',
   version: '0.6.22',
   protocol: 1,
-  description: '韓國公開直播間。',
+  description: '韓國公開直播間，含性感直播、舞蹈、比基尼與女cam。',
   author: 'CoderL98/hghub-plugins (adapted)',
   kind: 'source',
   linkDomains: ['sooplive.co.kr', 'play.sooplive.co.kr', 'sch.sooplive.co.kr'],
@@ -142,14 +142,16 @@ export const meta = {
 const BASE = 'https://live.sooplive.co.kr';
 const PLAY = 'https://play.sooplive.co.kr/';
 const SEARCH = 'https://sch.sooplive.co.kr/api.php';
+const SCAN_PAGES = 5;
 const ASSIGN = 'https://livestream-manager.sooplive.com/broad_stream_assign.html';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const GROUPS = [
   { id: 'sexy', label: '性感直播' },
   { id: 'sexyDance', label: '性感舞蹈' },
   { id: 'bikini', label: '比基尼' },
+  { id: 'sexyCam', label: '性感女cam' },
 ];
-const QUERIES = { sexy: '섹시', sexyDance: '섹시댄스', bikini: '비키니' };
+const QUERIES = { sexy: '섹시', sexyDance: '섹시댄스', bikini: '비키니', sexyCam: '섹시여캠' };
 
 function fail(hg, code, message) { throw new hg.PluginError(code, message); }
 function cancelled(hg, ctx) { if (ctx && ctx.signal && ctx.signal.aborted) fail(hg, 'CANCELLED', '操作已取消'); }
@@ -252,27 +254,34 @@ async function listChannels(hg, params, ctx) {
   cancelled(hg, ctx);
   const groupId = params && params.groupId != null ? String(params.groupId) : 'sexy';
   if (!Object.prototype.hasOwnProperty.call(QUERIES, groupId)) fail(hg, 'INVALID_ARGUMENT', '未知直播分組');
-  const page = pageOf(hg, params && params.cursor);
-  const query = new URLSearchParams({
-    m: 'liveSearch', v: '2.0', szKeyword: QUERIES[groupId], szOrder: 'view_cnt', nPageNo: String(page), nListCnt: '20',
-  });
-  const data = await requestJson(hg, SEARCH + '?' + query.toString(), ctx, '直播列表');
-  if (String(data.RESULT) !== '1' || typeof data.HAS_MORE_LIST !== 'boolean') fail(hg, 'UPSTREAM_CHANGED', '直播列表資料格式已變化');
-  if (!Array.isArray(data.REAL_BROAD)) fail(hg, 'UPSTREAM_CHANGED', '直播列表資料格式已變化');
-  for (const row of data.REAL_BROAD) {
-    if (!row || typeof row !== 'object' || !row.user_id || !row.broad_no || !row.broad_title) {
+  const startPage = pageOf(hg, params && params.cursor);
+  let current = startPage;
+  for (let scanned = 0; scanned < SCAN_PAGES; scanned++) {
+    const query = new URLSearchParams({
+      m: 'liveSearch', v: '2.0', szKeyword: QUERIES[groupId], szOrder: 'view_cnt', nPageNo: String(current), nListCnt: '20',
+    });
+    const data = await requestJson(hg, SEARCH + '?' + query.toString(), ctx, '直播列表');
+    if (String(data.RESULT) !== '1' || typeof data.HAS_MORE_LIST !== 'boolean') fail(hg, 'UPSTREAM_CHANGED', '直播列表資料格式已變化');
+    if (!Array.isArray(data.REAL_BROAD)) fail(hg, 'UPSTREAM_CHANGED', '直播列表資料格式已變化');
+    for (const row of data.REAL_BROAD) {
+      if (!row || typeof row !== 'object' || !row.user_id || !row.broad_no || !row.broad_title) {
+        fail(hg, 'UPSTREAM_CHANGED', '直播列表資料格式已變化');
+      }
+    }
+    const items = [];
+    for (const row of data.REAL_BROAD) {
+      const item = itemOf(row, groupId);
+      if (item) items.push(item);
+    }
+    if (!items.length && data.REAL_BROAD.some(row => anonymous(row) && matchesFocus(row))) {
       fail(hg, 'UPSTREAM_CHANGED', '直播列表資料格式已變化');
     }
+    if (items.length || data.HAS_MORE_LIST !== true) {
+      return { items, next: data.HAS_MORE_LIST ? String(current + 1) : null };
+    }
+    current += 1;
   }
-  const items = [];
-  for (const row of data.REAL_BROAD) {
-    const item = itemOf(row, groupId);
-    if (item) items.push(item);
-  }
-  if (!items.length && data.REAL_BROAD.some(row => anonymous(row) && matchesFocus(row))) {
-    fail(hg, 'UPSTREAM_CHANGED', '直播列表資料格式已變化');
-  }
-  return { items, next: data.HAS_MORE_LIST ? String(page + 1) : null };
+  return { items: [], next: String(current) };
 }
 
 function checkChannel(hg, channel) {

@@ -131,7 +131,7 @@ export const meta = {
   name: 'SOOP 錄播',
   version: '0.6.22',
   protocol: 1,
-  description: 'SOOP（AfreecaTV）VOD 錄播，依性感舞蹈、比基尼、內衣等主題篩選，支援分段與 HLS 播放。',
+  description: 'SOOP（AfreecaTV）VOD 錄播，依性感舞蹈、比基尼、內衣、性感女cam 等主題篩選，支援分段與 HLS 播放。',
   author: 'CoderL98/hghub-plugins (adapted)',
   kind: 'source',
   linkDomains: ['sooplive.co.kr', 'sooplive.com'],
@@ -144,14 +144,15 @@ const VIEW_API = 'https://api.m.sooplive.co.kr/station/video/a/view';
 const VOD = 'https://vod.sooplive.co.kr/player/';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36';
 const FILE_TYPE = 'REVIEW';
-const VOD_CATEGORY = '00130000';
+const SCAN_PAGES = 5;
 const FOCUS_TAG = /^(?:섹시댄스|섹시여캠|섹시남캠|비키니|란제리)$/;
 const CAM_TAG = /^(?:여캠|남캠|신입여캠|신입남캠)$/;
 const ID_PATTERN = /^[1-9]\d{0,11}$/;
 const FEEDS = [
-  { key: 'sexyDance', label: '性感舞蹈', keyword: '섹시댄스' },
-  { key: 'bikini', label: '比基尼', keyword: '비키니' },
-  { key: 'lingerie', label: '內衣', keyword: '란제리' },
+  { key: 'sexyDance', label: '性感舞蹈', keyword: '섹시댄스', hashSearch: true },
+  { key: 'bikini', label: '比基尼', keyword: '비키니', hashSearch: true },
+  { key: 'lingerie', label: '內衣', keyword: '란제리', hashSearch: false },
+  { key: 'sexyCam', label: '性感女cam', keyword: '섹시여캠', hashSearch: true },
 ];
 
 function text(value) {
@@ -222,7 +223,6 @@ function parseTags(row) {
 
 function matchesFocus(row) {
   if (!row || row.file_type !== FILE_TYPE) return false;
-  if (String(row.vod_category) !== VOD_CATEGORY) return false;
   const tags = parseTags(row);
   if (tags.some(function (t) { return CAM_TAG.test(t); })) {
     if (tags.some(function (t) { return t === '섹시'; }) && tags.some(function (t) { return t === '댄스'; })) return true;
@@ -350,9 +350,9 @@ export default function (hg) {
     return data;
   }
 
-  async function searchVod(keyword, page, ctx) {
+  async function fetchSearchPage(keyword, page, hashSearch, ctx) {
     const url = SEARCH_API
-      + '?l=DF&m=vodSearch&w=webk&isMobile=0&szType=json&c=UTF-8&v=5.0&tab=vod&isHashSearch=0'
+      + '?l=DF&m=vodSearch&w=webk&isMobile=0&szType=json&c=UTF-8&v=5.0&tab=vod&isHashSearch=' + (hashSearch ? '1' : '0')
       + '&szKeyword=' + encodeURIComponent(keyword)
       + '&szFileType=' + encodeURIComponent(FILE_TYPE)
       + '&szTerm=1year'
@@ -370,19 +370,32 @@ export default function (hg) {
         fail('UPSTREAM_CHANGED', '錄播資料無效');
       }
     }
-    const items = [];
+    return data;
+  }
+
+  async function searchVod(keyword, page, ctx, hashSearch) {
+    const useHash = hashSearch !== false;
     const seen = new Set();
-    for (let i = 0; i < data.DATA.length; i++) {
-      const row = data.DATA[i];
-      if (!matchesFocus(row) || isBlocked(row)) continue;
-      if (!validId(row.title_no)) continue;
-      const id = text(row.title_no);
-      if (seen.has(id)) continue;
-      if (!text(row.title).trim()) continue;
-      seen.add(id);
-      items.push(toCard(row));
+    let current = page;
+    for (let scanned = 0; scanned < SCAN_PAGES; scanned++) {
+      const data = await fetchSearchPage(keyword, current, useHash, ctx);
+      const items = [];
+      for (let i = 0; i < data.DATA.length; i++) {
+        const row = data.DATA[i];
+        if (!matchesFocus(row) || isBlocked(row)) continue;
+        if (!validId(row.title_no)) continue;
+        const id = text(row.title_no);
+        if (seen.has(id)) continue;
+        if (!text(row.title).trim()) continue;
+        seen.add(id);
+        items.push(toCard(row));
+      }
+      if (items.length || data.HAS_MORE_LIST !== true) {
+        return { items: items, next: data.HAS_MORE_LIST === true ? String(current + 1) : null };
+      }
+      current += 1;
     }
-    return { items: items, next: data.HAS_MORE_LIST === true && items.length > 0 ? String(page + 1) : null };
+    return { items: [], next: String(current) };
   }
 
   async function fetchMetadata(id, ctx) {
@@ -465,7 +478,7 @@ export default function (hg) {
         const sections = [];
         for (let i = 0; i < FEEDS.length; i++) {
           const feed = FEEDS[i];
-          const page = await searchVod(feed.keyword, 1, ctx);
+          const page = await searchVod(feed.keyword, 1, ctx, feed.hashSearch);
           if (page.items.length) {
             sections.push({ id: feed.key, title: feed.label, layout: 'grid', imageAspect: 'portrait', items: page.items.slice(0, 12) });
           }
@@ -475,7 +488,7 @@ export default function (hg) {
       async listSection(params, ctx) {
         const feed = findFeed(params && params.sectionId);
         if (!feed) fail('INVALID_ARGUMENT', '未知分區');
-        return searchVod(feed.keyword, pageOf(params && params.cursor), ctx);
+        return searchVod(feed.keyword, pageOf(params && params.cursor), ctx, feed.hashSearch);
       },
     },
 
@@ -485,7 +498,7 @@ export default function (hg) {
       },
       async list(params, ctx) {
         const feed = findFeed(params && params.categoryId) || FEEDS[0];
-        return searchVod(feed.keyword, pageOf(params && params.cursor), ctx);
+        return searchVod(feed.keyword, pageOf(params && params.cursor), ctx, feed.hashSearch);
       },
     },
 
@@ -493,7 +506,7 @@ export default function (hg) {
       async search(params, ctx) {
         const keyword = text(params && params.query).trim().slice(0, 80);
         if (!keyword) return { items: [], next: null };
-        return searchVod(keyword, pageOf(params && params.cursor), ctx);
+        return searchVod(keyword, pageOf(params && params.cursor), ctx, false);
       },
     },
 

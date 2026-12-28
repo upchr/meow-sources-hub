@@ -124,7 +124,7 @@ function stableImageRef(url, headers) {
 
 
 export const meta = {
-  category: 'adult-av',
+  category: 'adult-live',
   mature: true,
   updateUrl: 'https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/cam4.js',
   id: 'zhenguojian.cam4',

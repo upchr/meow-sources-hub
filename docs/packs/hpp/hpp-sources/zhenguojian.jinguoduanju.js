@@ -124,7 +124,7 @@ function stableImageRef(url, headers) {
 
 
 export const meta = {
-  category: 'drama',
+  category: 'adult-short',
   mature: true,
   updateUrl: 'https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/jinguoduanju.js',
   id: 'zhenguojian.jinguoduanju',
