@@ -39,6 +39,8 @@
   .modal h3 { margin:0 0 4px; font-size:18px; }
   .modal .meta { color:var(--sub); font-size:13px; margin-bottom:14px; }
   .modal .close { position:absolute; top:14px; right:14px; border:1px solid var(--line); background:#fff; border-radius:7px; padding:4px 10px; cursor:pointer; font-size:13px; }
+  .iptv-search { width:100%; box-sizing:border-box; border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; margin-bottom:12px; outline:none; background:#fff; color:var(--ink); }
+  .iptv-search:focus { border-color:var(--blue); }
   .grp { margin-bottom:14px; }
   .grp h4 { margin:0 0 8px; font-size:14px; }
   .chips { display:flex; flex-wrap:wrap; gap:6px; }
@@ -305,12 +307,34 @@
           seen[k] = 1
           ;(groups[cur] = groups[cur] || []).push(name)
         })
-        var html = ''
-        Object.keys(groups).forEach(function (g) {
-          html += '<div class="grp"><h4>' + esc(g) + ' · ' + groups[g].length + ' 台</h4><div class="chips">'
-          html += groups[g].map(function (n) { return '<span class="chip">' + esc(n) + '</span>' }).join('')
-          html += '</div></div>'
-        })
+        var totalChannels = 0
+        Object.keys(groups).forEach(function (g) { totalChannels += groups[g].length })
+        function drawIptvList(q) {
+          var kw = (q || '').trim().toLowerCase()
+          var shown = 0, grpShown = 0, out = ''
+          Object.keys(groups).forEach(function (g) {
+            var hitGroup = kw && g.toLowerCase().indexOf(kw) !== -1
+            var names = groups[g].filter(function (n) {
+              return !kw || hitGroup || n.toLowerCase().indexOf(kw) !== -1
+            })
+            if (!names.length) return
+            grpShown += 1
+            shown += names.length
+            out += '<div class="grp"><h4>' + esc(g) + ' · ' + names.length + ' 台'
+            if (kw && !hitGroup && names.length !== groups[g].length) out += ' / 共 ' + groups[g].length + ' 台'
+            out += '</h4><div class="chips">'
+            out += names.map(function (n) { return '<span class="chip">' + esc(n) + '</span>' }).join('')
+            out += '</div></div>'
+          })
+          var list = document.getElementById('iptv-list')
+          if (!list) return
+          if (!out) {
+            list.innerHTML = '<div class="loading">没有匹配的频道或分组</div>'
+            return
+          }
+          if (kw) out = '<div class="loading" style="padding:0 0 8px">匹配 ' + shown + ' 台 / ' + grpShown + ' 个分组（共 ' + totalChannels + ' 台）</div>' + out
+          list.innerHTML = out
+        }
         var meta = '央视 / 卫视 / 地方台 / 影视回放等公共 IPTV，来自 vbskycn + best-fan + kimwang_lite，GitHub Actions 探活后合并去重'
         if (st && st.sources && st.sources.length) {
           meta += ' · ' + st.sources.map(function (s) {
@@ -333,7 +357,15 @@
           }
         }
         document.getElementById('m-meta').textContent = meta
-        document.getElementById('m-body').innerHTML = html || '<div class="loading">公共 IPTV 清单为空，等待下次同步</div>'
+        if (!totalChannels) {
+          document.getElementById('m-body').innerHTML = '<div class="loading">公共 IPTV 清单为空，等待下次同步</div>'
+          return
+        }
+        document.getElementById('m-body').innerHTML = '<input id="iptv-search" class="iptv-search" type="search" placeholder="搜索频道 / 分组…" autocomplete="off"><div id="iptv-list"></div>'
+        drawIptvList('')
+        document.getElementById('iptv-search').addEventListener('input', function (e) {
+          drawIptvList(e.target.value)
+        })
       }).catch(function () {
         document.getElementById('m-body').innerHTML = '<div class="loading">公共 IPTV 清单拉取失败</div>'
       })

@@ -453,5 +453,6 @@
     "workers": 128,
     "timeout_seconds": 8
   },
-  "max_lines_per_channel_after_probe": 0
+  "max_lines_per_channel_after_probe": 0,
+  "probe_min_ratio_of_prev": 0.4
 }

@@ -784,11 +784,48 @@ def merge_sources(cfg: dict, accepted: list[tuple[dict, list[dict]]], matcher: C
             "elapsed_seconds": probe_elapsed,
             "sort": "resolution_codec_latency",
         })
-        for sid in list(stats["per_source_channels"].keys()):
-            stats["per_source_channels"][sid] = len({
-                cid for cid, cm in channels.items()
-                if any((l.get("source_id") == sid) for l in cm["lines"])
-            })
+        per_source_channels = {}
+        per_source_lines = {}
+        quality = {
+            "res_1080p_plus": 0, "res_720p": 0, "res_576p": 0, "res_sd_other": 0, "res_unknown": 0,
+            "codec_h264": 0, "codec_hevc": 0, "codec_other": 0, "codec_unknown": 0,
+        }
+        for cid, cm in channels.items():
+            ch_sources = set()
+            for l in cm["lines"]:
+                sid = l.get("source_id")
+                if sid:
+                    ch_sources.add(sid)
+                    per_source_lines[sid] = per_source_lines.get(sid, 0) + 1
+                info = l.get("probe") or {}
+                try:
+                    h = int(info.get("height") or 0)
+                except Exception:
+                    h = 0
+                if h >= 1000:
+                    quality["res_1080p_plus"] += 1
+                elif h >= 700:
+                    quality["res_720p"] += 1
+                elif h >= 500:
+                    quality["res_576p"] += 1
+                elif h > 0:
+                    quality["res_sd_other"] += 1
+                else:
+                    quality["res_unknown"] += 1
+                codec = str(info.get("codec") or "").lower()
+                if codec in ("h264", "avc1"):
+                    quality["codec_h264"] += 1
+                elif codec in ("hevc", "h265"):
+                    quality["codec_hevc"] += 1
+                elif codec:
+                    quality["codec_other"] += 1
+                else:
+                    quality["codec_unknown"] += 1
+            for sid in ch_sources:
+                per_source_channels[sid] = per_source_channels.get(sid, 0) + 1
+        stats["per_source_channels"] = per_source_channels
+        stats["per_source_lines"] = per_source_lines
+        probe_stats["quality"] = quality
     stats["probe"] = probe_stats
 
     for g in group_order:
@@ -907,18 +944,39 @@ def main() -> int:
     probe_summary = stats.get("probe") or {}
     probe_finished = bool(probe_summary.get("enabled")) and "ok" in probe_summary
     enough_output = channel_count >= min_output or (probe_finished and channel_count > 0)
-    need_fallback = any(s.get("status") in fallback_statuses for s in source_states) or not enough_output
+    prev_channels = int(prev.get("channel_count") or 0)
+    if prev_channels <= 0 and OUT_M3U.exists():
+        prev_channels = m3u_channel_count(OUT_M3U.read_text(encoding="utf-8", errors="replace"))
+    min_ratio = float(cfg.get("probe_min_ratio_of_prev", 0.4))
+    probe_cliff = False
+    cliff_ratio = None
+    if probe_finished and prev_channels >= min_output and min_ratio > 0 and not prev.get("probe_cliff"):
+        cliff_ratio = channel_count / max(1, prev_channels)
+        if cliff_ratio < min_ratio:
+            probe_cliff = True
+            status_doc["probe_cliff"] = {
+                "previous_channels": prev_channels,
+                "new_channels": channel_count,
+                "ratio": round(cliff_ratio, 4),
+                "min_ratio": min_ratio,
+            }
+    need_fallback = any(s.get("status") in fallback_statuses for s in source_states) or not enough_output or probe_cliff
     if need_fallback:
         if OUT_M3U.exists():
             old = OUT_M3U.read_text(encoding="utf-8", errors="replace")
             status_doc["mode"] = "degraded"
             status_doc["fallback_kept"] = True
+            if probe_cliff:
+                status_doc["fallback_reason"] = "probe_cliff"
             status_doc["channel_count"] = m3u_channel_count(old)
             status_doc["line_count"] = sum(
                 1 for ln in old.splitlines() if ln.strip().startswith(("http://", "https://"))
             )
             write_if_changed(OUT_STATUS, json.dumps(status_doc, ensure_ascii=False, indent=2) + "\n")
-            print(f"[WARN] 上游异常/结果过少（channels={channel_count}, min={min_output}），保留已有 {OUT_M3U}", flush=True)
+            if probe_cliff:
+                print(f"[WARN] 探活结果断崖下降（{channel_count}/{prev_channels}={cliff_ratio:.2f} < {min_ratio:.2f}），保留已有 {OUT_M3U} 并标 degraded", flush=True)
+            else:
+                print(f"[WARN] 上游异常/结果过少（channels={channel_count}, min={min_output}），保留已有 {OUT_M3U}", flush=True)
             return 0
         print(f"[ERROR] 无可写出的频道（channels={channel_count}, min={min_output}）", flush=True)
         return 1
