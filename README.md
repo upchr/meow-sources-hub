@@ -29,7 +29,7 @@
 | fndepot | 公开源包（由上游整理） |
 | 18no | 公开源包（由上游整理） |
 | 直播 / 网页直播清单 | 公开上游整理（Park 引擎直播源、`Newbox_webview` 网页条目等） |
-| 公共 IPTV 直播 | [vbskycn/iptv](https://github.com/vbskycn/iptv)（GPL-3.0，主源：地方台/影视回放/卫视等）、[best-fan/iptv-sources](https://github.com/best-fan/iptv-sources)（许可证未声明，补充源：央视频道与卫视多线路）；由 CI 每日合并去重 |
+| 公共 IPTV 直播 | [vbskycn/iptv](https://github.com/vbskycn/iptv)（GPL-3.0，主源：地方台/影视回放/卫视等）、[best-fan/iptv-sources](https://github.com/best-fan/iptv-sources)（许可证未声明，补充源：央视频道与卫视多线路）、[kimwang1978/collect-txt](https://github.com/kimwang1978/collect-txt)（bbxx365_lite.m3u，许可证未声明；直接参与合并，仅按 GitHub Actions 探活结果保留线路）；由 CI 每日合并去重并探活 |
 
 各上游可能随时变更或停止维护，本仓库仅跟随同步，不对其内容与可用性负责。
 
@@ -74,7 +74,7 @@
 
 `/vod` / `/live` / `/iptv/live` / `/live-web` 是短路径；导入后是多仓结构，读取时列出全部仓，挑一个导入，同一时刻只有一个仓生效。CDN 缓存约 5~10 分钟，加 `?t=时间戳` 可取最新。
 
-`/iptv/live` 是公共 IPTV 直播源（央视、卫视、地方台、影视/春晚回放等，独立于 Park 的短时效直播流），由 CI 每日从 `vbskycn/iptv` 和 `best-fan/iptv-sources` 拉取并按频道合并去重；上游过期超过 72 小时、连续 7 天内容无变化或解析异常时不会拿来刷新列表，而是保留上次可用产物并在同目录 `live-status.json` 标记 `degraded`。可与 `/live`、`/live-web` 在「直播 → 源管理」同时添加、按需启用。
+`/iptv/live` 是公共 IPTV 直播源（央视、卫视、地方台、影视/春晚回放等，独立于 Park 的短时效直播流），由 CI 每日从 `vbskycn/iptv`、`best-fan/iptv-sources` 与 `kimwang_lite` 拉取，在 GitHub Actions 上用 ffprobe 对所有候选线路探活，仅保留可播线路并按频道合并去重；`vbskycn` / `best-fan` 仍校验上游新鲜度，`kimwang_lite` 只看探活结果直接参与；上游异常或探活失败时保留上次可用产物并在同目录 `live-status.json` 标记 `degraded`。可与 `/live`、`/live-web` 在「直播 → 源管理」同时添加、按需启用。
 
 `/live-web` 是 HTML 网页直播源（`webview://` 页面地址，上游整理自 Newbox_webview.txt 的网页条目并补充官方网页入口），需猫窝端内网页播放出口；可与 `/live` 在「直播 → 源管理」同时添加、按需启用。网页频道能否播放取决于页面自身的登录/VIP/地区限制和 WebView 兼容性。
 
@@ -86,7 +86,7 @@
 
 ## 更新机制
 
-由 CI 每日定时从上游同步并重建索引，无人工审核环节；上游变更即随动。公共 IPTV 直播源会在同步时校验上游更新时间（文件声明 / GitHub commit / Last-Modified）与最近 7 天更新活跃度，48 小时内正常采纳、48~72 小时降级标记、超过 72 小时剔除；合并时按统一频道名去重并限制每台最多 4 条线路。
+由 CI 每日定时从上游同步并重建索引，无人工审核环节；上游变更即随动。公共 IPTV 直播源每次同步在 GitHub Actions 上用 ffprobe 对全部候选线路探活，只输出可播线路；`vbskycn` / `best-fan` 校验上游更新时间与最近更新活跃度，`kimwang_lite` 只看探活结果直接参与；探活后按统一频道名去重并保留全部活线路。
 
 ## 许可
 

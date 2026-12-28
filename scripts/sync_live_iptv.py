@@ -21,10 +21,15 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import time
+import threading
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -367,6 +372,92 @@ def m3u_channel_count(text: str) -> int:
     return len(names)
 
 
+def probe_enabled(cfg: dict) -> bool:
+    env = os.environ.get("IPTV_PROBE")
+    if env is not None:
+        return env.strip().lower() not in ("", "0", "false", "no", "off")
+    return bool((cfg.get("probe") or {}).get("enabled", False))
+
+
+def _probe_headers(headers: dict) -> list[str]:
+    ua = ""
+    ref = ""
+    extra = []
+    for k, v in (headers or {}).items():
+        kl = str(k).lower()
+        if kl == "user-agent":
+            ua = str(v)
+        elif kl in ("referer", "referrer"):
+            ref = str(v)
+        else:
+            extra.append(f"{k}: {v}")
+    args: list[str] = []
+    if ua:
+        args += ["-user_agent", ua]
+    if ref:
+        args += ["-referer", ref]
+    if extra:
+        args += ["-headers", "\r\n".join(extra) + "\r\n"]
+    return args
+
+
+def _probe_one(ffprobe: str, url: str, headers: dict, timeout_s: float) -> bool:
+    cmd = [
+        ffprobe, "-v", "error", "-hide_banner",
+        "-rw_timeout", str(int(timeout_s * 1000000)),
+        "-probesize", "1200000", "-analyzeduration", "2500000",
+    ]
+    cmd += _probe_headers(headers)
+    cmd += ["-select_streams", "v:0", "-show_entries", "stream=codec_name,width,height", "-of", "json", url]
+    try:
+        p = subprocess.run(
+            cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            timeout=timeout_s + 1.5, check=False,
+        )
+        if p.returncode != 0 or not p.stdout.strip():
+            return False
+        j = json.loads(p.stdout.decode("utf-8", errors="replace"))
+        streams = j.get("streams") or []
+        if not streams:
+            return False
+        st = streams[0] or {}
+        return bool(st.get("width") or st.get("codec_name"))
+    except Exception:
+        return False
+
+
+def probe_url_health(url_headers: dict[str, dict], cfg: dict) -> set[str]:
+    """GitHub Actions 上对候选线路执行 ffprobe 探活，返回可播 URL 集合。"""
+    probe_cfg = cfg.get("probe") or {}
+    timeout_s = float(probe_cfg.get("timeout_seconds", 8))
+    workers = max(1, int(probe_cfg.get("workers", 64)))
+    ffprobe = shutil.which("ffprobe")
+    if not ffprobe:
+        raise RuntimeError("ffprobe not found (需要 ffmpeg/ffprobe 才能探活)")
+    items = list(url_headers.items())
+    total = len(items)
+    if total == 0:
+        return set()
+    print(f"[probe] start: {total} unique urls, workers={workers}, timeout={timeout_s}s", flush=True)
+    ok: set[str] = set()
+    done = 0
+    t0 = time.time()
+    step = max(1, total // 20)
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(_probe_one, ffprobe, url, headers, timeout_s): url for url, headers in items}
+        for fut in as_completed(futs):
+            url = futs[fut]
+            done += 1
+            try:
+                if fut.result():
+                    ok.add(url)
+            except Exception:
+                pass
+            if done == total or done % step == 0:
+                print(f"[probe] {done}/{total} ok={len(ok)} ({time.time() - t0:.0f}s)", flush=True)
+    return ok
+
+
 def process_upstream(up: dict, cfg: dict, prev_src: dict | None, now: dt.datetime) -> tuple[dict, list[dict]]:
     """处理单个上游；返回 (状态记录, 用于合并的 entries 列表)。"""
     st: dict = {
@@ -405,9 +496,10 @@ def process_upstream(up: dict, cfg: dict, prev_src: dict | None, now: dt.datetim
         return st, []
 
     st["used_url"] = used_url
+    probe_only = bool(up.get("probe_only", False))
     raw_bytes = len(fetched_text.encode("utf-8", errors="replace"))
     st["bytes"] = raw_bytes
-    if raw_bytes > int(cfg.get("max_bytes", 1048576)):
+    if not probe_only and raw_bytes > int(cfg.get("max_bytes", 1048576)):
         st["status"] = "too_large"
         st["accepted"] = False
         st["note"] = f"{raw_bytes} > max_bytes"
@@ -422,7 +514,7 @@ def process_upstream(up: dict, cfg: dict, prev_src: dict | None, now: dt.datetim
         st["note"] = "no #EXTINF entries"
         _preserve_prev(st, prev_src)
         return st, []
-    if len(entries) > int(cfg.get("max_entries", 2000)):
+    if not probe_only and len(entries) > int(cfg.get("max_entries", 2000)):
         st["status"] = "too_large"
         st["accepted"] = False
         st["note"] = f"entries={len(entries)} > max_entries"
@@ -442,6 +534,15 @@ def process_upstream(up: dict, cfg: dict, prev_src: dict | None, now: dt.datetim
         st["note"] = f"valid_url_ratio={ratio:.2f}"
         _preserve_prev(st, prev_src)
         return st, []
+
+    if probe_only:
+        # 该上游只看 GitHub Actions 探活结果，不做时间/体积/条目数/活跃度门槛
+        st["status"] = "probe_only"
+        st["accepted"] = True
+        st["note"] = "仅按 GitHub Actions 探活筛选"
+        st["epg"] = epg
+        st["content_hash"] = content_hash(entries)
+        return st, valid
 
     # ── 更新时间：文件声明优先，GitHub commit 兜底/主判据 ────────────
     fresh_cfg = up.get("freshness") or {}
@@ -588,7 +689,8 @@ def merge_sources(cfg: dict, accepted: list[tuple[dict, list[dict]]], matcher: C
             used_c.add(cid)
         stats["per_source_channels"][sid] = len(used_c)
 
-    max_lines = int(cfg.get("max_lines_per_channel", 4))
+    max_lines_default = int(cfg.get("max_lines_per_channel", 4))
+    max_lines_after_probe = int(cfg.get("max_lines_per_channel_after_probe", 0))
     out_lines = []
     channel_count = 0
     line_count = 0
@@ -613,6 +715,34 @@ def merge_sources(cfg: dict, accepted: list[tuple[dict, list[dict]]], matcher: C
 
     # 输出顺序：固定分组顺序；每组先是已知核心频道（按配置顺序），再是动态频道（按首次出现顺序）
     ordered_metas: list[tuple[dict, dict]] = []
+    do_probe = probe_enabled(cfg)
+    probe_stats = {"enabled": do_probe}
+    if do_probe:
+        url_headers = {}
+        for cm in channels.values():
+            for l in cm["lines"]:
+                url_headers.setdefault(l["url"], l.get("headers") or {})
+        try:
+            healthy = probe_url_health(url_headers, cfg)
+        except Exception as e:
+            print(f"[ERROR] probe failed: {e}", flush=True)
+            raise
+        for cm in channels.values():
+            cm["lines"] = [l for l in cm["lines"] if l["url"] in healthy]
+        probe_stats.update({
+            "candidates": len(url_headers),
+            "ok": len(healthy),
+            "failed": len(url_headers) - len(healthy),
+            "timeout_seconds": float((cfg.get("probe") or {}).get("timeout_seconds", 8)),
+            "workers": int((cfg.get("probe") or {}).get("workers", 64)),
+        })
+        for sid in list(stats["per_source_channels"].keys()):
+            stats["per_source_channels"][sid] = len({
+                cid for cid, cm in channels.items()
+                if any((l.get("source_id") == sid) for l in cm["lines"])
+            })
+    stats["probe"] = probe_stats
+
     for g in group_order:
         for ch in known_by_group.get(g, []):
             cm = channels.get(ch["id"])
@@ -626,8 +756,9 @@ def merge_sources(cfg: dict, accepted: list[tuple[dict, list[dict]]], matcher: C
         for _, cm in extras:
             ordered_metas.append((cm["meta"], cm))
 
+    max_lines = max_lines_after_probe if do_probe and "max_lines_per_channel_after_probe" in cfg else max_lines_default
     for ch_cfg, cm in ordered_metas:
-        lines = cm["lines"][:max_lines]
+        lines = cm["lines"][:max_lines] if max_lines > 0 else cm["lines"]
         if not lines:
             continue
         channel_count += 1
@@ -705,7 +836,7 @@ def main() -> int:
     text, channel_count, line_count, stats = merge_sources(cfg, accepted, matcher, now)
     min_output = int(cfg.get("min_output_channels", 20))
     any_issue = any(
-        s.get("status") not in ("fresh", "delayed", "disabled")
+        s.get("status") not in ("fresh", "delayed", "disabled", "probe_only")
         for s in source_states
     )
     status_doc = {
@@ -725,7 +856,10 @@ def main() -> int:
         "fetch_error", "parse_error", "too_large", "timestamp_unknown",
         "low_activity", "stale_content",
     }
-    need_fallback = any(s.get("status") in fallback_statuses for s in source_states) or channel_count < min_output
+    probe_summary = stats.get("probe") or {}
+    probe_finished = bool(probe_summary.get("enabled")) and "ok" in probe_summary
+    enough_output = channel_count >= min_output or (probe_finished and channel_count > 0)
+    need_fallback = any(s.get("status") in fallback_statuses for s in source_states) or not enough_output
     if need_fallback:
         if OUT_M3U.exists():
             old = OUT_M3U.read_text(encoding="utf-8", errors="replace")

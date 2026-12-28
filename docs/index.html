@@ -80,7 +80,7 @@
 
   <div class="card">
     <h2>直播源</h2>
-    <p>三类可同时添加到「直播 → 源管理」：公共 IPTV（央视、卫视、地方台、影视回放等，每日自动合并去重）、网页直播源（HTML 页面地址，webview://）与 Park 直播源（按站分组）。</p>
+    <p>三类可同时添加到「直播 → 源管理」：公共 IPTV（央视、卫视、地方台、影视回放等，每日自动合并去重并探活）、网页直播源（HTML 页面地址，webview://）与 Park 直播源（按站分组）。</p>
     <div class="entry">
       <span class="tag" style="background:#7c3aed">公共 IPTV</span>
       <span class="url" id="u-iptv">https://upchr.github.io/meow-sources-hub/iptv/live</span>
@@ -111,7 +111,7 @@
       <span class="url" id="u-live-raw">https://raw.githubusercontent.com/upchr/meow-sources-hub/main/docs/live.m3u</span>
       <button class="copy" data-copy="u-live-raw">复制</button>
     </div>
-    <div class="note">公共 IPTV 来自 vbskycn 与 best-fan，每日自动合并去重，上游过期 72 小时或异常时不会刷新列表；网页直播依赖猫窝端内网页播放器，能否播放取决于页面自身的登录/VIP/地区限制和 WebView 兼容性。三类源可同时添加、按需启用。</div>
+    <div class="note">公共 IPTV 来自 vbskycn、best-fan 与 kimwang_lite，每次同步在 GitHub Actions 上探活并只保留可播线路；网页直播依赖猫窝端内网页播放器，能否播放取决于页面自身的登录/VIP/地区限制和 WebView 兼容性。三类源可同时添加、按需启用。</div>
   </div>
 
   <div class="card">
@@ -311,7 +311,7 @@
           html += groups[g].map(function (n) { return '<span class="chip">' + esc(n) + '</span>' }).join('')
           html += '</div></div>'
         })
-        var meta = '央视 / 卫视 / 地方台 / 影视回放等公共 IPTV，来自 vbskycn + best-fan，每日自动合并去重'
+        var meta = '央视 / 卫视 / 地方台 / 影视回放等公共 IPTV，来自 vbskycn + best-fan + kimwang_lite，GitHub Actions 探活后合并去重'
         if (st && st.sources && st.sources.length) {
           meta += ' · ' + st.sources.map(function (s) {
             return (s.name || s.id || '') + ':' + (s.status || '')

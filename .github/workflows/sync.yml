@@ -33,6 +33,10 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: 安装 ffprobe（公共 IPTV 探活）
+        run: |
+          command -v ffprobe >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
       # 故障隔离：任一子仓同步失败只跳过该子仓（保留仓库内上次可用产物），
       # 继续生成索引/探测/提交，避免单一上游故障拖停整条流水线。
       - name: 同步 LunaTV 苹果CMS 站（→ packs/lunatv）
@@ -56,8 +60,10 @@ jobs:
       - name: 同步公共 IPTV 直播源（→ docs/iptv/live.m3u）
         run: python3 scripts/sync_live_iptv.py
         continue-on-error: true
+        timeout-minutes: 45
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IPTV_PROBE: '1'
 
       - name: 生成发布目录 docs/（GitHub Pages 根）
         run: python3 scripts/build_docs.py

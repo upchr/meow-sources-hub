@@ -48,6 +48,21 @@
       },
       "github_repo": "best-fan/iptv-sources",
       "github_path": "cn_all.m3u8"
+    },
+    {
+      "id": "kimwang-lite",
+      "name": "kimwang_lite",
+      "url": "https://raw.githubusercontent.com/kimwang1978/collect-txt/main/bbxx365_lite.m3u",
+      "fallback_urls": [
+        "https://gh-proxy.com/raw.githubusercontent.com/kimwang1978/collect-txt/main/bbxx365_lite.m3u"
+      ],
+      "homepage": "https://github.com/kimwang1978/collect-txt",
+      "license": "unknown",
+      "role": "supplement",
+      "priority": 30,
+      "enabled": true,
+      "probe_only": true,
+      "note": "直接参与合并，仅按 GitHub Actions ffprobe 探活筛选线路"
     }
   ],
   "channels": [
@@ -432,5 +447,11 @@
     "解说频道",
     "数字频道",
     "其他"
-  ]
+  ],
+  "probe": {
+    "enabled": true,
+    "workers": 64,
+    "timeout_seconds": 8
+  },
+  "max_lines_per_channel_after_probe": 0
 }
