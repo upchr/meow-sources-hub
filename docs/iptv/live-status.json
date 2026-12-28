@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-28T08:03:33Z",
+  "updated": "2026-12-28T08:33:35Z",
   "mode": "fresh",
-  "channel_count": 635,
-  "line_count": 2348,
+  "channel_count": 721,
+  "line_count": 2597,
   "epg_url": "http://epg.51zmt.top:8000/e.xml",
   "sources": [
     {
@@ -22,7 +22,7 @@
       "upstream_updated_at": "2026-12-28T04:09:25Z",
       "updated_source": "github_commit",
       "commits_7d": 28,
-      "age_hours": 3.9,
+      "age_hours": 4.4,
       "epg": "http://epg.51zmt.top:8000/e.xml",
       "content_hash": "a79165b64cbd5ad643b1792429a37038a24102b6108cecb15d7e6c8217d245df",
       "last_changed_at": "2026-12-28T07:04:02Z",
@@ -46,7 +46,7 @@
       "upstream_updated_at": "2026-12-26T20:48:30Z",
       "updated_source": "m3u_date",
       "commits_7d": 5,
-      "age_hours": 35.3,
+      "age_hours": 35.8,
       "epg": "",
       "content_hash": "ad9216711311029c59e3c4340b1d731f0008dbac3101b45a4840933ce18bdd1f",
       "last_changed_at": "2026-12-28T07:04:02Z",
@@ -80,20 +80,22 @@
     "dropped_conflicts": 66,
     "duplicate_lines": 420,
     "per_source_channels": {
-      "vbskycn": 229,
-      "best-fan": 53,
-      "kimwang-lite": 457
+      "vbskycn": 264,
+      "best-fan": 54,
+      "kimwang-lite": 542
     },
     "probe": {
       "enabled": true,
       "candidates": 7439,
-      "ok": 2348,
-      "failed": 5091,
+      "ok": 2597,
+      "failed": 4842,
       "timeout_seconds": 8.0,
-      "workers": 64
+      "workers": 128,
+      "elapsed_seconds": 249.6,
+      "sort": "resolution_codec_latency"
     },
-    "upstream_channel_count": 635,
-    "line_count": 2348,
+    "upstream_channel_count": 721,
+    "line_count": 2597,
     "epg_url": "http://epg.51zmt.top:8000/e.xml"
   }
 }
