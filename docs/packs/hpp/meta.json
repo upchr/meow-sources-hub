@@ -5,8 +5,8 @@
     {
       "name": "leohenshuai",
       "manifest": "https://raw.githubusercontent.com/leohenshuai/hghub-plugins/main/manifest.json",
-      "candidate": 19,
-      "skipped": 3
+      "candidate": 20,
+      "skipped": 2
     },
     {
       "name": "lionlee0724",
@@ -35,8 +35,8 @@
     {
       "name": "davncl-star",
       "manifest": "https://raw.githubusercontent.com/davncl-star/hghub-hongguo-plugins/main/dist/manifest.json",
-      "candidate": 64,
-      "skipped": 11
+      "candidate": 65,
+      "skipped": 10
     },
     {
       "name": "brady2037",
@@ -51,20 +51,15 @@
       "skipped": 1
     }
   ],
-  "candidate_total": 211,
-  "selected_total": 141,
-  "duplicate_id_dropped": 53,
+  "candidate_total": 213,
+  "selected_total": 142,
+  "duplicate_id_dropped": 54,
   "duplicate_name_dropped": 17,
   "skipped": [
     {
       "upstream": "leohenshuai",
       "id": "91porn",
       "reason": "宿主不支持: webview"
-    },
-    {
-      "upstream": "leohenshuai",
-      "id": "avtoday",
-      "reason": "HTTP Error 503: Backend.max_conn reached"
     },
     {
       "upstream": "leohenshuai",
@@ -123,11 +118,6 @@
     },
     {
       "upstream": "davncl-star",
-      "id": "zhenguojian.shorties",
-      "reason": "HTTP Error 503: Backend.max_conn reached"
-    },
-    {
-      "upstream": "davncl-star",
       "id": "zhenguojian.rouvideodrama",
       "reason": "宿主不支持: requires:transform.segment"
     },
@@ -143,6 +133,12 @@
       "upstream": "lionlee0724",
       "version": "1.0.2",
       "reason": "同 ID 已被 leohenshuai@1.0.3 取代"
+    },
+    {
+      "id": "avtoday",
+      "upstream": "leohenshuai",
+      "version": "1.0.5",
+      "reason": "同 ID 已被 lionlee0724@1.0.6 取代"
     },
     {
       "id": "bl911",
