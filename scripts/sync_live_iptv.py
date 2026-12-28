@@ -968,6 +968,15 @@ def main() -> int:
             status_doc["fallback_kept"] = True
             if probe_cliff:
                 status_doc["fallback_reason"] = "probe_cliff"
+            elif any(s.get("status") in fallback_statuses for s in source_states):
+                status_doc["fallback_reason"] = "source_issue"
+            status_doc["attempt"] = {
+                "channel_count": channel_count,
+                "line_count": line_count,
+                "merge": stats,
+            }
+            if isinstance(prev.get("merge"), dict):
+                status_doc["merge"] = prev["merge"]
             status_doc["channel_count"] = m3u_channel_count(old)
             status_doc["line_count"] = sum(
                 1 for ln in old.splitlines() if ln.strip().startswith(("http://", "https://"))
