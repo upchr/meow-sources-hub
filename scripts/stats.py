@@ -172,6 +172,7 @@ def main() -> int:
     if WEB.exists():
         html = WEB.read_text(encoding="utf-8")
         html = re.sub(r'(id="s-live">)\d+(<)', r'\g<1>' + str(live_channels) + r'\g<2>', html)
+        html = re.sub(r'(id="s-iptv">)\d+(<)', r'\g<1>' + str(iptv_channels) + r'\g<2>', html)
         html = re.sub(r'(id="s-live-web">)\d+(<)', r'\g<1>' + str(live_web_channels) + r'\g<2>', html)
         html = re.sub(r'(id="s-vod">)\d+(<)', r'\g<1>' + str(vod_sites) + r'\g<2>', html)
         html = re.sub(r'(id="s-repos">)\d+(<)', r'\g<1>' + str(depot_count) + r'\g<2>', html)
