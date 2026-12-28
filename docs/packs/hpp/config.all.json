@@ -863,13 +863,6 @@
       "searchable": 1
     },
     {
-      "key": "hpp_zhenguojian.shorties",
-      "name": "Pornhub Shorties",
-      "type": 3,
-      "api": "hpp:zhenguojian.shorties",
-      "searchable": 1
-    },
-    {
       "key": "hpp_zhenguojian.sinparty",
       "name": "SinParty",
       "type": 3,

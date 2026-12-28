@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-28T08:53:47Z",
-  "mode": "fresh",
+  "updated": "2026-12-28T09:28:14Z",
+  "mode": "degraded",
   "channel_count": 720,
   "line_count": 2564,
   "epg_url": "http://epg.51zmt.top:8000/e.xml",
@@ -22,7 +22,7 @@
       "upstream_updated_at": "2026-12-28T04:09:25Z",
       "updated_source": "github_commit",
       "commits_7d": 28,
-      "age_hours": 4.7,
+      "age_hours": 5.3,
       "epg": "http://epg.51zmt.top:8000/e.xml",
       "content_hash": "a79165b64cbd5ad643b1792429a37038a24102b6108cecb15d7e6c8217d245df",
       "last_changed_at": "2026-12-28T07:04:02Z",
@@ -37,21 +37,12 @@
       "license": "unknown",
       "role": "supplement",
       "priority": 20,
-      "fetch_status": 200,
-      "used_url": "https://raw.githubusercontent.com/best-fan/iptv-sources/main/cn_all.m3u8",
-      "bytes": 86178,
-      "entries": 371,
-      "valid_urls": 371,
-      "valid_url_ratio": 1.0,
-      "upstream_updated_at": "2026-12-26T20:48:30Z",
-      "updated_source": "m3u_date",
-      "commits_7d": 5,
-      "age_hours": 36.1,
-      "epg": "",
+      "status": "fetch_error",
+      "accepted": false,
+      "note": "HTTP Error 503: Backend.max_conn reached",
       "content_hash": "ad9216711311029c59e3c4340b1d731f0008dbac3101b45a4840933ce18bdd1f",
       "last_changed_at": "2026-12-28T07:04:02Z",
-      "status": "delayed",
-      "accepted": true
+      "last_good_upstream_updated_at": "2026-12-26T20:48:30Z"
     },
     {
       "id": "kimwang-lite",
@@ -62,7 +53,7 @@
       "role": "supplement",
       "priority": 30,
       "fetch_status": 200,
-      "used_url": "https://raw.githubusercontent.com/kimwang1978/collect-txt/main/bbxx365_lite.m3u",
+      "used_url": "https://gh-proxy.com/raw.githubusercontent.com/kimwang1978/collect-txt/main/bbxx365_lite.m3u",
       "bytes": 1144816,
       "entries": 7471,
       "valid_urls": 7452,
@@ -77,25 +68,40 @@
   "merge": {
     "ignored_channels": 206,
     "ignored_urls": 0,
-    "dropped_conflicts": 66,
-    "duplicate_lines": 420,
+    "dropped_conflicts": 63,
+    "duplicate_lines": 288,
     "per_source_channels": {
-      "vbskycn": 267,
-      "best-fan": 54,
-      "kimwang-lite": 532
+      "kimwang-lite": 504,
+      "vbskycn": 235
+    },
+    "per_source_lines": {
+      "kimwang-lite": 1989,
+      "vbskycn": 238
     },
     "probe": {
       "enabled": true,
-      "candidates": 7439,
-      "ok": 2564,
-      "failed": 4875,
+      "candidates": 7203,
+      "ok": 2227,
+      "failed": 4976,
       "timeout_seconds": 8.0,
       "workers": 128,
-      "elapsed_seconds": 228.5,
-      "sort": "resolution_codec_latency"
+      "elapsed_seconds": 239.2,
+      "sort": "resolution_codec_latency",
+      "quality": {
+        "res_1080p_plus": 1190,
+        "res_720p": 669,
+        "res_576p": 201,
+        "res_sd_other": 70,
+        "res_unknown": 97,
+        "codec_h264": 2193,
+        "codec_hevc": 14,
+        "codec_other": 20,
+        "codec_unknown": 0
+      }
     },
-    "upstream_channel_count": 720,
-    "line_count": 2564,
+    "upstream_channel_count": 686,
+    "line_count": 2227,
     "epg_url": "http://epg.51zmt.top:8000/e.xml"
-  }
+  },
+  "fallback_kept": true
 }
