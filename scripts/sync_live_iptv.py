@@ -401,7 +401,13 @@ def _probe_headers(headers: dict) -> list[str]:
     return args
 
 
-def _probe_one(ffprobe: str, url: str, headers: dict, timeout_s: float) -> bool:
+def _probe_one(ffprobe: str, url: str, headers: dict, timeout_s: float) -> dict:
+    t0 = time.time()
+    elapsed = lambda: int((time.time() - t0) * 1000)
+
+    def fail() -> dict:
+        return {"ok": False, "elapsed_ms": elapsed()}
+
     cmd = [
         ffprobe, "-v", "error", "-hide_banner",
         "-rw_timeout", str(int(timeout_s * 1000000)),
@@ -415,31 +421,60 @@ def _probe_one(ffprobe: str, url: str, headers: dict, timeout_s: float) -> bool:
             timeout=timeout_s + 1.5, check=False,
         )
         if p.returncode != 0 or not p.stdout.strip():
-            return False
+            return fail()
         j = json.loads(p.stdout.decode("utf-8", errors="replace"))
         streams = j.get("streams") or []
         if not streams:
-            return False
+            return fail()
         st = streams[0] or {}
-        return bool(st.get("width") or st.get("codec_name"))
+        codec = str(st.get("codec_name") or "").lower()
+        try:
+            width = int(st.get("width") or 0)
+        except Exception:
+            width = 0
+        try:
+            height = int(st.get("height") or 0)
+        except Exception:
+            height = 0
+        if not (width or codec):
+            return fail()
+        return {"ok": True, "codec": codec, "width": width, "height": height, "elapsed_ms": elapsed()}
     except Exception:
-        return False
+        return fail()
 
 
-def probe_url_health(url_headers: dict[str, dict], cfg: dict) -> set[str]:
-    """GitHub Actions 上对候选线路执行 ffprobe 探活，返回可播 URL 集合。"""
+def _line_sort_key(item: tuple[int, dict]) -> tuple:
+    """探活成功后仅做排序：分辨率档位 → H.264 优先 → 分辨率 → 首包耗时 → 原顺序。"""
+    idx, line = item
+    p = (line.get("probe") or {}) if isinstance(line, dict) else {}
+    codec = str(p.get("codec") or "").lower()
+    codec_rank = 0 if codec in ("h264", "avc1") else 1 if codec in ("hevc", "h265") else 2 if codec else 3
+    try:
+        h = int(p.get("height") or 0)
+    except Exception:
+        h = 0
+    res_rank = 0 if h >= 1000 else 1 if h >= 700 else 2 if h >= 500 else 3 if h > 0 else 4
+    try:
+        ms = int(p.get("elapsed_ms") or 10**9)
+    except Exception:
+        ms = 10**9
+    return (res_rank, codec_rank, -h, ms, idx)
+
+
+def probe_url_health(url_headers: dict[str, dict], cfg: dict) -> dict[str, dict]:
+    """GitHub Actions 上对候选线路执行 ffprobe 探活，返回可播 URL -> 探活信息。"""
     probe_cfg = cfg.get("probe") or {}
     timeout_s = float(probe_cfg.get("timeout_seconds", 8))
-    workers = max(1, int(probe_cfg.get("workers", 64)))
+    workers = max(1, int(probe_cfg.get("workers", 128)))
     ffprobe = shutil.which("ffprobe")
     if not ffprobe:
         raise RuntimeError("ffprobe not found (需要 ffmpeg/ffprobe 才能探活)")
     items = list(url_headers.items())
     total = len(items)
     if total == 0:
-        return set()
+        return {}
     print(f"[probe] start: {total} unique urls, workers={workers}, timeout={timeout_s}s", flush=True)
-    ok: set[str] = set()
+    healthy: dict[str, dict] = {}
     done = 0
     t0 = time.time()
     step = max(1, total // 20)
@@ -449,13 +484,14 @@ def probe_url_health(url_headers: dict[str, dict], cfg: dict) -> set[str]:
             url = futs[fut]
             done += 1
             try:
-                if fut.result():
-                    ok.add(url)
+                info = fut.result()
+                if isinstance(info, dict) and info.get("ok"):
+                    healthy[url] = info
             except Exception:
                 pass
             if done == total or done % step == 0:
-                print(f"[probe] {done}/{total} ok={len(ok)} ({time.time() - t0:.0f}s)", flush=True)
-    return ok
+                print(f"[probe] {done}/{total} ok={len(healthy)} ({time.time() - t0:.0f}s)", flush=True)
+    return healthy
 
 
 def process_upstream(up: dict, cfg: dict, prev_src: dict | None, now: dt.datetime) -> tuple[dict, list[dict]]:
@@ -722,19 +758,31 @@ def merge_sources(cfg: dict, accepted: list[tuple[dict, list[dict]]], matcher: C
         for cm in channels.values():
             for l in cm["lines"]:
                 url_headers.setdefault(l["url"], l.get("headers") or {})
+        t_probe = time.time()
         try:
             healthy = probe_url_health(url_headers, cfg)
         except Exception as e:
             print(f"[ERROR] probe failed: {e}", flush=True)
             raise
+        probe_elapsed = round(time.time() - t_probe, 1)
         for cm in channels.values():
-            cm["lines"] = [l for l in cm["lines"] if l["url"] in healthy]
+            kept = []
+            for l in cm["lines"]:
+                info = healthy.get(l["url"])
+                if info:
+                    l["probe"] = info
+                    kept.append(l)
+            # 只排序不剔除：同一频道内把更高质量的活线路排前面
+            ordered = sorted(enumerate(kept), key=_line_sort_key)
+            cm["lines"] = [l for _, l in ordered]
         probe_stats.update({
             "candidates": len(url_headers),
             "ok": len(healthy),
             "failed": len(url_headers) - len(healthy),
             "timeout_seconds": float((cfg.get("probe") or {}).get("timeout_seconds", 8)),
-            "workers": int((cfg.get("probe") or {}).get("workers", 64)),
+            "workers": int((cfg.get("probe") or {}).get("workers", 128)),
+            "elapsed_seconds": probe_elapsed,
+            "sort": "resolution_codec_latency",
         })
         for sid in list(stats["per_source_channels"].keys()):
             stats["per_source_channels"][sid] = len({

@@ -450,7 +450,7 @@
   ],
   "probe": {
     "enabled": true,
-    "workers": 64,
+    "workers": 128,
     "timeout_seconds": 8
   },
   "max_lines_per_channel_after_probe": 0

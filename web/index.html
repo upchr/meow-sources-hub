@@ -317,6 +317,21 @@
             return (s.name || s.id || '') + ':' + (s.status || '')
           }).join(' · ')
         }
+        if (st && st.merge && st.merge.probe && st.merge.probe.enabled && st.merge.probe.ok != null) {
+          var pr = st.merge.probe
+          meta += ' · Actions 探活 ' + pr.ok + '/' + pr.candidates + ' 通过'
+          if (pr.elapsed_seconds != null) {
+            meta += '（用时 ' + (pr.elapsed_seconds >= 60 ? (pr.elapsed_seconds / 60).toFixed(1) + ' 分钟' : Math.round(pr.elapsed_seconds) + ' 秒') + '）'
+          }
+          if (st.updated) {
+            try {
+              var d = new Date(st.updated)
+              if (!isNaN(d.getTime())) {
+                meta += ' · ' + d.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })
+              }
+            } catch (e) {}
+          }
+        }
         document.getElementById('m-meta').textContent = meta
         document.getElementById('m-body').innerHTML = html || '<div class="loading">公共 IPTV 清单为空，等待下次同步</div>'
       }).catch(function () {

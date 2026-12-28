@@ -9,6 +9,7 @@
   - 公共 IPTV 直播频道：docs/iptv/live.m3u 的去重频道名（#EXTINF 行）
   - 实测可用：docs/health.json（scripts/probe.py 本地生成；没有就省略该行）
 """
+import datetime as dt
 import json
 import re
 from pathlib import Path
@@ -73,6 +74,33 @@ def count_iptv_channels() -> int:
             if name:
                 names.add(name)
     return len(names)
+
+
+def iptv_probe_line() -> str:
+    """README 统计块里的 GitHub Actions 探活摘要（有 live-status.json 才输出）。"""
+    sp = DOCS / "iptv" / "live-status.json"
+    if not sp.exists():
+        return ""
+    try:
+        st = json.loads(sp.read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    probe = (st.get("merge") or {}).get("probe") or {}
+    if not probe.get("enabled") or probe.get("ok") is None or probe.get("candidates") is None:
+        return ""
+    parts = [str(probe.get("ok")) + "/" + str(probe.get("candidates")) + " 通过"]
+    elapsed = probe.get("elapsed_seconds")
+    if isinstance(elapsed, (int, float)):
+        parts.append("用时 " + (f"{elapsed / 60:.1f} 分钟" if elapsed >= 60 else f"{elapsed:.0f} 秒"))
+    upd = st.get("updated")
+    if upd:
+        try:
+            t = dt.datetime.fromisoformat(str(upd).replace("Z", "+00:00"))
+            t = t.astimezone(dt.timezone(dt.timedelta(hours=8)))
+            parts.append(t.strftime("%m-%d %H:%M"))
+        except Exception:
+            pass
+    return "| GitHub Actions 探活 | " + " · ".join(parts) + " |" + NL
 
 
 def health_line() -> str:
@@ -144,6 +172,7 @@ def main() -> int:
     block += "| 直播频道 | " + str(live_channels) + " |" + NL
     if iptv_channels:
         block += "| 公共 IPTV 直播频道 | " + str(iptv_channels) + " |" + NL
+        block += iptv_probe_line()
     if live_web_channels:
         block += "| 网页直播频道 | " + str(live_web_channels) + " |" + NL
     block += NL + "子仓明细：" + NL
