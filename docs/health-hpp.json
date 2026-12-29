@@ -1,11 +1,11 @@
 {
- "probed_at": "2026-12-29T08:58:18Z",
+ "probed_at": "2026-12-29T21:04:08Z",
  "total": 142,
- "usable": 90,
+ "usable": 91,
  "packs": {
   "hpp": {
    "total": 142,
-   "usable": 90
+   "usable": 91
   }
  },
  "sites": [
@@ -15,7 +15,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 72,
-   "ms": 537,
+   "ms": 658,
    "msg": ""
   },
   {
@@ -24,7 +24,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 22,
-   "ms": 493,
+   "ms": 626,
    "msg": ""
   },
   {
@@ -33,7 +33,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 31,
-   "ms": 915,
+   "ms": 1634,
    "msg": ""
   },
   {
@@ -42,8 +42,8 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 11428,
-   "msg": "HPP 调用超时（catalog.list > 7000ms）"
+   "ms": 3335,
+   "msg": "首页与分类均为空"
   },
   {
    "key": "hpp_anime1.source",
@@ -51,7 +51,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 561,
+   "ms": 839,
    "msg": "分类 ID 形如 2026 或 2026/秋"
   },
   {
@@ -60,7 +60,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 860,
+   "ms": 1751,
    "msg": "网络请求失败（www.aowu.tv）：getaddrinfo ENOTFOUND www.aowu.tv"
   },
   {
@@ -69,7 +69,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 4068,
+   "ms": 4254,
    "msg": "网络请求失败（c.xpgtv.net）：connect ECONNREFUSED 150.109.75.112:443"
   },
   {
@@ -77,8 +77,8 @@
    "name": "Auete影视",
    "pack": "hpp",
    "ok": true,
-   "n": 45,
-   "ms": 400,
+   "n": 44,
+   "ms": 422,
    "msg": ""
   },
   {
@@ -87,7 +87,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 24,
-   "ms": 1180,
+   "ms": 1625,
    "msg": ""
   },
   {
@@ -95,8 +95,8 @@
    "name": "591AV",
    "pack": "hpp",
    "ok": true,
-   "n": 66,
-   "ms": 1372,
+   "n": 63,
+   "ms": 946,
    "msg": ""
   },
   {
@@ -105,7 +105,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 24,
-   "ms": 974,
+   "ms": 1287,
    "msg": ""
   },
   {
@@ -113,8 +113,8 @@
    "name": "avtoday",
    "pack": "hpp",
    "ok": true,
-   "n": 16,
-   "ms": 1388,
+   "n": 14,
+   "ms": 1958,
    "msg": ""
   },
   {
@@ -123,7 +123,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 61,
-   "ms": 1813,
+   "ms": 1862,
    "msg": ""
   },
   {
@@ -131,8 +131,8 @@
    "name": "911爆料网",
    "pack": "hpp",
    "ok": true,
-   "n": 100,
-   "ms": 887,
+   "n": 102,
+   "ms": 1641,
    "msg": ""
   },
   {
@@ -140,8 +140,8 @@
    "name": "91吃瓜",
    "pack": "hpp",
    "ok": true,
-   "n": 20,
-   "ms": 753,
+   "n": 19,
+   "ms": 1291,
    "msg": ""
   },
   {
@@ -150,7 +150,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 57,
-   "ms": 675,
+   "ms": 891,
    "msg": ""
   },
   {
@@ -158,8 +158,8 @@
    "name": "黄色仓库",
    "pack": "hpp",
    "ok": true,
-   "n": 58,
-   "ms": 1308,
+   "n": 59,
+   "ms": 1106,
    "msg": ""
   },
   {
@@ -168,7 +168,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 71,
-   "ms": 346,
+   "ms": 304,
    "msg": ""
   },
   {
@@ -177,7 +177,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 60,
-   "ms": 252,
+   "ms": 654,
    "msg": ""
   },
   {
@@ -186,17 +186,17 @@
    "pack": "hpp",
    "ok": true,
    "n": 100,
-   "ms": 2014,
+   "ms": 2491,
    "msg": ""
   },
   {
    "key": "hpp_duanju55.source",
    "name": "五五短剧",
    "pack": "hpp",
-   "ok": false,
-   "n": 0,
-   "ms": 2339,
-   "msg": "站点返回 502"
+   "ok": true,
+   "n": 24,
+   "ms": 994,
+   "msg": ""
   },
   {
    "key": "hpp_duanjutt",
@@ -204,7 +204,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 1497,
+   "ms": 2453,
    "msg": "首页与分类均为空"
   },
   {
@@ -213,7 +213,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 24,
-   "ms": 5141,
+   "ms": 5668,
    "msg": ""
   },
   {
@@ -222,7 +222,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 30,
-   "ms": 2475,
+   "ms": 3051,
    "msg": ""
   },
   {
@@ -231,7 +231,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 4101,
+   "ms": 4369,
    "msg": "分类 ID 不合法"
   },
   {
@@ -240,7 +240,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 590,
+   "ms": 856,
    "msg": "站点返回 403"
   },
   {
@@ -249,7 +249,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 60,
-   "ms": 444,
+   "ms": 679,
    "msg": ""
   },
   {
@@ -258,7 +258,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 60,
-   "ms": 3869,
+   "ms": 4892,
    "msg": ""
   },
   {
@@ -267,7 +267,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 466,
+   "ms": 702,
    "msg": "页面暂时不可用（HTTP 403）"
   },
   {
@@ -276,7 +276,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 128,
-   "ms": 943,
+   "ms": 918,
    "msg": ""
   },
   {
@@ -285,7 +285,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 32,
-   "ms": 1639,
+   "ms": 1624,
    "msg": ""
   },
   {
@@ -294,7 +294,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 896,
+   "ms": 1956,
    "msg": "页面暂时不可用（HTTP 403）"
   },
   {
@@ -303,7 +303,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 16,
-   "ms": 1466,
+   "ms": 1697,
    "msg": ""
   },
   {
@@ -311,8 +311,8 @@
    "name": "好好看",
    "pack": "hpp",
    "ok": true,
-   "n": 78,
-   "ms": 1650,
+   "n": 79,
+   "ms": 3973,
    "msg": ""
   },
   {
@@ -321,7 +321,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 5468,
+   "ms": 6209,
    "msg": "网络请求失败（www.hanjukankan.com）：Hostname/IP does not match certificate's a"
   },
   {
@@ -330,7 +330,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 169,
-   "ms": 985,
+   "ms": 1288,
    "msg": ""
   },
   {
@@ -339,7 +339,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 30,
-   "ms": 360,
+   "ms": 1297,
    "msg": ""
   },
   {
@@ -348,7 +348,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 1633,
+   "ms": 2340,
    "msg": "首页与分类均为空"
   },
   {
@@ -356,8 +356,8 @@
    "name": "黄桃短剧",
    "pack": "hpp",
    "ok": true,
-   "n": 93,
-   "ms": 1901,
+   "n": 85,
+   "ms": 1639,
    "msg": ""
   },
   {
@@ -366,7 +366,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 53,
-   "ms": 3512,
+   "ms": 4342,
    "msg": ""
   },
   {
@@ -375,7 +375,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 37,
-   "ms": 873,
+   "ms": 896,
    "msg": ""
   },
   {
@@ -384,7 +384,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 64,
-   "ms": 5574,
+   "ms": 5877,
    "msg": ""
   },
   {
@@ -392,8 +392,8 @@
    "name": "ikun资源站",
    "pack": "hpp",
    "ok": true,
-   "n": 110,
-   "ms": 2505,
+   "n": 112,
+   "ms": 2781,
    "msg": ""
   },
   {
@@ -401,8 +401,8 @@
    "name": "爱奇艺资源站",
    "pack": "hpp",
    "ok": true,
-   "n": 20,
-   "ms": 8070,
+   "n": 59,
+   "ms": 7783,
    "msg": ""
   },
   {
@@ -411,7 +411,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 44,
-   "ms": 840,
+   "ms": 1143,
    "msg": ""
   },
   {
@@ -420,7 +420,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 69,
-   "ms": 3596,
+   "ms": 3621,
    "msg": ""
   },
   {
@@ -429,7 +429,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 1340,
+   "ms": 2730,
    "msg": "页面暂时不可用（HTTP 429）"
   },
   {
@@ -438,7 +438,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 60,
-   "ms": 738,
+   "ms": 783,
    "msg": ""
   },
   {
@@ -447,7 +447,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 3379,
+   "ms": 4071,
    "msg": "响应不是合法 JSON"
   },
   {
@@ -456,8 +456,8 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 13632,
-   "msg": "HPP 调用超时（catalog.list > 7000ms）"
+   "ms": 7290,
+   "msg": "请求超时：www.juzong01.me"
   },
   {
    "key": "hpp_local.cxkjg",
@@ -465,7 +465,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 1150,
+   "ms": 1684,
    "msg": "创享影视 HTTP 512"
   },
   {
@@ -474,7 +474,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 50,
-   "ms": 1767,
+   "ms": 1699,
    "msg": ""
   },
   {
@@ -483,7 +483,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 650,
+   "ms": 1793,
    "msg": "站点入口已变化，请更新插件"
   },
   {
@@ -491,8 +491,8 @@
    "name": "西瓜影视",
    "pack": "hpp",
    "ok": true,
-   "n": 161,
-   "ms": 241,
+   "n": 140,
+   "ms": 483,
    "msg": ""
   },
   {
@@ -500,8 +500,8 @@
    "name": "PPnix",
    "pack": "hpp",
    "ok": true,
-   "n": 76,
-   "ms": 267,
+   "n": 77,
+   "ms": 346,
    "msg": ""
   },
   {
@@ -509,8 +509,8 @@
    "name": "18PORNY",
    "pack": "hpp",
    "ok": true,
-   "n": 81,
-   "ms": 913,
+   "n": 80,
+   "ms": 1130,
    "msg": ""
   },
   {
@@ -518,8 +518,8 @@
    "name": "量子资源网",
    "pack": "hpp",
    "ok": true,
-   "n": 107,
-   "ms": 2828,
+   "n": 116,
+   "ms": 3015,
    "msg": ""
   },
   {
@@ -528,7 +528,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 20,
-   "ms": 327,
+   "ms": 370,
    "msg": ""
   },
   {
@@ -537,7 +537,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 668,
+   "ms": 1248,
    "msg": "分类 ID 形如 category:Censored 或 genre:Amateur"
   },
   {
@@ -546,7 +546,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 61,
-   "ms": 588,
+   "ms": 805,
    "msg": ""
   },
   {
@@ -555,7 +555,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 109,
-   "ms": 2074,
+   "ms": 1954,
    "msg": ""
   },
   {
@@ -564,26 +564,26 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 1726,
+   "ms": 2409,
    "msg": "分类 ID 无效"
   },
   {
    "key": "hpp_mrds",
    "name": "每日大赛",
    "pack": "hpp",
-   "ok": true,
-   "n": 26,
-   "ms": 640,
-   "msg": ""
+   "ok": false,
+   "n": 0,
+   "ms": 4004,
+   "msg": "页面暂时不可用（HTTP 403）"
   },
   {
    "key": "hpp_mwxk62",
    "name": "KKAV",
    "pack": "hpp",
-   "ok": true,
-   "n": 30,
-   "ms": 6681,
-   "msg": ""
+   "ok": false,
+   "n": 0,
+   "ms": 7048,
+   "msg": "旧 API 分类不能映射为静态站分类，请重新选择分类"
   },
   {
    "key": "hpp_netflixgc.source",
@@ -591,7 +591,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 727,
+   "ms": 743,
    "msg": "站点返回 403"
   },
   {
@@ -600,7 +600,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 5762,
+   "ms": 7015,
    "msg": "分类 ID 无效"
   },
   {
@@ -609,7 +609,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 166,
+   "ms": 302,
    "msg": "分类 ID 不合法"
   },
   {
@@ -618,7 +618,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 68,
-   "ms": 273,
+   "ms": 339,
    "msg": ""
   },
   {
@@ -626,8 +626,8 @@
    "name": "Pornhub",
    "pack": "hpp",
    "ok": true,
-   "n": 35,
-   "ms": 1307,
+   "n": 34,
+   "ms": 3120,
    "msg": ""
   },
   {
@@ -635,8 +635,8 @@
    "name": "撸撸视频 Pornlulu",
    "pack": "hpp",
    "ok": true,
-   "n": 72,
-   "ms": 3380,
+   "n": 70,
+   "ms": 3557,
    "msg": ""
   },
   {
@@ -645,7 +645,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 388,
+   "ms": 555,
    "msg": "页面暂时不可用（HTTP 403）"
   },
   {
@@ -653,8 +653,8 @@
    "name": "PPP.Porn",
    "pack": "hpp",
    "ok": true,
-   "n": 76,
-   "ms": 2492,
+   "n": 79,
+   "ms": 2223,
    "msg": ""
   },
   {
@@ -663,7 +663,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 2532,
+   "ms": 2479,
    "msg": "页面暂时不可用（HTTP 522）"
   },
   {
@@ -672,7 +672,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 320,
+   "ms": 622,
    "msg": "Cloudflare 验证未通过：请在浏览器过验证后，把 cf_clearance 与 UA 填进插件设置"
   },
   {
@@ -681,7 +681,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 63,
-   "ms": 518,
+   "ms": 736,
    "msg": ""
   },
   {
@@ -690,7 +690,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 10,
-   "ms": 5623,
+   "ms": 5232,
    "msg": ""
   },
   {
@@ -699,7 +699,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 820,
+   "ms": 2495,
    "msg": "网络请求失败（op.ysdqjs.cn）：getaddrinfo ENOTFOUND op.ysdqjs.cn"
   },
   {
@@ -708,7 +708,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 7478,
+   "ms": 8376,
    "msg": "响应不是合法 JSON"
   },
   {
@@ -717,7 +717,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 19127,
+   "ms": 19227,
    "msg": "HPP 调用超时（catalog.list > 7000ms）"
   },
   {
@@ -726,7 +726,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 46,
-   "ms": 889,
+   "ms": 839,
    "msg": ""
   },
   {
@@ -735,7 +735,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 699,
+   "ms": 1472,
    "msg": "网络请求失败（www.xiaohys.com）：self-signed certificate; if the root CA is ins"
   },
   {
@@ -744,7 +744,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 24,
-   "ms": 2490,
+   "ms": 2649,
    "msg": ""
   },
   {
@@ -753,7 +753,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 20,
-   "ms": 6899,
+   "ms": 7519,
    "msg": ""
   },
   {
@@ -762,7 +762,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 74,
-   "ms": 1743,
+   "ms": 2011,
    "msg": ""
   },
   {
@@ -771,7 +771,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 60,
-   "ms": 748,
+   "ms": 772,
    "msg": ""
   },
   {
@@ -780,7 +780,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 548,
+   "ms": 696,
    "msg": "响应不是合法 JSON"
   },
   {
@@ -789,17 +789,17 @@
    "pack": "hpp",
    "ok": true,
    "n": 84,
-   "ms": 562,
+   "ms": 796,
    "msg": ""
   },
   {
    "key": "hpp_zhenguojian.agedm",
    "name": "AGE動漫",
    "pack": "hpp",
-   "ok": true,
-   "n": 100,
-   "ms": 739,
-   "msg": ""
+   "ok": false,
+   "n": 0,
+   "ms": 801,
+   "msg": "AGE 介面暫時不可用"
   },
   {
    "key": "hpp_zhenguojian.beabox",
@@ -807,7 +807,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 60,
-   "ms": 3673,
+   "ms": 3822,
    "msg": ""
   },
   {
@@ -816,7 +816,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 3,
+   "ms": 6,
    "msg": "首页与分类均为空"
   },
   {
@@ -825,7 +825,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 36,
-   "ms": 2151,
+   "ms": 3059,
    "msg": ""
   },
   {
@@ -834,7 +834,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 74,
-   "ms": 316,
+   "ms": 444,
    "msg": ""
   },
   {
@@ -843,7 +843,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 72,
-   "ms": 1296,
+   "ms": 1215,
    "msg": ""
   },
   {
@@ -852,7 +852,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 21,
-   "ms": 1776,
+   "ms": 2107,
    "msg": ""
   },
   {
@@ -861,7 +861,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 95,
-   "ms": 668,
+   "ms": 893,
    "msg": ""
   },
   {
@@ -870,7 +870,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 403,
+   "ms": 676,
    "msg": "帝果暫時不可用"
   },
   {
@@ -879,7 +879,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 12,
-   "ms": 1713,
+   "ms": 1652,
    "msg": ""
   },
   {
@@ -888,7 +888,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 817,
+   "ms": 926,
    "msg": "发果暫時不可用"
   },
   {
@@ -897,7 +897,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 23,
-   "ms": 2217,
+   "ms": 3004,
    "msg": ""
   },
   {
@@ -906,7 +906,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 10,
-   "ms": 806,
+   "ms": 1551,
    "msg": ""
   },
   {
@@ -915,7 +915,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 439,
+   "ms": 628,
    "msg": "Fyptt 请求失败"
   },
   {
@@ -924,7 +924,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 83,
-   "ms": 4142,
+   "ms": 3877,
    "msg": ""
   },
   {
@@ -933,7 +933,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 19129,
+   "ms": 19216,
    "msg": "HPP 调用超时（catalog.list > 7000ms）"
   },
   {
@@ -942,7 +942,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 31,
-   "ms": 264,
+   "ms": 356,
    "msg": ""
   },
   {
@@ -951,7 +951,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 36,
-   "ms": 3671,
+   "ms": 9933,
    "msg": ""
   },
   {
@@ -960,7 +960,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 63,
-   "ms": 1523,
+   "ms": 1603,
    "msg": ""
   },
   {
@@ -968,8 +968,8 @@
    "name": "黑桃影视",
    "pack": "hpp",
    "ok": true,
-   "n": 115,
-   "ms": 3329,
+   "n": 113,
+   "ms": 3578,
    "msg": ""
   },
   {
@@ -978,7 +978,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 442,
+   "ms": 556,
    "msg": "HentaiHaven 需要人機驗證，請在瀏覽器完成後重試"
   },
   {
@@ -987,7 +987,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 13423,
+   "ms": 14803,
    "msg": "花果暫時不可用"
   },
   {
@@ -996,7 +996,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 9908,
+   "ms": 10382,
    "msg": "黃豆加密回應長度無效"
   },
   {
@@ -1005,7 +1005,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 60,
-   "ms": 2215,
+   "ms": 2599,
    "msg": ""
   },
   {
@@ -1014,7 +1014,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 54,
-   "ms": 963,
+   "ms": 590,
    "msg": ""
   },
   {
@@ -1023,7 +1023,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 407,
+   "ms": 664,
    "msg": "Iwara 要求人機驗證"
   },
   {
@@ -1031,18 +1031,18 @@
    "name": "禁果短剧",
    "pack": "hpp",
    "ok": true,
-   "n": 24,
-   "ms": 17663,
+   "n": 48,
+   "ms": 2281,
    "msg": ""
   },
   {
    "key": "hpp_zhenguojian.koreanbjrecording",
    "name": "KoreanBJ 錄播",
    "pack": "hpp",
-   "ok": false,
-   "n": 0,
-   "ms": 235,
-   "msg": "錄播請求失敗（HTTP 403）"
+   "ok": true,
+   "n": 24,
+   "ms": 2290,
+   "msg": ""
   },
   {
    "key": "hpp_zhenguojian.maoguo",
@@ -1050,17 +1050,17 @@
    "pack": "hpp",
    "ok": true,
    "n": 9,
-   "ms": 3454,
+   "ms": 2416,
    "msg": ""
   },
   {
    "key": "hpp_zhenguojian.missav",
    "name": "MissAV",
    "pack": "hpp",
-   "ok": false,
-   "n": 0,
-   "ms": 1735,
-   "msg": "MissAV 请求失败"
+   "ok": true,
+   "n": 38,
+   "ms": 3850,
+   "msg": ""
   },
   {
    "key": "hpp_zhenguojian.niuguo",
@@ -1068,7 +1068,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 2146,
+   "ms": 2467,
    "msg": "牛果回傳資料格式無效"
   },
   {
@@ -1077,7 +1077,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 385,
+   "ms": 927,
    "msg": "皮果暫時不可用"
   },
   {
@@ -1086,7 +1086,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 12,
-   "ms": 1213,
+   "ms": 1120,
    "msg": ""
   },
   {
@@ -1095,7 +1095,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 29,
-   "ms": 2579,
+   "ms": 2681,
    "msg": ""
   },
   {
@@ -1104,7 +1104,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 24,
-   "ms": 1040,
+   "ms": 1186,
    "msg": ""
   },
   {
@@ -1113,7 +1113,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 46,
-   "ms": 1099,
+   "ms": 2512,
    "msg": ""
   },
   {
@@ -1122,7 +1122,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 3,
+   "ms": 4,
    "msg": "首页与分类均为空"
   },
   {
@@ -1131,7 +1131,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 2,
+   "ms": 3,
    "msg": "首页与分类均为空"
   },
   {
@@ -1140,7 +1140,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 3,
+   "ms": 4,
    "msg": "首页与分类均为空"
   },
   {
@@ -1148,8 +1148,8 @@
    "name": "SOOP 錄播",
    "pack": "hpp",
    "ok": true,
-   "n": 36,
-   "ms": 5816,
+   "n": 21,
+   "ms": 9542,
    "msg": ""
   },
   {
@@ -1158,7 +1158,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 47,
-   "ms": 3721,
+   "ms": 5116,
    "msg": ""
   },
   {
@@ -1167,7 +1167,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 3,
+   "ms": 4,
    "msg": "首页与分类均为空"
   },
   {
@@ -1175,8 +1175,8 @@
    "name": "SWAG 短影片",
    "pack": "hpp",
    "ok": true,
-   "n": 14,
-   "ms": 465,
+   "n": 15,
+   "ms": 952,
    "msg": ""
   },
   {
@@ -1185,7 +1185,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 12,
-   "ms": 1709,
+   "ms": 3631,
    "msg": ""
   },
   {
@@ -1194,7 +1194,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 95,
+   "ms": 154,
    "msg": "首页与分类均为空"
   },
   {
@@ -1203,7 +1203,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 119,
-   "ms": 777,
+   "ms": 1044,
    "msg": ""
   },
   {
@@ -1212,17 +1212,17 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 345,
+   "ms": 361,
    "msg": "网果暫時不可用"
   },
   {
    "key": "hpp_zhenguojian.wuguo",
    "name": "伍果",
    "pack": "hpp",
-   "ok": false,
-   "n": 0,
-   "ms": 8544,
-   "msg": "伍果暫時不可用"
+   "ok": true,
+   "n": 28,
+   "ms": 299,
+   "msg": ""
   },
   {
    "key": "hpp_zhenguojian.xingguo",
@@ -1230,7 +1230,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 20,
-   "ms": 6979,
+   "ms": 3946,
    "msg": ""
   },
   {
@@ -1239,7 +1239,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 2,
+   "ms": 4,
    "msg": "首页与分类均为空"
   },
   {
@@ -1248,7 +1248,7 @@
    "pack": "hpp",
    "ok": false,
    "n": 0,
-   "ms": 4129,
+   "ms": 5735,
    "msg": "首页与分类均为空"
   },
   {
@@ -1257,7 +1257,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 60,
-   "ms": 2291,
+   "ms": 2661,
    "msg": ""
   },
   {
@@ -1265,8 +1265,8 @@
    "name": "最大资源",
    "pack": "hpp",
    "ok": true,
-   "n": 165,
-   "ms": 2451,
+   "n": 166,
+   "ms": 3116,
    "msg": ""
   },
   {
@@ -1275,7 +1275,7 @@
    "pack": "hpp",
    "ok": true,
    "n": 93,
-   "ms": 1754,
+   "ms": 2131,
    "msg": ""
   },
   {
@@ -1283,8 +1283,8 @@
    "name": "360资源站",
    "pack": "hpp",
    "ok": true,
-   "n": 64,
-   "ms": 7698,
+   "n": 60,
+   "ms": 12929,
    "msg": ""
   }
  ]
