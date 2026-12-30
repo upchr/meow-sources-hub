@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-30T08:42:36Z",
+  "updated": "2026-12-30T20:27:23Z",
   "mode": "fresh",
-  "channel_count": 702,
-  "line_count": 2360,
+  "channel_count": 691,
+  "line_count": 2569,
   "epg_url": "http://epg.51zmt.top:8000/e.xml",
   "sources": [
     {
@@ -15,17 +15,17 @@
       "priority": 10,
       "fetch_status": 200,
       "used_url": "https://gh-proxy.com/raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv4.m3u",
-      "bytes": 71833,
-      "entries": 305,
-      "valid_urls": 305,
+      "bytes": 70653,
+      "entries": 301,
+      "valid_urls": 301,
       "valid_url_ratio": 1.0,
-      "upstream_updated_at": "2026-12-30T04:07:20Z",
+      "upstream_updated_at": "2026-12-30T16:09:36Z",
       "updated_source": "github_commit",
       "commits_7d": 28,
-      "age_hours": 4.6,
+      "age_hours": 4.3,
       "epg": "http://epg.51zmt.top:8000/e.xml",
-      "content_hash": "70d49abffa2de6638c61518f1cb15b5039fa356bae70371724ebf28f9d90b4bc",
-      "last_changed_at": "2026-12-30T08:42:36Z",
+      "content_hash": "13b45d853b9b07ad592c7a08ccff85433367de38b13976e7cb6a1729fbf54a4d",
+      "last_changed_at": "2026-12-30T20:27:23Z",
       "status": "fresh",
       "accepted": true
     },
@@ -46,7 +46,7 @@
       "upstream_updated_at": "2026-12-29T20:44:13Z",
       "updated_source": "m3u_date",
       "commits_7d": 5,
-      "age_hours": 12.0,
+      "age_hours": 23.7,
       "epg": "",
       "content_hash": "25864a47e91b6132b30390e25f7fc265473c93169c3ded2c0721f73d806cc12d",
       "last_changed_at": "2026-12-29T20:58:01Z",
@@ -77,41 +77,41 @@
   "merge": {
     "ignored_channels": 206,
     "ignored_urls": 0,
-    "dropped_conflicts": 69,
+    "dropped_conflicts": 72,
     "duplicate_lines": 434,
     "per_source_channels": {
-      "kimwang-lite": 516,
-      "best-fan": 52,
-      "vbskycn": 255
+      "vbskycn": 235,
+      "best-fan": 53,
+      "kimwang-lite": 507
     },
     "per_source_lines": {
-      "best-fan": 316,
-      "kimwang-lite": 1786,
-      "vbskycn": 258
+      "kimwang-lite": 1972,
+      "best-fan": 360,
+      "vbskycn": 237
     },
     "probe": {
       "enabled": true,
-      "candidates": 7407,
-      "ok": 2360,
-      "failed": 5047,
+      "candidates": 7400,
+      "ok": 2569,
+      "failed": 4831,
       "timeout_seconds": 8.0,
       "workers": 128,
-      "elapsed_seconds": 253.5,
+      "elapsed_seconds": 223.1,
       "sort": "resolution_codec_latency",
       "quality": {
-        "res_1080p_plus": 1263,
-        "res_720p": 688,
-        "res_576p": 269,
-        "res_sd_other": 70,
-        "res_unknown": 70,
-        "codec_h264": 2295,
-        "codec_hevc": 16,
-        "codec_other": 49,
+        "res_1080p_plus": 1404,
+        "res_720p": 628,
+        "res_576p": 344,
+        "res_sd_other": 68,
+        "res_unknown": 125,
+        "codec_h264": 2497,
+        "codec_hevc": 17,
+        "codec_other": 55,
         "codec_unknown": 0
       }
     },
-    "upstream_channel_count": 702,
-    "line_count": 2360,
+    "upstream_channel_count": 691,
+    "line_count": 2569,
     "epg_url": "http://epg.51zmt.top:8000/e.xml"
   }
 }
