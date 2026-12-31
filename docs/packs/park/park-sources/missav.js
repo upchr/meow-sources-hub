@@ -11,7 +11,7 @@ Park.register({
   },
   key: 'missav',
   name: 'MissAV',
-  version: '0.0.20', minAppVersion: '0.13.6',
+  version: '0.0.21', minAppVersion: '0.13.6',
   type: 'video',
   category: 'jav',
   color: '#EF4444',
@@ -241,8 +241,8 @@ Park.register({
       const retry = error.code === 'TIMEOUT' ||
         (error.code === 'NETWORK' && (!reason || ['DNS', 'CONNECTION', 'CONNECT_TIMEOUT', 'RECEIVE_TIMEOUT', 'SEND_TIMEOUT', 'NETWORK'].includes(reason))) ||
         (error.code === 'BLOCKED' && reason === 'FIREWALL_BLOCKED') ||
-        // WebView 也可能把验证页报告为 200，备用站仍走它自己的浏览器验证。
-        (['CLOUDFLARE', 'CONFIRM_REQUIRED'].includes(error.code) && [200, 403, 503].includes(error.status));
+        // 有验证入口时保留首次请求，切到备用站会让宿主无法验证后重读。
+        (error.code === 'CLOUDFLARE' && !error.url && [200, 403, 503].includes(error.status));
       if (!retry) throw error;
     }
     return read(this.BACKUP);

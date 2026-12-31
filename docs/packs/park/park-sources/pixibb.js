@@ -295,7 +295,7 @@
     return [...slugs];
   }
 
-  async function pixiItems(source, slugs, filters, {limit = slugs.length, allowPartial = false} = {}) {
+  async function pixiItems(source, slugs, filters, {limit = slugs.length, allowPartial = false, onFirstBatch} = {}) {
     const entries = [];
     let unavailable;
     // A recommendation page needs six matches and one lookahead. Avoid
@@ -319,6 +319,10 @@
       }));
       start += batch.length;
       entries.push(...batch.filter(Boolean));
+      if (onFirstBatch && entries.length && start < slugs.length && entries.length < limit) {
+        onFirstBatch(entries.slice());
+        onFirstBatch = null;
+      }
     }
     if (!entries.length && unavailable) throw unavailable;
     return entries;
@@ -341,7 +345,7 @@
     if (!slugs.length && !doc.querySelector('body.search-no-results,.no-results')) {
       throw Park.error('PARSE', '图集数据格式无效');
     }
-    return {items: await pixiItems(source, slugs, filters, {allowPartial: true}), page, hasNext: !!doc.querySelector('a.next[href],a[rel="next"][href]')};
+    return {items: await pixiItems(source, slugs, filters, {allowPartial: true, onFirstBatch: req.onFirstBatch}), page, hasNext: !!doc.querySelector('a.next[href],a[rel="next"][href]')};
   }
 
   async function htmlFeed(source, key, req) {
@@ -359,7 +363,7 @@
       popularCache.set(key, {slugs, time: Date.now()});
     }
     const pageSize = 6, start = (page - 1) * pageSize;
-    const entries = await pixiItems(source, slugs, filters, {limit: start + pageSize + 1});
+    const entries = await pixiItems(source, slugs, filters, {limit: start + pageSize + 1, onFirstBatch: req.onFirstBatch});
     return {items: entries.slice(start, start + pageSize), page, hasNext: entries.length > start + pageSize};
   }
 
@@ -440,7 +444,7 @@
     "PixiBB": "PixiBB"
   }
 },
-    key: SITE.key, name: SITE.name, version: '0.0.13', minAppVersion: '0.9.2', type: 'comic', category: 'gallery',
+    key: SITE.key, name: SITE.name, version: '0.0.14', minAppVersion: '0.9.2', type: 'comic', category: 'gallery',
     color: SITE.color, description: SITE.description, homepage: SITE.home, domains: [SITE.domain], language: SITE.language,
     network: {mode: 'native', vpnHint: true}, imageHeaders: {Referer: SITE.home + '/'},
     linkPatterns: ['((?:sexy|cosplay)\\.pixibb\\.com/[^/?#]+)(?:/|[?#]|$)', 'hub\\.pixibb\\.com/([^/?#]+)(?:/|[?#]|$)'], idPattern: '^(?:cosplay-)?[1-9]\\d{0,14}$',
