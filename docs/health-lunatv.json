@@ -1,5 +1,5 @@
 {
- "probed_at": "2026-12-30T20:31:24Z",
+ "probed_at": "2026-12-31T08:44:22Z",
  "total": 69,
  "usable": 56,
  "packs": {
@@ -15,7 +15,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 2547,
+   "ms": 585,
    "msg": ""
   },
   {
@@ -24,7 +24,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 325,
+   "ms": 330,
    "msg": ""
   },
   {
@@ -33,7 +33,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 239,
+   "ms": 289,
    "msg": ""
   },
   {
@@ -51,7 +51,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 50,
-   "ms": 1639,
+   "ms": 1757,
    "msg": ""
   },
   {
@@ -60,7 +60,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 50,
-   "ms": 347,
+   "ms": 501,
    "msg": ""
   },
   {
@@ -69,7 +69,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 141,
+   "ms": 166,
    "msg": ""
   },
   {
@@ -78,7 +78,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 100,
+   "ms": 291,
    "msg": ""
   },
   {
@@ -87,7 +87,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 573,
+   "ms": 628,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -96,7 +96,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 468,
+   "ms": 450,
    "msg": ""
   },
   {
@@ -105,7 +105,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 873,
+   "ms": 869,
    "msg": ""
   },
   {
@@ -114,7 +114,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 10,
-   "ms": 266,
+   "ms": 238,
    "msg": ""
   },
   {
@@ -123,7 +123,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 10,
-   "ms": 185,
+   "ms": 211,
    "msg": ""
   },
   {
@@ -132,7 +132,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 30,
+   "ms": 108,
    "msg": "<urlopen error [Errno -2] Name or service not known>"
   },
   {
@@ -141,7 +141,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 594,
+   "ms": 672,
    "msg": ""
   },
   {
@@ -150,7 +150,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 215,
+   "ms": 512,
    "msg": ""
   },
   {
@@ -159,7 +159,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1425,
+   "ms": 1219,
    "msg": ""
   },
   {
@@ -168,7 +168,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 172,
+   "ms": 199,
    "msg": ""
   },
   {
@@ -177,7 +177,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 1797,
+   "ms": 1973,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -186,7 +186,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 91,
+   "ms": 194,
    "msg": "<urlopen error [Errno 104] Connection reset by peer>"
   },
   {
@@ -195,7 +195,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 224,
+   "ms": 309,
    "msg": ""
   },
   {
@@ -204,7 +204,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 353,
+   "ms": 313,
    "msg": ""
   },
   {
@@ -213,7 +213,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 433,
+   "ms": 516,
    "msg": ""
   },
   {
@@ -222,7 +222,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1415,
+   "ms": 797,
    "msg": ""
   },
   {
@@ -231,7 +231,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 517,
+   "ms": 659,
    "msg": ""
   },
   {
@@ -240,7 +240,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 50,
-   "ms": 636,
+   "ms": 767,
    "msg": ""
   },
   {
@@ -249,7 +249,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 205,
+   "ms": 151,
    "msg": ""
   },
   {
@@ -258,7 +258,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 192,
+   "ms": 330,
    "msg": ""
   },
   {
@@ -267,7 +267,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 2864,
+   "ms": 4070,
    "msg": ""
   },
   {
@@ -276,7 +276,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 117,
+   "ms": 158,
    "msg": ""
   },
   {
@@ -285,7 +285,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 136,
+   "ms": 241,
    "msg": ""
   },
   {
@@ -294,7 +294,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 99,
+   "ms": 145,
    "msg": ""
   },
   {
@@ -303,7 +303,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 482,
+   "ms": 304,
    "msg": ""
   },
   {
@@ -312,7 +312,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 738,
+   "ms": 929,
    "msg": ""
   },
   {
@@ -321,7 +321,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 6,
+   "ms": 41,
    "msg": "<urlopen error [Errno -2] Name or service not known>"
   },
   {
@@ -330,7 +330,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1032,
+   "ms": 1278,
    "msg": ""
   },
   {
@@ -339,7 +339,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1711,
+   "ms": 1493,
    "msg": ""
   },
   {
@@ -348,7 +348,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 93,
+   "ms": 117,
    "msg": "HTTP Error 403: Forbidden"
   },
   {
@@ -357,7 +357,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 350,
+   "ms": 226,
    "msg": "空列表"
   },
   {
@@ -366,7 +366,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 251,
+   "ms": 272,
    "msg": ""
   },
   {
@@ -375,7 +375,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 869,
+   "ms": 964,
    "msg": ""
   },
   {
@@ -384,7 +384,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 326,
+   "ms": 327,
    "msg": ""
   },
   {
@@ -393,7 +393,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 11,
+   "ms": 68,
    "msg": "<urlopen error [Errno -2] Name or service not known>"
   },
   {
@@ -402,7 +402,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 104,
+   "ms": 339,
    "msg": ""
   },
   {
@@ -411,7 +411,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1080,
+   "ms": 984,
    "msg": ""
   },
   {
@@ -420,7 +420,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 874,
+   "ms": 821,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -429,7 +429,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 190,
+   "ms": 322,
    "msg": ""
   },
   {
@@ -438,7 +438,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 109,
+   "ms": 225,
    "msg": ""
   },
   {
@@ -447,7 +447,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 280,
+   "ms": 342,
    "msg": ""
   },
   {
@@ -456,7 +456,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 112,
+   "ms": 158,
    "msg": ""
   },
   {
@@ -465,7 +465,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 121,
+   "ms": 160,
    "msg": ""
   },
   {
@@ -474,7 +474,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 1047,
+   "ms": 862,
    "msg": ""
   },
   {
@@ -483,7 +483,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 671,
+   "ms": 419,
    "msg": ""
   },
   {
@@ -492,7 +492,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 709,
+   "ms": 1791,
    "msg": "HTTP Error 500: Internal Server Error"
   },
   {
@@ -501,7 +501,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 252,
+   "ms": 453,
    "msg": ""
   },
   {
@@ -510,7 +510,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 671,
+   "ms": 312,
    "msg": ""
   },
   {
@@ -519,7 +519,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 218,
+   "ms": 344,
    "msg": ""
   },
   {
@@ -528,7 +528,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 2242,
+   "ms": 1829,
    "msg": ""
   },
   {
@@ -537,7 +537,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 780,
+   "ms": 677,
    "msg": ""
   },
   {
@@ -546,7 +546,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 889,
+   "ms": 675,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -555,7 +555,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 528,
+   "ms": 618,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -564,7 +564,7 @@
    "pack": "lunatv",
    "ok": false,
    "n": 0,
-   "ms": 912,
+   "ms": 650,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -572,8 +572,8 @@
    "name": "🔞小鸡资源",
    "pack": "lunatv",
    "ok": true,
-   "n": 1,
-   "ms": 195,
+   "n": 20,
+   "ms": 672,
    "msg": ""
   },
   {
@@ -582,7 +582,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 496,
+   "ms": 587,
    "msg": ""
   },
   {
@@ -591,7 +591,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 298,
+   "ms": 569,
    "msg": ""
   },
   {
@@ -600,7 +600,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 356,
+   "ms": 310,
    "msg": ""
   },
   {
@@ -609,7 +609,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 676,
+   "ms": 499,
    "msg": ""
   },
   {
@@ -618,7 +618,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 194,
+   "ms": 362,
    "msg": ""
   },
   {
@@ -627,7 +627,7 @@
    "pack": "lunatv",
    "ok": true,
    "n": 20,
-   "ms": 211,
+   "ms": 334,
    "msg": ""
   }
  ]
