@@ -1,17 +1,17 @@
 /* MissAV: only parse page data. Packed media strings are decoded without eval. */
 Park.register({
   i18n: {
-    "zh-Hant": {"MissAV 返回 HTTP {value0}": "MissAV 傳回 HTTP {value0}", "发行日期": "發行日期", "收藏最多": "收藏最多", "中文字幕": "中文字幕", "无码流出": "無碼流出", "真人成人视频，支持多清晰度播放与安卓离线下载": "真人成人影片，支援多畫質播放與 Android 離線下載"},
-    "ja": {"MissAV 返回 HTTP {value0}": "MissAV が HTTP {value0} を返しました", "发行日期": "発売日", "收藏最多": "お気に入り数順", "中文字幕": "中国語字幕", "无码流出": "無修正流出", "真人成人视频，支持多清晰度播放与安卓离线下载": "実写の成人向け動画。複数画質での再生と Android のオフラインダウンロードに対応"},
-    "ko": {"MissAV 返回 HTTP {value0}": "MissAV가 HTTP {value0}을 반환했습니다", "发行日期": "출시일", "收藏最多": "즐겨찾기 많은 순", "中文字幕": "중국어 자막", "无码流出": "무수정 유출", "真人成人视频，支持多清晰度播放与安卓离线下载": "실사 성인 동영상, 여러 화질 재생 및 Android 오프라인 다운로드 지원"},
-    "en": {"MissAV 返回 HTTP {value0}": "MissAV returned HTTP {value0}", "发行日期": "Release date", "收藏最多": "Most saved", "中文字幕": "Chinese subtitles", "无码流出": "Uncensored leak", "真人成人视频，支持多清晰度播放与安卓离线下载": "Live-action adult videos with multiple playback resolutions and Android offline downloads"},
-    "es": {"MissAV 返回 HTTP {value0}": "MissAV devolvió HTTP {value0}", "发行日期": "Fecha de lanzamiento", "收藏最多": "Más guardados", "中文字幕": "Subtítulos en chino", "无码流出": "Filtración sin censura", "真人成人视频，支持多清晰度播放与安卓离线下载": "Videos para adultos de acción real con varias resoluciones y descargas sin conexión en Android"},
-    "ru": {"MissAV 返回 HTTP {value0}": "MissAV вернул HTTP {value0}", "发行日期": "Дата выпуска", "收藏最多": "Больше всего добавлений в избранное", "中文字幕": "Китайские субтитры", "无码流出": "Утечка без цензуры", "真人成人视频，支持多清晰度播放与安卓离线下载": "Видео для взрослых с реальными актёрами, выбором качества и офлайн-загрузкой на Android"},
-    "ar": {"MissAV 返回 HTTP {value0}": "أعاد MissAV حالة HTTP {value0}", "发行日期": "تاريخ الإصدار", "收藏最多": "الأكثر حفظًا", "中文字幕": "ترجمة صينية", "无码流出": "تسريب بدون رقابة", "真人成人视频，支持多清晰度播放与安卓离线下载": "فيديوهات للبالغين بممثلين حقيقيين، مع خيارات متعددة للجودة والتنزيل دون اتصال على Android"},
+    "zh-Hant": {"首选浏览域名": "首選瀏覽網域", "MissAV 返回 HTTP {value0}": "MissAV 傳回 HTTP {value0}", "发行日期": "發行日期", "收藏最多": "收藏最多", "中文字幕": "中文字幕", "无码流出": "無碼流出", "真人成人视频，支持多清晰度播放与安卓离线下载": "真人成人影片，支援多畫質播放與 Android 離線下載"},
+    "ja": {"首选浏览域名": "優先する閲覧用ドメイン", "MissAV 返回 HTTP {value0}": "MissAV が HTTP {value0} を返しました", "发行日期": "発売日", "收藏最多": "お気に入り数順", "中文字幕": "中国語字幕", "无码流出": "無修正流出", "真人成人视频，支持多清晰度播放与安卓离线下载": "実写の成人向け動画。複数画質での再生と Android のオフラインダウンロードに対応"},
+    "ko": {"首选浏览域名": "기본 탐색 도메인", "MissAV 返回 HTTP {value0}": "MissAV가 HTTP {value0}을 반환했습니다", "发行日期": "출시일", "收藏最多": "즐겨찾기 많은 순", "中文字幕": "중국어 자막", "无码流出": "무수정 유출", "真人成人视频，支持多清晰度播放与安卓离线下载": "실사 성인 동영상, 여러 화질 재생 및 Android 오프라인 다운로드 지원"},
+    "en": {"首选浏览域名": "Preferred browsing domain", "MissAV 返回 HTTP {value0}": "MissAV returned HTTP {value0}", "发行日期": "Release date", "收藏最多": "Most saved", "中文字幕": "Chinese subtitles", "无码流出": "Uncensored leak", "真人成人视频，支持多清晰度播放与安卓离线下载": "Live-action adult videos with multiple playback resolutions and Android offline downloads"},
+    "es": {"首选浏览域名": "Dominio preferido para navegar", "MissAV 返回 HTTP {value0}": "MissAV devolvió HTTP {value0}", "发行日期": "Fecha de lanzamiento", "收藏最多": "Más guardados", "中文字幕": "Subtítulos en chino", "无码流出": "Filtración sin censura", "真人成人视频，支持多清晰度播放与安卓离线下载": "Videos para adultos de acción real con varias resoluciones y descargas sin conexión en Android"},
+    "ru": {"首选浏览域名": "Предпочитаемый домен для просмотра", "MissAV 返回 HTTP {value0}": "MissAV вернул HTTP {value0}", "发行日期": "Дата выпуска", "收藏最多": "Больше всего добавлений в избранное", "中文字幕": "Китайские субтитры", "无码流出": "Утечка без цензуры", "真人成人视频，支持多清晰度播放与安卓离线下载": "Видео для взрослых с реальными актёрами, выбором качества и офлайн-загрузкой на Android"},
+    "ar": {"首选浏览域名": "نطاق التصفح المفضل", "MissAV 返回 HTTP {value0}": "أعاد MissAV حالة HTTP {value0}", "发行日期": "تاريخ الإصدار", "收藏最多": "الأكثر حفظًا", "中文字幕": "ترجمة صينية", "无码流出": "تسريب بدون رقابة", "真人成人视频，支持多清晰度播放与安卓离线下载": "فيديوهات للبالغين بممثلين حقيقيين، مع خيارات متعددة للجودة والتنزيل دون اتصال على Android"},
   },
   key: 'missav',
   name: 'MissAV',
-  version: '0.0.21', minAppVersion: '0.13.6',
+  version: '0.0.22', minAppVersion: '0.13.6',
   type: 'video',
   category: 'jav',
   color: '#EF4444',
@@ -27,6 +27,8 @@ Park.register({
   media: {mode: 'browser', scope: 'session', origin: 'https://missav.live'},
   settings: [{key: 'quality', type: 'select', label: '默认清晰度', default: '1080', options: [
     {value: '1080', label: '1080P'}, {value: '720', label: '720P'}, {value: '480', label: '480P'},
+  ]}, {key: 'browseDomain', type: 'select', label: '首选浏览域名', default: 'missav.live', options: [
+    {value: 'missav.live', label: 'missav.live'}, {value: 'missav.ai', label: 'missav.ai'},
   ]}],
   rankings: [{key: 'today-hot', label: '今日热门', category: 'jav', section: 'site', metric: '站内热门', feed: 'today-hot'},
     {key: 'weekly-hot', label: '本周热门', category: 'jav', section: 'site', metric: '站内热门', feed: 'weekly-hot'},
@@ -126,7 +128,7 @@ Park.register({
         }
       }
       if (!state) {
-        const {doc, origin: site} = await this.getPage('/cn/new', undefined, origin);
+        const {doc, origin: site} = await this.getPage('/cn/new', undefined, origin, true);
         const item = this.cards(doc)[0];
         if (!item) throw Park.error('PARSE', '原站互动数据无效');
         state = await this.interactionState(item.id, site);
@@ -146,7 +148,7 @@ Park.register({
   },
 
   async interactionState(id, origin) {
-    const {html, origin: site} = await this.getPage('/cn/' + this.validId(id), undefined, origin);
+    const {html, origin: site} = await this.getPage('/cn/' + this.validId(id), undefined, origin, true);
     const match = /\/api\/items\/([a-zA-Z0-9_-]+)\/view/.exec(html);
     if (!match) throw Park.error('PARSE', '原站互动数据无效');
     return this.viewState(match[1], site);
@@ -220,8 +222,8 @@ Park.register({
     return value;
   },
 
-  // 浏览器会话按目标域名隔离。独立读取优先主站，绑定会话的后续请求不再切换。
-  async siteGet(path, options, pinned) {
+  // 首选域名仅用于公开浏览。登录、收藏和已绑定会话的请求沿用原来的来源。
+  async siteGet(path, options, pinned, preferBackup = false) {
     const read = async origin => {
       if (origin !== this.BASE && origin !== this.BACKUP) throw Park.error('BLOCKED', '访问受限');
       const url = origin + path;
@@ -233,9 +235,11 @@ Park.register({
       return {response, origin: site};
     };
     if (pinned) return read(pinned);
+    const first = preferBackup ? this.BACKUP : this.BASE;
+    const fallback = preferBackup ? this.BASE : this.BACKUP;
     try {
-      const result = await read(this.BASE);
-      if (result.origin === this.BACKUP || ![403, 408, 500, 502, 503, 504].includes(result.response.status)) return result;
+      const result = await read(first);
+      if (result.origin === fallback || ![403, 408, 500, 502, 503, 504].includes(result.response.status)) return result;
     } catch (error) {
       const reason = error.diagnostics?.reason;
       const retry = error.code === 'TIMEOUT' ||
@@ -245,11 +249,12 @@ Park.register({
         (error.code === 'CLOUDFLARE' && !error.url && [200, 403, 503].includes(error.status));
       if (!retry) throw error;
     }
-    return read(this.BACKUP);
+    return read(fallback);
   },
 
-  async getPage(path, params, pinned) {
-    const {response, origin} = await this.siteGet(path, {params, document: true}, pinned);
+  async getPage(path, params, pinned, account = false) {
+    const preferBackup = !account && this.config?.browseDomain === 'missav.ai';
+    const {response, origin} = await this.siteGet(path, {params, document: true}, pinned, preferBackup);
     if (response.status === 404) throw Park.error('NOT_FOUND', '影片不存在');
     if (!response.ok) throw Park.error('HTTP', 'MissAV 返回 HTTP {value0}', { params: {value0: response.status},status: response.status});
     const doc = Park.html.parse(response.body);

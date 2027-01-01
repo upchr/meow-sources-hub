@@ -432,6 +432,24 @@ function mediaFromCover(cover, pageURL) {
     return address.origin + address.pathname.replace(/\/1\.(?:jpg|jpeg|png|webp)$/i, '/1000k/index.m3u8');
   } catch { return ''; }
 }
+function styleURL(tag, pageURL) {
+  const style = attr(tag, 'style');
+  if (!style) return '';
+  const found = /url\(\s*["']?([^"')]+)/i.exec(style);
+  return found ? absoluteURL(found[1], pageURL) : '';
+}
+function videoCoverFromHTML(html, pageURL) {
+  const source = text(html);
+  const mainClass = /(?:^|\s)(?:video-before-ad|video-box|video-player|player-box|play-box|video-cover)(?:\s|$)/i;
+  const tagPattern = /<[^>]*\bclass=(["'])([^"']*)\1[^>]*>/gi;
+  let match;
+  while ((match = tagPattern.exec(source))) {
+    if (!mainClass.test(match[2])) continue;
+    const address = styleURL(match[0], pageURL);
+    if (mediaFromCover(address, pageURL)) return address;
+  }
+  return '';
+}
 
 export default function createPlugin(hg) {
   async function fetchHTML(url, ctx, referer) {
@@ -513,9 +531,7 @@ export default function createPlugin(hg) {
     const heading = /<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]>/i.exec(html);
     const title = truncate(firstText(data.vod_name, heading && heading[1]), 256);
     if (!title) pluginError(hg, 'UPSTREAM_CHANGED', '帝果詳情缺少影片名稱');
-    const style = /\bstyle=(["'])([\s\S]*?)\1/i.exec(html);
-    const background = style ? /url\(\s*["']?([^"')]+)/i.exec(style[2]) : null;
-    const cover = absoluteURL(player.poster, pageURL) || absoluteURL(background && background[1], pageURL) || cardCover(html, pageURL);
+    const cover = absoluteURL(player.poster, pageURL) || videoCoverFromHTML(html, pageURL);
     const description = truncate(classText(html, 'desc'), 12000);
     const tags = [], seenTags = new Set();
     const addTag = value => {
@@ -571,9 +587,7 @@ export default function createPlugin(hg) {
     const data = object(player.vod_data);
     let address = playerURL(player, pageURL);
     if (!address && line === 1 && episode === 1) {
-      const style = /\bstyle=(["'])([\s\S]*?)\1/i.exec(html);
-      const background = style ? /url\(\s*["']?([^"')]+)/i.exec(style[2]) : null;
-      const cover = absoluteURL(player.poster, pageURL) || absoluteURL(background && background[1], pageURL) || cardCover(html, pageURL);
+      const cover = videoCoverFromHTML(html, pageURL);
       address = mediaFromCover(cover, pageURL);
     }
     if (!address) pluginError(hg, 'UPSTREAM_CHANGED', '帝果未提供該集播放地址');

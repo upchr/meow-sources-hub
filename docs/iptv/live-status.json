@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-31T20:42:40Z",
+  "updated": "2027-01-01T08:56:54Z",
   "mode": "fresh",
-  "channel_count": 632,
-  "line_count": 2428,
+  "channel_count": 674,
+  "line_count": 2311,
   "epg_url": "http://epg.51zmt.top:8000/e.xml",
   "sources": [
     {
@@ -15,17 +15,17 @@
       "priority": 10,
       "fetch_status": 200,
       "used_url": "https://gh-proxy.com/raw.githubusercontent.com/vbskycn/iptv/refs/heads/master/tv/iptv4.m3u",
-      "bytes": 62765,
-      "entries": 270,
-      "valid_urls": 270,
+      "bytes": 69834,
+      "entries": 296,
+      "valid_urls": 296,
       "valid_url_ratio": 1.0,
-      "upstream_updated_at": "2026-12-31T16:09:52Z",
+      "upstream_updated_at": "2027-01-01T04:08:31Z",
       "updated_source": "github_commit",
       "commits_7d": 28,
-      "age_hours": 4.5,
+      "age_hours": 4.8,
       "epg": "http://epg.51zmt.top:8000/e.xml",
-      "content_hash": "44d422e57cb48765fd9eea4c0deef310c4d9a243d3d34c974d8890d0f3249d13",
-      "last_changed_at": "2026-12-31T20:42:40Z",
+      "content_hash": "0be7180b2fb220c7c8cdda806f91a6f013eb61f776d98e723ea88a1708a93381",
+      "last_changed_at": "2027-01-01T08:56:54Z",
       "status": "fresh",
       "accepted": true
     },
@@ -46,7 +46,7 @@
       "upstream_updated_at": "2026-12-30T20:39:29Z",
       "updated_source": "m3u_date",
       "commits_7d": 5,
-      "age_hours": 24.1,
+      "age_hours": 36.3,
       "epg": "",
       "content_hash": "4040c72ed29e3472d5176c1eaddcd4377310702dea7e1f68d7f0c771e3dadc87",
       "last_changed_at": "2026-12-31T08:39:44Z",
@@ -63,55 +63,55 @@
       "priority": 30,
       "fetch_status": 200,
       "used_url": "https://raw.githubusercontent.com/kimwang1978/collect-txt/main/bbxx365_lite.m3u",
-      "bytes": 1145016,
-      "entries": 7469,
-      "valid_urls": 7450,
+      "bytes": 1153573,
+      "entries": 7505,
+      "valid_urls": 7486,
       "valid_url_ratio": 0.997,
       "status": "probe_only",
       "accepted": true,
       "note": "仅按 GitHub Actions 探活筛选",
       "epg": "https://live.fanmingming.cn/e.xml",
-      "content_hash": "d4fdfbcf2879db0e9aacefdba871d33127c187fde452c334b65857d76bd36a5a"
+      "content_hash": "9db0349e436c1dca8e4a0ca2cdf4a81f3b63d1d2416305e0e7e96ff1ea65555c"
     }
   ],
   "merge": {
     "ignored_channels": 206,
     "ignored_urls": 0,
-    "dropped_conflicts": 70,
-    "duplicate_lines": 439,
+    "dropped_conflicts": 68,
+    "duplicate_lines": 446,
     "per_source_channels": {
-      "kimwang-lite": 477,
       "best-fan": 52,
-      "vbskycn": 204
+      "kimwang-lite": 502,
+      "vbskycn": 221
     },
     "per_source_lines": {
-      "kimwang-lite": 1879,
-      "best-fan": 342,
-      "vbskycn": 207
+      "best-fan": 303,
+      "kimwang-lite": 1784,
+      "vbskycn": 224
     },
     "probe": {
       "enabled": true,
-      "candidates": 7410,
-      "ok": 2428,
-      "failed": 4982,
+      "candidates": 7467,
+      "ok": 2311,
+      "failed": 5156,
       "timeout_seconds": 8.0,
       "workers": 128,
-      "elapsed_seconds": 240.4,
+      "elapsed_seconds": 255.4,
       "sort": "resolution_codec_latency",
       "quality": {
-        "res_1080p_plus": 1397,
-        "res_720p": 576,
-        "res_576p": 324,
-        "res_sd_other": 69,
-        "res_unknown": 62,
-        "codec_h264": 2366,
-        "codec_hevc": 14,
-        "codec_other": 48,
+        "res_1080p_plus": 1167,
+        "res_720p": 709,
+        "res_576p": 296,
+        "res_sd_other": 73,
+        "res_unknown": 66,
+        "codec_h264": 2259,
+        "codec_hevc": 15,
+        "codec_other": 37,
         "codec_unknown": 0
       }
     },
-    "upstream_channel_count": 632,
-    "line_count": 2428,
+    "upstream_channel_count": 674,
+    "line_count": 2311,
     "epg_url": "http://epg.51zmt.top:8000/e.xml"
   }
 }
