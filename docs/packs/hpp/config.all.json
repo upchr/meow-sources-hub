@@ -198,6 +198,13 @@
       "searchable": 1
     },
     {
+      "key": "hpp_haijiao",
+      "name": "海角",
+      "type": 3,
+      "api": "hpp:haijiao",
+      "searchable": 1
+    },
+    {
       "key": "hpp_hanime",
       "name": "Hanime1",
       "type": 3,

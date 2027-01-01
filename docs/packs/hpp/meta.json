@@ -6,7 +6,7 @@
       "name": "leohenshuai",
       "manifest": "https://raw.githubusercontent.com/leohenshuai/hghub-plugins/main/manifest.json",
       "candidate": 20,
-      "skipped": 2
+      "skipped": 3
     },
     {
       "name": "lionlee0724",
@@ -52,13 +52,18 @@
     }
   ],
   "candidate_total": 213,
-  "selected_total": 142,
-  "duplicate_id_dropped": 54,
+  "selected_total": 143,
+  "duplicate_id_dropped": 53,
   "duplicate_name_dropped": 17,
   "skipped": [
     {
       "upstream": "leohenshuai",
       "id": "91porn",
+      "reason": "宿主不支持: webview"
+    },
+    {
+      "upstream": "leohenshuai",
+      "id": "mrds",
       "reason": "宿主不支持: webview"
     },
     {
@@ -154,9 +159,9 @@
     },
     {
       "id": "hanime",
-      "upstream": "leohenshuai",
-      "version": "1.0.4",
-      "reason": "同 ID 已被 lionlee0724@1.0.5 取代"
+      "upstream": "lionlee0724",
+      "version": "1.0.5",
+      "reason": "同 ID 已被 leohenshuai@1.0.5 取代"
     },
     {
       "id": "haose",
@@ -187,12 +192,6 @@
       "upstream": "lionlee0724",
       "version": "1.0.3",
       "reason": "同 ID 已被 leohenshuai@1.0.3 取代"
-    },
-    {
-      "id": "mrds",
-      "upstream": "lionlee0724",
-      "version": "1.0.3",
-      "reason": "同 ID 已被 leohenshuai@1.0.4 取代"
     },
     {
       "id": "mwxk62",
@@ -402,7 +401,7 @@
       "id": "hanime",
       "upstream": "CoderL98",
       "version": "1.0.1",
-      "reason": "同 ID 已被 lionlee0724@1.0.5 取代"
+      "reason": "同 ID 已被 leohenshuai@1.0.5 取代"
     },
     {
       "id": "hdmoli",
@@ -492,7 +491,7 @@
       "id": "zhenguojian.hanime",
       "name": "Hanime1",
       "upstream": "davncl-star",
-      "reason": "同名站点已保留 hanime（lionlee0724@1.0.5）"
+      "reason": "同名站点已保留 hanime（leohenshuai@1.0.5）"
     },
     {
       "id": "zhenguojian.hdmoli",

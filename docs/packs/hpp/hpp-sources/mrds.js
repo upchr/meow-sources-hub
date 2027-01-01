@@ -1,9 +1,9 @@
 export const meta = {
   id: 'mrds',
   name: '每日大赛',
-  version: '1.0.4',
+  version: '1.0.3',
   protocol: 1,
-  description: '每日大赛（mrds.com，吃瓜站，含多条镜像线路可切换）：15 个栏目、搜索、详情与 HLS 播放。',
+  description: '每日大赛（mrds.com，吃瓜站，含多条镜像线路可切换）：20 个栏目、搜索、详情与 HLS 播放。',
   author: 'community',
   kind: 'source',
   mature: true,
@@ -18,12 +18,13 @@ export const meta = {
 const SITE = 'https://mrds.com';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
-// 前 12 个来自 Swift 项目，全部实测可用；czds/omjp/tgds 是站点「热门大赛」导航里的真实栏目（实测各 ~28 条），为新增
+// 按站点当前分类导航顺序保留真实栏目 ID。
 const CATEGORIES = [
   ['mrds', '每日大赛'], ['ztds', '主题大赛'], ['rstt', '热搜吃瓜'], ['xazd', '校园学生'],
   ['blyp', '必撸大赛'], ['fctg', '反差泄密'], ['mhds', '网红黑料'], ['lqdp', '猎奇重口'],
   ['jdsj', 'AV看片'], ['mxwh', '明星大赛'], ['smdh', '动漫之家'], ['dypd', '影视国漫'],
-  ['czds', '寸止挑战'], ['omjp', '欧美精品'], ['tgds', '投稿原创'],
+  ['mtds', 'cos写真'], ['ysds', '声控ASMR'], ['czds', '寸止挑战'], ['hjds', '混剪PMV'],
+  ['tgds', '原创投稿'], ['omjp', '欧美精品'], ['qwcs', '全网参赛'], ['aijc', 'AI剧场'],
 ];
 
 
@@ -39,10 +40,7 @@ function imgRef(url) {
 }
 
 export default function (hg) {
-  const ENDPOINT_URLS = [SITE, 'https://www.mrds66.com', 'https://capital.opukapynj.cc'];
-  let activeOrigin = '';
   function origin() {
-    if (activeOrigin) return activeOrigin;
     const cur = hg.endpoint && hg.endpoint.current;
     if (cur && typeof cur.url === 'string' && cur.url) return cur.url.replace(/\/$/, '');
     return SITE;
@@ -59,51 +57,11 @@ export default function (hg) {
     try { return encodeURI(decodeURI(u)); } catch (e) { return encodeURI(u); }
   }
 
-  // 同一路径请求已声明的镜像，不拿首页 200 当作目标页面/视频可用。
-  // 仅在本实例记住成功镜像，不修改宿主当前线路或持久设置。
   async function fetchHtml(url, ctx, allow404) {
-    const deadline = Date.now() + 15000;
-    const known = ENDPOINT_URLS.slice();
-    const parsed = new URL(url);
-    const candidates = [parsed.origin];
-    if (known.indexOf(parsed.origin) >= 0) known.forEach(function (u) { if (candidates.indexOf(u) < 0) candidates.push(u); });
-    let last;
-    for (let i = 0; i < candidates.length; i++) {
-      if (ctx && ctx.signal && ctx.signal.aborted) fail('CANCELLED', '调用已取消');
-      const left = deadline - Date.now();
-      if (left <= 0) { last = new hg.PluginError('TIMEOUT', '镜像切换预算已用尽'); break; }
-      const base = candidates[i];
-      let res;
-      try {
-        res = await hg.http.fetch({ url: base + url.slice(parsed.origin.length),
-          headers: Object.assign({}, headers(), { Referer: base + '/' }), responseType: 'text',
-          timeoutMs: Math.min(6000, left), retry: 0, credentials: 'omit', maxBytes: 6 * 1024 * 1024, signal: ctx && ctx.signal });
-      } catch (e) {
-        if (!e || ['NETWORK', 'TIMEOUT'].indexOf(e.code) < 0) throw e;
-        last = e; continue;
-      }
-      if (ctx && ctx.signal && ctx.signal.aborted) fail('CANCELLED', '调用已取消');
-      if (res.status === 404) { if (allow404) return ''; fail('NOT_FOUND', '页面不存在'); }
-      if (res.status === 401) fail('AUTH_REQUIRED', '页面需要登录');
-      if (res.status === 429) fail('RATE_LIMITED', '站点请求过于频繁，请稍后重试');
-      if (res.status === 403 || res.status === 408 || res.status >= 500) {
-        last = new hg.PluginError('UPSTREAM_ERROR', '页面暂时不可用（HTTP ' + res.status + '）'); continue;
-      }
-      if (!res.ok) fail('UPSTREAM_ERROR', '页面暂时不可用（HTTP ' + res.status + '）');
-      const body = typeof res.data === 'string' ? res.data : '';
-      const sample = body.slice(0, 65536);
-      // 目标页面必须有本站内容标记；空页、停放页、200 验证页不晋升为当前镜像。
-      const challenge = /cf-chl-|challenge-platform|<title>\s*(?:Just a moment|Attention Required)|Checking your browser|verify you are human/i.test(sample);
-      const content = /class=["'][^"']*(?:dplayer|post-title|post-content|post-card|post-list|page-navigator)|<article\b/i.test(body)
-        // 搜索零结果页没有任何文章标记，只有主题的空状态块
-        || (parsed.pathname.indexOf('/search/') === 0 && /class=["']empty-state-block["']/.test(body));
-      if (!body.trim() || challenge || !content) {
-        last = new hg.PluginError('UPSTREAM_CHANGED', '镜像未返回可识别的目标内容页'); continue;
-      }
-      activeOrigin = base;
-      return body;
-    }
-    throw last || new hg.PluginError('NETWORK', '所有已声明镜像均不可达');
+    const res = await hg.http.fetch({ url, headers: headers(), responseType: 'text', timeoutMs: 15000, retry: 1, credentials: 'omit', maxBytes: 6 * 1024 * 1024, signal: ctx && ctx.signal });
+    if (res.status === 404 && allow404) return '';
+    if (!res.ok) fail('UPSTREAM_ERROR', '页面暂时不可用（HTTP ' + res.status + '）');
+    return res.data;
   }
 
   // 下一页：分页条里存在 <li class="next">（越界页会 404，不能按条目数判断）
