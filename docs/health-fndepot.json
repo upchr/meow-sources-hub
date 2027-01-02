@@ -1,5 +1,5 @@
 {
- "probed_at": "2027-01-01T21:05:06Z",
+ "probed_at": "2027-01-02T08:38:51Z",
  "total": 39,
  "usable": 33,
  "packs": {
@@ -15,7 +15,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 248,
+   "ms": 855,
    "msg": ""
   },
   {
@@ -24,7 +24,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1266,
+   "ms": 1151,
    "msg": ""
   },
   {
@@ -33,7 +33,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 101,
+   "ms": 129,
    "msg": ""
   },
   {
@@ -42,7 +42,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 184,
+   "ms": 214,
    "msg": ""
   },
   {
@@ -51,7 +51,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 93,
+   "ms": 230,
    "msg": ""
   },
   {
@@ -60,7 +60,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 164,
+   "ms": 272,
    "msg": ""
   },
   {
@@ -69,7 +69,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 59,
+   "ms": 154,
    "msg": ""
   },
   {
@@ -78,7 +78,7 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 736,
+   "ms": 479,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -87,7 +87,7 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 725,
+   "ms": 517,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -96,7 +96,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 204,
+   "ms": 284,
    "msg": ""
   },
   {
@@ -105,7 +105,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1222,
+   "ms": 1327,
    "msg": ""
   },
   {
@@ -114,7 +114,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 911,
+   "ms": 811,
    "msg": ""
   },
   {
@@ -123,7 +123,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 231,
+   "ms": 274,
    "msg": ""
   },
   {
@@ -132,7 +132,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 233,
+   "ms": 228,
    "msg": ""
   },
   {
@@ -141,7 +141,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 74,
+   "ms": 159,
    "msg": ""
   },
   {
@@ -150,7 +150,7 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 496,
+   "ms": 559,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -159,7 +159,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 396,
+   "ms": 729,
    "msg": ""
   },
   {
@@ -168,7 +168,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 96,
+   "ms": 291,
    "msg": ""
   },
   {
@@ -177,7 +177,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 107,
+   "ms": 87,
    "msg": ""
   },
   {
@@ -186,7 +186,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 285,
+   "ms": 434,
    "msg": ""
   },
   {
@@ -195,7 +195,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1167,
+   "ms": 1437,
    "msg": ""
   },
   {
@@ -204,7 +204,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 263,
+   "ms": 344,
    "msg": ""
   },
   {
@@ -213,7 +213,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 226,
+   "ms": 529,
    "msg": ""
   },
   {
@@ -222,7 +222,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 197,
+   "ms": 414,
    "msg": ""
   },
   {
@@ -231,7 +231,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 112,
+   "ms": 281,
    "msg": ""
   },
   {
@@ -240,7 +240,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 86,
+   "ms": 158,
    "msg": ""
   },
   {
@@ -249,7 +249,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 1245,
+   "ms": 1490,
    "msg": ""
   },
   {
@@ -258,7 +258,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 60,
+   "ms": 140,
    "msg": ""
   },
   {
@@ -267,7 +267,7 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 141,
+   "ms": 64,
    "msg": "<urlopen error [Errno 104] Connection reset by peer>"
   },
   {
@@ -276,7 +276,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 55,
+   "ms": 286,
    "msg": ""
   },
   {
@@ -285,7 +285,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 381,
+   "ms": 513,
    "msg": ""
   },
   {
@@ -294,7 +294,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 943,
+   "ms": 873,
    "msg": ""
   },
   {
@@ -303,7 +303,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 48,
+   "ms": 132,
    "msg": ""
   },
   {
@@ -312,7 +312,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 209,
+   "ms": 314,
    "msg": ""
   },
   {
@@ -321,7 +321,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 86,
+   "ms": 425,
    "msg": ""
   },
   {
@@ -330,7 +330,7 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 50,
+   "ms": 39,
    "msg": "HTTP Error 403: Forbidden"
   },
   {
@@ -339,7 +339,7 @@
    "pack": "fndepot",
    "ok": false,
    "n": 0,
-   "ms": 722,
+   "ms": 629,
    "msg": "Expecting value: line 1 column 1 (char 0)"
   },
   {
@@ -348,7 +348,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 667,
+   "ms": 679,
    "msg": ""
   },
   {
@@ -357,7 +357,7 @@
    "pack": "fndepot",
    "ok": true,
    "n": 20,
-   "ms": 165,
+   "ms": 233,
    "msg": ""
   }
  ]
